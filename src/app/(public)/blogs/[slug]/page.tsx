@@ -16,7 +16,7 @@ export default async function BlogDetailPage({
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-col gap-3">
             <Link
-              href={ROUTES.BLOGS}
+              href={ROUTES.blogs.list}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
             >
               ← Back to posts
@@ -27,7 +27,7 @@ export default async function BlogDetailPage({
           </div>
           <div className="flex items-center gap-2 shrink-0 pt-8">
             <Link
-              href={ROUTES.MY_BLOGS_EDIT?.replace(":slug", blogData.slug)}
+              href={ROUTES.my.blogs.edit(blogData.slug)}
               className="inline-flex items-center justify-center rounded-md border border-border text-xs font-medium px-3 py-1.5 hover:bg-muted transition-colors"
             >
               Edit

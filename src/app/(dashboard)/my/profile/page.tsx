@@ -73,7 +73,7 @@ export default async function ProfilePage() {
                 <ItemHeader>
                   <ItemTitle className="text-sm">
                     <Link
-                      href={ROUTES.MY_CHANGE_PASSWORD}
+                      href={ROUTES.auth.changePassword}
                       className="hover:underline"
                     >
                       Change Password

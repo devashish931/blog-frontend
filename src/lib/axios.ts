@@ -51,7 +51,7 @@ axiosClient.interceptors.response.use(
 
       if (token) {
         cookieStore.removeItem(COOKIE_KEYS.Auth_TOKEN);
-        if (isOnClient()) window.location.href = ROUTES.LOGIN;
+        if (isOnClient()) window.location.href = ROUTES.auth.login;
       }
       throw new ApiError(
         message || "Session Expired, please login again",

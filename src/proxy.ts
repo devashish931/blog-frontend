@@ -13,7 +13,7 @@ function Proxy(req: NextRequest) {
 
   if (isPathProtected && !token) {
     const url = req.nextUrl.clone();
-    url.pathname = ROUTES.LOGIN;
+    url.pathname = ROUTES.auth.login;
     url.searchParams.set("redirect", pathname);
     return NextResponse.redirect(url);
   }

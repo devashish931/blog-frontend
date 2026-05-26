@@ -84,7 +84,7 @@ export default function RegisterPage() {
         const response = await registrationService(data);
         if (response?.success) {
           toast.success("User registered successfully");
-          router.push(ROUTES.LOGIN);
+          router.push(ROUTES.auth.login);
         }
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);
@@ -207,7 +207,7 @@ export default function RegisterPage() {
         <p className="text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link
-            href={ROUTES.LOGIN}
+            href={ROUTES.auth.login}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             Sign in

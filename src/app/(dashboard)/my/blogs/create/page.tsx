@@ -36,7 +36,7 @@ export default function CreateBlogPage() {
 
           <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
             <Link
-              href={ROUTES.BLOGS}
+              href={ROUTES.blogs.list}
               className="inline-flex items-center justify-center rounded-md border border-border text-sm font-medium px-4 py-2 hover:bg-muted transition-colors"
             >
               Cancel

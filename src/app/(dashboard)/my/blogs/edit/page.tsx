@@ -18,7 +18,7 @@ export default async function EditBlogPage({
       <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <Link
-            href={ROUTES.BLOGS_DETAIL.replace(":slug", slug)}
+            href={ROUTES.blogs.detail(slug)}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
           >
             ← Back to post
@@ -49,7 +49,7 @@ export default async function EditBlogPage({
 
           <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
             <Link
-              href={ROUTES.BLOGS_DETAIL.replace(":slug", slug)}
+              href={ROUTES.blogs.detail(slug)}
               className="inline-flex items-center justify-center rounded-md border border-border text-sm font-medium px-4 py-2 hover:bg-muted transition-colors"
             >
               Cancel

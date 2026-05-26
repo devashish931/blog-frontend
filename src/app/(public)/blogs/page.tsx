@@ -25,7 +25,7 @@ export default async function BlogsPage() {
             </p>
           </div>
           <Link
-            href={ROUTES.MY_BLOG_CREATE}
+            href={ROUTES.my.blogs.create}
             className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-medium px-4 py-2 hover:opacity-90 transition-opacity"
           >
             New Post
@@ -36,7 +36,7 @@ export default async function BlogsPage() {
           <div className="flex flex-col items-center gap-3 py-16 text-center">
             <p className="text-sm text-muted-foreground">No posts yet.</p>
             <Link
-              href={ROUTES.MY_BLOG_CREATE}
+              href={ROUTES.my.blogs.create}
               className="text-sm text-primary hover:underline underline-offset-4"
             >
               Write your first post →
@@ -51,7 +51,7 @@ export default async function BlogsPage() {
                     <ItemHeader>
                       <ItemTitle className="text-sm">
                         <Link
-                          href={ROUTES.BLOGS_DETAIL.replace(":slug", blog.slug)}
+                          href={ROUTES.blogs.detail(blog.slug)}
                           className="hover:underline"
                         >
                           {blog.title}

@@ -72,8 +72,7 @@ export default function PasswordChangePage() {
         setToken(token);
         cookieStore.setItem(COOKIE_KEYS.Auth_TOKEN, token);
         toast.success("Password changed successfully");
-        const redirect = ROUTES.MY_DASHBOARD;
-        router.push(redirect);
+        router.push(ROUTES.my.dashboard);
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);
       }
@@ -131,7 +130,7 @@ export default function PasswordChangePage() {
 
         <p className="text-center text-sm text-muted-foreground">
           <Link
-            href={ROUTES.MY_PROFILE}
+            href={ROUTES.my.profile.root}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             ← Back to profile

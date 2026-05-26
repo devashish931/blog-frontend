@@ -38,7 +38,7 @@ export default function ForgotPasswordPage() {
         <p className="text-center text-sm text-muted-foreground">
           Remembered it?{" "}
           <Link
-            href={ROUTES.LOGIN}
+            href={ROUTES.auth.login}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             Back to login

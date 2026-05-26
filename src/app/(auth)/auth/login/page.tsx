@@ -52,7 +52,7 @@ export default function LoginPage() {
         cookieStore.setItem(COOKIE_KEYS.Auth_TOKEN, token);
         localStore.setItem(LOCAL_STORAGE_KEYS.USER_DATA, user);
         toast.success("Login successful!");
-        const redirect = searchParams.get("redirect") || ROUTES.MY_DASHBOARD;
+        const redirect = searchParams.get("redirect") || ROUTES.my.dashboard;
         router.push(redirect);
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);
@@ -89,7 +89,7 @@ export default function LoginPage() {
               {...register("password")}
             />
             <Link
-              href={ROUTES.FORGOT_PASSWORD}
+              href={ROUTES.auth.forgotPassword}
               className="text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline text-right"
             >
               Forgot password?
@@ -107,7 +107,7 @@ export default function LoginPage() {
         <p className="text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
-            href={ROUTES.REGISTRATION}
+            href={ROUTES.auth.registration}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             Register

@@ -25,13 +25,13 @@ export default async function Home() {
         </div>
         <div className="flex items-center gap-3">
           <Link
-            href={ROUTES.BLOGS}
+            href={ROUTES.blogs.list}
             className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-medium px-5 py-2 hover:opacity-90 transition-opacity"
           >
             Browse Posts
           </Link>
           <Link
-            href={ROUTES.MY_BLOG_CREATE}
+            href={ROUTES.my.blogs.create}
             className="inline-flex items-center justify-center rounded-md border border-border text-sm font-medium px-5 py-2 hover:bg-muted transition-colors"
           >
             Write a Post
@@ -58,10 +58,7 @@ export default async function Home() {
                       <ItemHeader>
                         <ItemTitle className="text-sm">
                           <Link
-                            href={ROUTES.BLOGS_DETAIL?.replace(
-                              ":slug",
-                              blog.slug,
-                            )}
+                            href={ROUTES.blogs.detail(blog.slug)}
                             className="hover:underline"
                           >
                             {blog.title}
@@ -79,7 +76,7 @@ export default async function Home() {
         )}
         {blogs?.length > 5 && (
           <Link
-            href={ROUTES.BLOGS}
+            href={ROUTES.blogs.list}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors self-start"
           >
             View all posts →
