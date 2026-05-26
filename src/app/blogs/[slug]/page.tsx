@@ -1,14 +1,49 @@
 import { getSingleBlog } from "@/services/blogs.service";
+import Link from "next/link";
 
-export default async function Home({ params }) {
+export default async function BlogDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
-
   const blogData = await getSingleBlog(slug);
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <h2 className="text-2xl font-bold">{blogData?.title}</h2>
-      <p className="text-lg">{blogData?.content}</p>
+    <div className="flex flex-col flex-1">
+      <article className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-col gap-3">
+            <Link
+              href="/blogs"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors w-fit"
+            >
+              ← Back to posts
+            </Link>
+            <h1 className="text-3xl font-bold tracking-tight">{blogData?.title}</h1>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 pt-8">
+            <Link
+              href={`/blogs/${slug}/edit`}
+              className="inline-flex items-center justify-center rounded-md border border-border text-xs font-medium px-3 py-1.5 hover:bg-muted transition-colors"
+            >
+              Edit
+            </Link>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-md border border-destructive text-destructive text-xs font-medium px-3 py-1.5 hover:bg-destructive/10 transition-colors"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+
+        <div className="border-t border-border pt-8">
+          <p className="text-sm leading-7 text-foreground/80 whitespace-pre-wrap">
+            {blogData?.content}
+          </p>
+        </div>
+      </article>
     </div>
   );
 }
