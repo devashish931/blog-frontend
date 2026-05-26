@@ -1,4 +1,12 @@
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemHeader, ItemTitle } from "@/components/ui/item";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemHeader,
+  ItemTitle,
+} from "@/components/ui/item";
+import { ROUTES } from "@/lib/constants";
 import { getBlogs } from "@/services/blogs.service";
 import Link from "next/link";
 
@@ -17,13 +25,13 @@ export default async function Home() {
         </div>
         <div className="flex items-center gap-3">
           <Link
-            href="/blogs"
+            href={ROUTES.BLOGS}
             className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-medium px-5 py-2 hover:opacity-90 transition-opacity"
           >
             Browse Posts
           </Link>
           <Link
-            href="/blogs/create"
+            href={ROUTES.MY_BLOG_CREATE}
             className="inline-flex items-center justify-center rounded-md border border-border text-sm font-medium px-5 py-2 hover:bg-muted transition-colors"
           >
             Write a Post
@@ -39,27 +47,39 @@ export default async function Home() {
           <ItemGroup>
             {blogs
               .slice(0, 5)
-              .map((blog: { slug: string; title: string; description?: string }) => (
-                <Item key={blog.slug} variant="outline">
-                  <ItemContent>
-                    <ItemHeader>
-                      <ItemTitle className="text-sm">
-                        <Link href={`/blogs/${blog.slug}`} className="hover:underline">
-                          {blog.title}
-                        </Link>
-                      </ItemTitle>
-                    </ItemHeader>
-                    {blog.description && (
-                      <ItemDescription>{blog.description}</ItemDescription>
-                    )}
-                  </ItemContent>
-                </Item>
-              ))}
+              .map(
+                (blog: {
+                  slug: string;
+                  title: string;
+                  description?: string;
+                }) => (
+                  <Item key={blog.slug} variant="outline">
+                    <ItemContent>
+                      <ItemHeader>
+                        <ItemTitle className="text-sm">
+                          <Link
+                            href={ROUTES.BLOGS_DETAIL?.replace(
+                              ":slug",
+                              blog.slug,
+                            )}
+                            className="hover:underline"
+                          >
+                            {blog.title}
+                          </Link>
+                        </ItemTitle>
+                      </ItemHeader>
+                      {blog.description && (
+                        <ItemDescription>{blog.description}</ItemDescription>
+                      )}
+                    </ItemContent>
+                  </Item>
+                ),
+              )}
           </ItemGroup>
         )}
         {blogs?.length > 5 && (
           <Link
-            href="/blogs"
+            href={ROUTES.BLOGS}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors self-start"
           >
             View all posts →

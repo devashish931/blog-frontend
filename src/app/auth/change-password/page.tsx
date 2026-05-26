@@ -2,7 +2,7 @@
 
 import { PasswordField } from "@/components/passwordField";
 import { Button } from "@/components/ui/button";
-import { ValidationMessages } from "@/lib/constants";
+import { ROUTES, ValidationMessages } from "@/lib/constants";
 import { cookieStore } from "@/lib/cookieStore";
 import { COOKIE_KEYS } from "@/lib/enums";
 import { ApiError } from "@/lib/error";
@@ -72,7 +72,7 @@ export default function PasswordChangePage() {
         setToken(token);
         cookieStore.setItem(COOKIE_KEYS.Auth_TOKEN, token);
         toast.success("Password changed successfully");
-        const redirect = "/my";
+        const redirect = ROUTES.MY_DASHBOARD;
         router.push(redirect);
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);
@@ -131,7 +131,7 @@ export default function PasswordChangePage() {
 
         <p className="text-center text-sm text-muted-foreground">
           <Link
-            href="/my/profile"
+            href={ROUTES.MY_PROFILE}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             ← Back to profile

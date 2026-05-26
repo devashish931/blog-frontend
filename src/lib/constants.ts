@@ -37,3 +37,20 @@ export const ValidationMessages = {
   CONFIRM_NEW_PASSWORD_MISMATCH:
     "Confirm password doesn't match with New password",
 } as const;
+
+export const ROUTES = {
+  HOME: "/",
+  BLOGS: "/blogs",
+  BLOGS_DETAIL: "/blogs/:slug",
+  LOGIN: "/auth/login",
+  REGISTRATION: "/auth/register",
+  FORGOT_PASSWORD: "/auth/forgot-password",
+  MY_DASHBOARD: "/my",
+  MY_PROFILE: "/my/profile",
+  MY_PROFILE_EDIT: "/my/profile/edit",
+  MY_BLOGS: "/my/blogs",
+  MY_BLOG_CREATE: "/my/blogs/create",
+  MY_BLOGS_DETAIL: "/my/blogs/:slug",
+  MY_BLOGS_EDIT: "/my/blogs/:slug/edit",
+  MY_CHANGE_PASSWORD: "/my/change-password",
+};

@@ -6,6 +6,7 @@ import {
   ItemDescription,
   ItemContent,
 } from "@/components/ui/item";
+import { ROUTES } from "@/lib/constants";
 import { getMyInfo } from "@/services/user.service";
 
 import Link from "next/link";
@@ -72,7 +73,7 @@ export default async function ProfilePage() {
                 <ItemHeader>
                   <ItemTitle className="text-sm">
                     <Link
-                      href="/auth/change-password"
+                      href={ROUTES.MY_CHANGE_PASSWORD}
                       className="hover:underline"
                     >
                       Change Password

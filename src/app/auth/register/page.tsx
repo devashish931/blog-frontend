@@ -3,7 +3,7 @@
 import { InputField } from "@/components/inputField";
 import { PasswordField } from "@/components/passwordField";
 import { Button } from "@/components/ui/button";
-import { ValidationMessages } from "@/lib/constants";
+import { ROUTES, ValidationMessages } from "@/lib/constants";
 import { ApiError } from "@/lib/error";
 
 import {
@@ -84,7 +84,7 @@ export default function RegisterPage() {
         const response = await registrationService(data);
         if (response?.success) {
           toast.success("User registered successfully");
-          router.push("/auth/login");
+          router.push(ROUTES.LOGIN);
         }
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);
@@ -207,7 +207,7 @@ export default function RegisterPage() {
         <p className="text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link
-            href="/auth/login"
+            href={ROUTES.LOGIN}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             Sign in

@@ -16,7 +16,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/error";
 import { useTransition } from "react";
-import { ValidationMessages } from "@/lib/constants";
+import { ROUTES, ValidationMessages } from "@/lib/constants";
 import { PasswordField } from "@/components/passwordField";
 
 const loginValidationSchema = z.object({
@@ -52,7 +52,7 @@ export default function LoginPage() {
         cookieStore.setItem(COOKIE_KEYS.Auth_TOKEN, token);
         localStore.setItem(LOCAL_STORAGE_KEYS.USER_DATA, user);
         toast.success("Login successful!");
-        const redirect = searchParams.get("redirect") || "/my";
+        const redirect = searchParams.get("redirect") || ROUTES.MY_DASHBOARD;
         router.push(redirect);
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);
@@ -89,7 +89,7 @@ export default function LoginPage() {
               {...register("password")}
             />
             <Link
-              href="/auth/forgot-password"
+              href={ROUTES.FORGOT_PASSWORD}
               className="text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline text-right"
             >
               Forgot password?
@@ -107,7 +107,7 @@ export default function LoginPage() {
         <p className="text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
-            href="/auth/register"
+            href={ROUTES.REGISTRATION}
             className="text-foreground font-medium hover:underline underline-offset-4"
           >
             Register

@@ -1,4 +1,12 @@
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemHeader, ItemTitle } from "@/components/ui/item";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemHeader,
+  ItemTitle,
+} from "@/components/ui/item";
+import { ROUTES } from "@/lib/constants";
 import { getBlogs } from "@/services/blogs.service";
 import Link from "next/link";
 
@@ -17,7 +25,7 @@ export default async function BlogsPage() {
             </p>
           </div>
           <Link
-            href="/blogs/create"
+            href={ROUTES.MY_BLOG_CREATE}
             className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-medium px-4 py-2 hover:opacity-90 transition-opacity"
           >
             New Post
@@ -28,7 +36,7 @@ export default async function BlogsPage() {
           <div className="flex flex-col items-center gap-3 py-16 text-center">
             <p className="text-sm text-muted-foreground">No posts yet.</p>
             <Link
-              href="/blogs/create"
+              href={ROUTES.MY_BLOG_CREATE}
               className="text-sm text-primary hover:underline underline-offset-4"
             >
               Write your first post →
@@ -36,22 +44,27 @@ export default async function BlogsPage() {
           </div>
         ) : (
           <ItemGroup>
-            {blogs.map((blog: { slug: string; title: string; description?: string }) => (
-              <Item key={blog.slug} variant="outline">
-                <ItemContent>
-                  <ItemHeader>
-                    <ItemTitle className="text-sm">
-                      <Link href={`/blogs/${blog.slug}`} className="hover:underline">
-                        {blog.title}
-                      </Link>
-                    </ItemTitle>
-                  </ItemHeader>
-                  {blog.description && (
-                    <ItemDescription>{blog.description}</ItemDescription>
-                  )}
-                </ItemContent>
-              </Item>
-            ))}
+            {blogs.map(
+              (blog: { slug: string; title: string; description?: string }) => (
+                <Item key={blog.slug} variant="outline">
+                  <ItemContent>
+                    <ItemHeader>
+                      <ItemTitle className="text-sm">
+                        <Link
+                          href={ROUTES.BLOGS_DETAIL.replace(":slug", blog.slug)}
+                          className="hover:underline"
+                        >
+                          {blog.title}
+                        </Link>
+                      </ItemTitle>
+                    </ItemHeader>
+                    {blog.description && (
+                      <ItemDescription>{blog.description}</ItemDescription>
+                    )}
+                  </ItemContent>
+                </Item>
+              ),
+            )}
           </ItemGroup>
         )}
       </div>

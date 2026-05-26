@@ -3,6 +3,7 @@ import { ApiError } from "./error";
 import { COOKIE_KEYS, ErrorTypes } from "./enums";
 import { getValidationErrors, isOnClient } from "./utils";
 import { cookieStore } from "./cookieStore";
+import { ROUTES } from "./constants";
 
 export const axiosClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -50,7 +51,7 @@ axiosClient.interceptors.response.use(
 
       if (token) {
         cookieStore.removeItem(COOKIE_KEYS.Auth_TOKEN);
-        if (isOnClient()) window.location.href = "/auth/login";
+        if (isOnClient()) window.location.href = ROUTES.LOGIN;
       }
       throw new ApiError(
         message || "Session Expired, please login again",

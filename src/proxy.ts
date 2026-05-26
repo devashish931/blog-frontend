@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { COOKIE_KEYS } from "./lib/enums";
+import { ROUTES } from "./lib/constants";
 
 function Proxy(req: NextRequest) {
   const pathname = req.nextUrl?.pathname;
@@ -12,7 +13,7 @@ function Proxy(req: NextRequest) {
 
   if (isPathProtected && !token) {
     const url = req.nextUrl.clone();
-    url.pathname = "/auth/login";
+    url.pathname = ROUTES.LOGIN;
     url.searchParams.set("redirect", pathname);
     return NextResponse.redirect(url);
   }
