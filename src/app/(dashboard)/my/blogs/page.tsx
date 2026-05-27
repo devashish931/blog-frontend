@@ -1,5 +1,5 @@
 import BlogList from "@/components/blogList";
-import { getMyBlogs } from "@/services/user.service";
+import { getMyBlogs } from "@/services/userBlogs.service";
 import { IBlog } from "@/types/blog.types";
 
 export default async function MyBlogsPage() {

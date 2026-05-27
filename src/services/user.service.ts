@@ -16,9 +16,3 @@ export const passwordChangeService = async (data: PasswordChangeInputs) => {
 
   return response?.data;
 };
-
-export const getMyBlogs = async () => {
-  const response = await axiosClient.get(`${BASE_ROUTE}/blogs`);
-
-  return response.data.data;
-};

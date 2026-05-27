@@ -20,8 +20,10 @@ export default async function BlogList({
   blogs,
   emptyVariant = "public",
 }: BlogListProps) {
+  const isPublicVariant = emptyVariant === "public";
+
   if (!blogs?.length) {
-    return emptyVariant === "my" ? <EmptyMyBlogList /> : <EmptyBlogList />;
+    return isPublicVariant ? <EmptyBlogList /> : <EmptyMyBlogList />;
   }
 
   return (
@@ -33,7 +35,11 @@ export default async function BlogList({
               <ItemHeader>
                 <ItemTitle className="text-sm">
                   <Link
-                    href={ROUTES.blogs.detail(blog.slug)}
+                    href={
+                      isPublicVariant
+                        ? ROUTES.blogs.detail(blog.slug)
+                        : ROUTES.my.blogs.detail(blog.slug)
+                    }
                     className="hover:underline"
                   >
                     {blog.title}

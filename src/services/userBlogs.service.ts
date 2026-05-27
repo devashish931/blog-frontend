@@ -7,3 +7,15 @@ export const createBlogService = async (data: BlogInputs) => {
   const response = await axiosClient.post(`${BASE_ROUTE}/create`, data);
   return response?.data;
 };
+
+export const getMySingleBlog = async (slug: string) => {
+  const response = await axiosClient.get(`${BASE_ROUTE}/${slug}`);
+
+  return response.data.data;
+};
+
+export const getMyBlogs = async () => {
+  const response = await axiosClient.get(`${BASE_ROUTE}`);
+
+  return response.data.data;
+};
