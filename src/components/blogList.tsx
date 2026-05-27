@@ -10,13 +10,18 @@ import { ROUTES } from "@/lib/constants";
 
 import { IBlog } from "@/types/blog.types";
 import Link from "next/link";
+import { EmptyBlogList, EmptyMyBlogList } from "@/components/empty";
 
 interface BlogListProps {
   blogs: IBlog[];
+  emptyVariant?: "public" | "my";
 }
-export default async function BlogList({ blogs }: BlogListProps) {
+export default async function BlogList({
+  blogs,
+  emptyVariant = "public",
+}: BlogListProps) {
   if (!blogs?.length) {
-    return <p>No Blogs</p>;
+    return emptyVariant === "my" ? <EmptyMyBlogList /> : <EmptyBlogList />;
   }
 
   return (

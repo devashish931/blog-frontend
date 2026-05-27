@@ -25,19 +25,7 @@ export default async function BlogsPage() {
           </Link>
         </div>
 
-        {!blogs?.length ? (
-          <div className="flex flex-col items-center gap-3 py-16 text-center">
-            <p className="text-sm text-muted-foreground">No posts yet.</p>
-            <Link
-              href={ROUTES.my.blogs.create}
-              className="text-sm text-primary hover:underline underline-offset-4"
-            >
-              Write your first post →
-            </Link>
-          </div>
-        ) : (
-          <BlogList blogs={blogs} />
-        )}
+        <BlogList blogs={blogs} />
       </div>
     </div>
   );

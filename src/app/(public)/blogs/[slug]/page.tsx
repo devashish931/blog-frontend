@@ -3,6 +3,7 @@ import { getSingleBlog } from "@/services/blogs.service";
 import { IBlog } from "@/types/blog.types";
 import { Nullable } from "@/types/common.types";
 import Link from "next/link";
+import { EmptyBlogDetail } from "@/components/empty";
 
 export default async function BlogDetailPage({
   params,
@@ -18,7 +19,13 @@ export default async function BlogDetailPage({
   }
 
   if (!blogData) {
-    return <p>Blog Not found</p>;
+    return (
+      <div className="flex flex-col flex-1">
+        <div className="max-w-2xl mx-auto w-full px-4 py-10">
+          <EmptyBlogDetail />
+        </div>
+      </div>
+    );
   }
 
   return (
