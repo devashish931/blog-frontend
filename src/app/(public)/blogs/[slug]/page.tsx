@@ -1,5 +1,7 @@
 import { ROUTES } from "@/lib/constants";
 import { getSingleBlog } from "@/services/blogs.service";
+import { IBlog } from "@/types/blog.types";
+import { Nullable } from "@/types/common.types";
 import Link from "next/link";
 
 export default async function BlogDetailPage({
@@ -7,8 +9,17 @@ export default async function BlogDetailPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
-  const blogData = await getSingleBlog(slug);
+  let blogData: Nullable<IBlog> = null;
+  try {
+    const { slug } = await params;
+    blogData = await getSingleBlog(slug);
+  } catch (error) {
+    console.error("Error While fetching Blogs Data", error);
+  }
+
+  if (!blogData) {
+    return <p>Blog Not found</p>;
+  }
 
   return (
     <div className="flex flex-col flex-1">

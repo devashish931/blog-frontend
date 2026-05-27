@@ -38,6 +38,13 @@ export const ValidationMessages = {
     "Confirm password doesn't match with New password",
 } as const;
 
+export const BlogValidationMessages = {
+  TITLE_REQUIRED: "Title is required",
+  TITLE_TOO_SHORT: "Title must be at least 8 characters",
+  CONTENT_REQUIRED: "Content is required",
+  CONTENT_TOO_SHORT: "Content must be at least 20 characters",
+} as const;
+
 export const ROUTES = {
   home: "/",
   blogs: {

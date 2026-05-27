@@ -14,3 +14,8 @@ export interface IBlog {
   createdBy: string;
   updatedBy: string;
 }
+
+export type BlogInputs = {
+  title: string;
+  content: string;
+};
