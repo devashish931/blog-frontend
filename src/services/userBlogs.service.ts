@@ -8,6 +8,14 @@ export const createBlogService = async (data: BlogInputs) => {
   return response?.data;
 };
 
+export const updateBlogService = async (slug: string, data: BlogInputs) => {
+  const response = await axiosClient.patch(
+    `${BASE_ROUTE}/${slug}/update`,
+    data,
+  );
+  return response?.data;
+};
+
 export const getMySingleBlog = async (slug: string) => {
   const response = await axiosClient.get(`${BASE_ROUTE}/${slug}`);
 
