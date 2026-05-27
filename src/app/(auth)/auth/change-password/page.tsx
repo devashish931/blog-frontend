@@ -9,7 +9,7 @@ import { ApiError } from "@/lib/error";
 import { passwordChangeService } from "@/services/user.service";
 
 import { useAuth } from "@/store/auth.store";
-import { PasswordChangeInputs } from "@/types/auth.type";
+import { PasswordChangeInputs } from "@/types/auth.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

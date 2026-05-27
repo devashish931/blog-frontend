@@ -10,7 +10,7 @@ import {
   getRegistrationOTPService,
   registrationService,
 } from "@/services/auth.service";
-import { RegisterInputs } from "@/types/auth.type";
+import { RegisterInputs } from "@/types/auth.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

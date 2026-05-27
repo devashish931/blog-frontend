@@ -3,7 +3,7 @@
 import { InputField } from "@/components/inputField";
 import { loginService } from "@/services/auth.service";
 import { useAuth } from "@/store/auth.store";
-import { LoginInputs } from "@/types/auth.type";
+import { LoginInputs } from "@/types/auth.types";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import z from "zod";

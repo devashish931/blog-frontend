@@ -1,5 +1,5 @@
 import { axiosClient } from "@/lib/axios";
-import { LoginInputs, RegisterInputs } from "@/types/auth.type";
+import { LoginInputs, RegisterInputs } from "@/types/auth.types";
 
 const BASE_ROUTE = "auth";
 

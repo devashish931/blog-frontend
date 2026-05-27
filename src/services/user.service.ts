@@ -1,5 +1,5 @@
 import { axiosClient } from "@/lib/axios";
-import { PasswordChangeInputs } from "@/types/auth.type";
+import { PasswordChangeInputs } from "@/types/auth.types";
 
 const BASE_ROUTE = "my";
 
@@ -15,4 +15,10 @@ export const passwordChangeService = async (data: PasswordChangeInputs) => {
   );
 
   return response?.data;
+};
+
+export const getMyBlogs = async () => {
+  const response = await axiosClient.get(`${BASE_ROUTE}/blogs`);
+
+  return response.data.data;
 };

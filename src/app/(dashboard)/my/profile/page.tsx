@@ -8,6 +8,8 @@ import {
 } from "@/components/ui/item";
 import { ROUTES } from "@/lib/constants";
 import { getMyInfo } from "@/services/user.service";
+import { IUser } from "@/types/auth.types";
+import { Nullable } from "@/types/common.types";
 
 import Link from "next/link";
 
@@ -15,19 +17,25 @@ const inputClass =
   "flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
 
 export default async function ProfilePage() {
-  const { data } = await getMyInfo();
-  console.log("data", data);
+  let user: Nullable<IUser> = null;
+
+  try {
+    const { data } = await getMyInfo();
+    user = data || null;
+  } catch (error) {
+    console.error("Auth fetch failed in PublicLayout:", error);
+  }
 
   return (
     <div className="flex flex-col flex-1">
       <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
         <div className="flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted text-lg font-semibold select-none shrink-0">
-            {data?.name?.[0]}
+            {user?.name?.[0]}
           </div>
           <div className="flex flex-col gap-0.5">
-            <h1 className="text-xl font-bold tracking-tight">{data?.name}</h1>
-            <p className="text-sm text-muted-foreground">{data?.email}</p>
+            <h1 className="text-xl font-bold tracking-tight">{user?.name}</h1>
+            <p className="text-sm text-muted-foreground">{user?.email}</p>
           </div>
         </div>
 
@@ -38,7 +46,7 @@ export default async function ProfilePage() {
               <label className="text-sm font-medium">Name</label>
               <input
                 type="text"
-                defaultValue={data?.name}
+                defaultValue={user?.name}
                 className={inputClass}
               />
             </div>
@@ -46,7 +54,7 @@ export default async function ProfilePage() {
               <label className="text-sm font-medium">Email</label>
               <input
                 type="email"
-                defaultValue={data?.email}
+                defaultValue={user?.email}
                 disabled
                 className={inputClass}
               />

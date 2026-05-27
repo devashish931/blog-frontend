@@ -1,0 +1,47 @@
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemHeader,
+  ItemTitle,
+} from "@/components/ui/item";
+import { ROUTES } from "@/lib/constants";
+
+import { IBlog } from "@/types/blog.types";
+import Link from "next/link";
+
+interface BlogListProps {
+  blogs: IBlog[];
+}
+export default async function BlogList({ blogs }: BlogListProps) {
+  if (!blogs?.length) {
+    return <p>No Blogs</p>;
+  }
+
+  return (
+    <ItemGroup>
+      {blogs.map(
+        (blog: { slug: string; title: string; description?: string }) => (
+          <Item key={blog.slug} variant="outline">
+            <ItemContent>
+              <ItemHeader>
+                <ItemTitle className="text-sm">
+                  <Link
+                    href={ROUTES.blogs.detail(blog.slug)}
+                    className="hover:underline"
+                  >
+                    {blog.title}
+                  </Link>
+                </ItemTitle>
+              </ItemHeader>
+              {blog.description && (
+                <ItemDescription>{blog.description}</ItemDescription>
+              )}
+            </ItemContent>
+          </Item>
+        ),
+      )}
+    </ItemGroup>
+  );
+}
