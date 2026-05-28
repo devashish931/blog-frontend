@@ -23,7 +23,7 @@ export default async function MyBlogDetailPage({
     return (
       <div className="flex flex-col flex-1">
         <div className="max-w-2xl mx-auto w-full px-4 py-10">
-          <EmptyBlogDetail />
+          <EmptyBlogDetail backHref={ROUTES.my.blogs.list} />
         </div>
       </div>
     );

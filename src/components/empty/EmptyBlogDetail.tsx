@@ -12,7 +12,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/constants";
 
-export default function EmptyBlogDetail() {
+interface EmptyBlogDetailProps {
+  backHref?: string;
+}
+
+export default function EmptyBlogDetail({
+  backHref = ROUTES.blogs.list,
+}: EmptyBlogDetailProps) {
   return (
     <Empty className="border py-16">
       <EmptyHeader>
@@ -27,7 +33,7 @@ export default function EmptyBlogDetail() {
       </EmptyHeader>
       <EmptyContent>
         <Button asChild size="sm" variant="outline">
-          <Link href={ROUTES.blogs.list}>← Back to all posts</Link>
+          <Link href={backHref}>← Back to all posts</Link>
         </Button>
       </EmptyContent>
     </Empty>

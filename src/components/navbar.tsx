@@ -1,39 +1,11 @@
 "use client";
 
 import { ROUTES } from "@/lib/constants";
-import { cookieStore } from "@/lib/cookieStore";
-import { COOKIE_KEYS } from "@/lib/enums";
 import { useAuth } from "@/store/auth.store";
-import { IUser } from "@/types/auth.types";
-import { Nullable } from "@/types/common.types";
 import Link from "next/link";
-import { useEffect } from "react";
 
-interface NavbarProps {
-  userData: Nullable<IUser>;
-}
-
-export const Navbar = ({ userData }: NavbarProps) => {
-  const {
-    isLoggedIn,
-    isAuthInitializing,
-    setAuthState,
-    setIsAuthInitializing,
-  } = useAuth();
-
-  useEffect(() => {
-    if (userData) {
-      const token = cookieStore.getItem(COOKIE_KEYS.Auth_TOKEN);
-      setAuthState({
-        isLoggedIn: true,
-        isAuthInitializing: false,
-        token,
-        user: userData,
-      });
-    } else {
-      setIsAuthInitializing(false);
-    }
-  }, [userData, setAuthState, setIsAuthInitializing]);
+export const Navbar = () => {
+  const { isLoggedIn, isAuthInitializing } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">

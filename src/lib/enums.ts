@@ -3,7 +3,7 @@ export enum LOCAL_STORAGE_KEYS {
 }
 
 export enum COOKIE_KEYS {
-  Auth_TOKEN = "authToken",
+  AUTH_TOKEN = "authToken",
 }
 
 export enum ErrorTypes {

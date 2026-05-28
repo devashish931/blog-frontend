@@ -3,17 +3,15 @@ import { BlogInputs } from "@/types/blog.types";
 
 const BASE_ROUTE = "my/blogs";
 
-export const createBlogService = async (data: BlogInputs) => {
+export const createMyBlog = async (data: BlogInputs) => {
   const response = await axiosClient.post(`${BASE_ROUTE}/create`, data);
   return response?.data;
 };
 
-export const updateBlogService = async (slug: string, data: BlogInputs) => {
-  const response = await axiosClient.patch(
-    `${BASE_ROUTE}/${slug}/update`,
-    data,
-  );
-  return response?.data;
+export const getMyBlogs = async () => {
+  const response = await axiosClient.get(`${BASE_ROUTE}`);
+
+  return response.data.data;
 };
 
 export const getMySingleBlog = async (slug: string) => {
@@ -22,8 +20,15 @@ export const getMySingleBlog = async (slug: string) => {
   return response.data.data;
 };
 
-export const getMyBlogs = async () => {
-  const response = await axiosClient.get(`${BASE_ROUTE}`);
+export const updateMyBlog = async (slug: string, data: BlogInputs) => {
+  const response = await axiosClient.patch(
+    `${BASE_ROUTE}/${slug}/update`,
+    data,
+  );
+  return response?.data;
+};
 
-  return response.data.data;
+export const deleteMyBlog = async (slug: string) => {
+  const response = await axiosClient.delete(`${BASE_ROUTE}/${slug}`);
+  return response?.data;
 };

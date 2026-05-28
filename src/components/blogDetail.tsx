@@ -1,7 +1,7 @@
-import { ROUTES } from "@/lib/constants";
 import { IBlog } from "@/types/blog.types";
 import Link from "next/link";
 import { JSX } from "react";
+import { BlogActions } from "./blogActions";
 
 interface BlogDetailProps {
   blog: IBlog;
@@ -29,22 +29,7 @@ export const BlogDetail = ({
           <h1 className="text-3xl font-bold tracking-tight">{blog.title}</h1>
         </div>
 
-        {showActions && (
-          <div className="flex items-center gap-2 shrink-0 pt-8">
-            <Link
-              href={ROUTES.my.blogs.edit(blog.slug)}
-              className="inline-flex items-center justify-center rounded-md border border-border text-xs font-medium px-3 py-1.5 hover:bg-muted transition-colors"
-            >
-              Edit
-            </Link>
-            <button
-              type="button"
-              className="inline-flex items-center justify-center rounded-md border border-destructive text-destructive text-xs font-medium px-3 py-1.5 hover:bg-destructive/10 transition-colors"
-            >
-              Delete
-            </button>
-          </div>
-        )}
+        {showActions && <BlogActions slug={blog?.slug} />}
       </div>
 
       <div className="border-t border-border pt-8">

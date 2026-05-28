@@ -4,6 +4,11 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
+import { ConfirmDialog } from "@/components/confirmDialog";
+import { Nullable } from "@/types/common.types";
+import { IUser } from "@/types/auth.types";
+import { getMyInfo } from "@/services/user.service";
+import { AuthInitiator } from "@/components/authInitiator";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -22,11 +27,20 @@ export const metadata: Metadata = {
   description: "A place to share thoughts, ideas, and learnings.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  let user: Nullable<IUser> = null;
+
+  try {
+    const { data } = await getMyInfo();
+    user = data || null;
+  } catch (error) {
+    console.error("Auth fetch failed in PublicLayout:", error);
+  }
+
   return (
     <html
       lang="en"
@@ -40,7 +54,9 @@ export default function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col">
+        <AuthInitiator userData={user} />
         <main className="flex flex-col flex-1">{children}</main>
+        <ConfirmDialog />
         <Toaster
           position="top-right"
           duration={5000}

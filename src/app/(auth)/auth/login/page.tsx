@@ -49,7 +49,7 @@ export default function LoginPage() {
 
         const { token, ...user } = response?.data;
         setAuthState({ isLoggedIn: true, user, token });
-        cookieStore.setItem(COOKIE_KEYS.Auth_TOKEN, token);
+        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, token);
         localStore.setItem(LOCAL_STORAGE_KEYS.USER_DATA, user);
         toast.success("Login successful!");
         const redirect = searchParams.get("redirect") || ROUTES.my.dashboard;

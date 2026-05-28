@@ -15,11 +15,11 @@ export const axiosClient = axios.create({
 axiosClient.interceptors.request.use(async (config) => {
   let token: string | null | undefined;
   if (isOnClient()) {
-    token = cookieStore.getItem(COOKIE_KEYS.Auth_TOKEN);
+    token = cookieStore.getItem(COOKIE_KEYS.AUTH_TOKEN);
   } else {
     const { cookies } = await import("next/headers");
     const serverCookieStore = await cookies();
-    token = serverCookieStore.get(COOKIE_KEYS.Auth_TOKEN)?.value;
+    token = serverCookieStore.get(COOKIE_KEYS.AUTH_TOKEN)?.value;
   }
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -50,7 +50,7 @@ axiosClient.interceptors.response.use(
       const token = error?.config?.headers?.Authorization;
 
       if (token) {
-        cookieStore.removeItem(COOKIE_KEYS.Auth_TOKEN);
+        cookieStore.removeItem(COOKIE_KEYS.AUTH_TOKEN);
         if (isOnClient()) window.location.href = ROUTES.auth.login;
       }
       throw new ApiError(

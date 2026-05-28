@@ -5,10 +5,7 @@ import { TextareaField } from "@/components/textareaField";
 import { Button } from "@/components/ui/button";
 import { BlogValidationMessages, ROUTES } from "@/lib/constants";
 import { ApiError } from "@/lib/error";
-import {
-  createBlogService,
-  updateBlogService,
-} from "@/services/userBlogs.service";
+import { createMyBlog, updateMyBlog } from "@/services/userBlogs.service";
 import { BlogInputs } from "@/types/blog.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -71,13 +68,13 @@ export default function BlogForm({
         let response;
 
         if (action === "create") {
-          response = await createBlogService(data);
+          response = await createMyBlog(data);
         } else {
           if (!slugProp) {
             toast.error("Blog slug isn't provided");
             return;
           } else {
-            response = await updateBlogService(slugProp, data);
+            response = await updateMyBlog(slugProp, data);
           }
         }
         toast.success(texts[action].successMessage);

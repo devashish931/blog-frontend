@@ -70,7 +70,7 @@ export default function PasswordChangePage() {
 
         const { token } = response?.data;
         setToken(token);
-        cookieStore.setItem(COOKIE_KEYS.Auth_TOKEN, token);
+        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, token);
         toast.success("Password changed successfully");
         router.push(ROUTES.my.dashboard);
       } catch (error) {
