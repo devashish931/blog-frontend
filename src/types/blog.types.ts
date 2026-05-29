@@ -8,6 +8,7 @@ export interface IBlog {
   title: string;
   content: string;
   slug: string;
+  category: string;
   status: BLOG_STATUS;
   publishedAt: string | null;
   createdAt: string;
@@ -18,4 +19,5 @@ export interface IBlog {
 export type BlogInputs = {
   title: string;
   content: string;
+  category: string;
 };

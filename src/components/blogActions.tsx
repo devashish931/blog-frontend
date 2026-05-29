@@ -6,7 +6,7 @@ import { JSX, useTransition } from "react";
 import { Button } from "./ui/button";
 import { useConfirmDialog } from "@/store/confirmDialog.store";
 import { useAuth } from "@/store/auth.store";
-import { deleteMyBlog } from "@/services/userBlogs.service";
+import { deleteMyBlog } from "@/services/blogs.service";
 import { ApiError } from "@/lib/error";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";

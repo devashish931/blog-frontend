@@ -18,3 +18,15 @@ export function getValidationErrors(errors: Record<string, any>) {
 export function isOnClient() {
   return typeof window !== "undefined";
 }
+
+export const getSanitizedQuery = (queryObject: Record<string, any>) => {
+  const searchParams = new URLSearchParams();
+
+  Object.entries(queryObject)?.forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== "") {
+      searchParams.set(key, String(value));
+    }
+  });
+
+  return searchParams?.toString();
+};

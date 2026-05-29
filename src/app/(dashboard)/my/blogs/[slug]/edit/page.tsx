@@ -1,6 +1,6 @@
 import BlogForm from "@/components/blogForm";
 import { EmptyBlogDetail } from "@/components/empty";
-import { getMySingleBlog } from "@/services/userBlogs.service";
+import { getMySingleBlog } from "@/services/blogs.service";
 import { IBlog } from "@/types/blog.types";
 import { Nullable } from "@/types/common.types";
 
@@ -28,7 +28,7 @@ export default async function UpdateBlogPage({
     );
   }
 
-  const { title, content } = blogData;
+  const { title, content, category } = blogData;
 
   return (
     <div className="flex flex-col flex-1">
@@ -38,7 +38,11 @@ export default async function UpdateBlogPage({
           <p className="text-sm text-muted-foreground">Update your blog.</p>
         </div>
 
-        <BlogForm action="update" values={{ title, content }} slug={slug} />
+        <BlogForm
+          action="update"
+          values={{ title, content, category }}
+          slug={slug}
+        />
       </div>
     </div>
   );

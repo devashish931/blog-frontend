@@ -10,7 +10,7 @@ export const loginService = async (data: LoginInputs) => {
 };
 
 export const getRegistrationOTPService = async (email: string) => {
-  const response = await axiosClient.post(`${BASE_ROUTE}/register/otp/send`, {
+  const response = await axiosClient.post(`${BASE_ROUTE}/register/otp`, {
     email,
     purpose: "email_verification",
   });

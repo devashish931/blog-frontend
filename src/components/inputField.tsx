@@ -4,7 +4,7 @@ import { Input } from "./ui/input";
 import { cn } from "@/lib/utils";
 
 export interface InputFieldProps extends React.ComponentProps<"input"> {
-  label: string;
+  label?: string;
   error?: string;
   InputCustom?: (props: React.ComponentProps<"input">) => JSX.Element;
 }
@@ -27,10 +27,12 @@ export const InputField = ({
 
   return (
     <Field data-invalid={!!error}>
-      <FieldLabel htmlFor={id || name} className="gap-0.5">
-        {label}
-        {required && <span className="text-destructive">*</span>}
-      </FieldLabel>
+      {label && (
+        <FieldLabel htmlFor={id || name} className="gap-0.5">
+          {label}
+          {required && <span className="text-destructive">*</span>}
+        </FieldLabel>
+      )}
 
       <InputComponent
         id={id || name}

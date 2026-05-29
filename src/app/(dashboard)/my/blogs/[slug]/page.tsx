@@ -1,7 +1,7 @@
 import { BlogDetail } from "@/components/blogDetail";
 import { EmptyBlogDetail } from "@/components/empty";
 import { ROUTES } from "@/lib/constants";
-import { getMySingleBlog } from "@/services/userBlogs.service";
+import { getMySingleBlog } from "@/services/blogs.service";
 import { IBlog } from "@/types/blog.types";
 import { Nullable } from "@/types/common.types";
 

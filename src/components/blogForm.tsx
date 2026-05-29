@@ -5,14 +5,22 @@ import { TextareaField } from "@/components/textareaField";
 import { Button } from "@/components/ui/button";
 import { BlogValidationMessages, ROUTES } from "@/lib/constants";
 import { ApiError } from "@/lib/error";
-import { createMyBlog, updateMyBlog } from "@/services/userBlogs.service";
+import { createMyBlog, updateMyBlog } from "@/services/blogs.service";
 import { BlogInputs } from "@/types/blog.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useTransition,
+} from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
+import { SelectField } from "./selectField";
+import { getCategories } from "@/services/category.service";
 
 type FormAction = "create" | "update";
 
@@ -38,6 +46,9 @@ const BlogValidationSchema = z.object({
     .string()
     .nonempty({ error: BlogValidationMessages.CONTENT_REQUIRED })
     .min(20, { error: BlogValidationMessages.CONTENT_TOO_SHORT }),
+  category: z
+    .string()
+    .nonempty({ error: BlogValidationMessages.CATEGORY_REQUIRED }),
 });
 
 interface BlogFormProps {
@@ -55,12 +66,35 @@ export default function BlogForm({
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors: formErrors },
   } = useForm<BlogInputs>({
     resolver: zodResolver(BlogValidationSchema),
     ...(action === "update" && values ? { defaultValues: values } : {}),
   });
   const [isPending, startTransition] = useTransition();
+  const [categories, setCategories] = useState([]);
+
+  const categoryOptions = useMemo(() => {
+    return categories?.map(({ name, slug }) => ({ value: slug, label: name }));
+  }, [categories]);
+
+  const fetchCategories = useCallback(async (searchValue: string) => {
+    try {
+      const { categories } = await getCategories({
+        search: searchValue,
+        limit: 100,
+      });
+      setCategories(categories || []);
+    } catch (error) {
+      console.error("Error while fetching categories", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    (async () => fetchCategories(""))();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onSubmit = (data: BlogInputs) => {
     startTransition(async () => {
@@ -95,6 +129,17 @@ export default function BlogForm({
         required
         error={formErrors?.title?.message}
         {...register("title")}
+      />
+
+      <SelectField<BlogInputs>
+        label="Category"
+        required
+        error={formErrors?.category?.message}
+        options={categoryOptions}
+        searchable
+        onSearchChange={fetchCategories}
+        control={control}
+        {...register("category")}
       />
 
       <TextareaField
