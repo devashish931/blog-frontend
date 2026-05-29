@@ -9,6 +9,7 @@ import { Nullable } from "@/types/common.types";
 import { IUser } from "@/types/auth.types";
 import { getMyInfo } from "@/services/user.service";
 import { AuthInitiator } from "@/components/authInitiator";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -55,7 +56,9 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <AuthInitiator userData={user} />
-        <main className="flex flex-col flex-1">{children}</main>
+        <TooltipProvider>
+          <main className="flex flex-col flex-1">{children}</main>
+        </TooltipProvider>
         <ConfirmDialog />
         <Toaster
           position="top-right"
