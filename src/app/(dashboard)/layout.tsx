@@ -9,9 +9,9 @@ export default async function DashboardLayout({
   return (
     <SidebarProvider>
       <AppSidebar />
-      <div className="w-full">
-        <SidebarTrigger />
-        {children}
+      <div className="relative w-full">
+        <SidebarTrigger className="absolute" />
+        <div className="w-full px-8 py-6">{children}</div>
       </div>
     </SidebarProvider>
   );

@@ -23,3 +23,9 @@ export const registrationService = async (data: RegisterInputs) => {
 
   return response?.data;
 };
+
+export const logoutService = async () => {
+  const response = await axiosClient.post(`${BASE_ROUTE}/logout`);
+
+  return response?.data;
+};

@@ -35,7 +35,7 @@ export default async function MyBlogDetailPage({
         blog={blogData}
         backHref={ROUTES.my.blogs.list}
         backLabel="Back to my posts"
-        showActions
+        variant="private"
       />
     </div>
   );

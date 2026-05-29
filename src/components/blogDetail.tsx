@@ -8,7 +8,6 @@ interface BlogDetailProps {
   blog: IBlog;
   backHref: string;
   backLabel?: string;
-  showActions?: boolean;
   variant?: "public" | "private";
 }
 
@@ -16,7 +15,6 @@ export const BlogDetail = ({
   blog,
   backHref,
   backLabel = "Back to posts",
-  showActions = false,
   variant = "public",
 }: BlogDetailProps): JSX.Element => {
   const isPublicVariant = variant === "public";
@@ -37,7 +35,7 @@ export const BlogDetail = ({
             <h1 className="text-3xl font-bold tracking-tight">{blog.title}</h1>
             {author && isPublicVariant ? <Author {...author} /> : null}
           </div>
-          {showActions && <BlogActions slug={blog?.slug} />}
+          {!isPublicVariant && <BlogActions slug={blog?.slug} />}
         </div>
       </div>
 
