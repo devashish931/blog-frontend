@@ -24,16 +24,13 @@ export const BlogCard = ({
     <Item variant="outline">
       <ItemContent className="flex flex-row gap-1">
         <span className="grow text-sm font-bold capitalize leading-snug">
-          <Link href={link}>{title}</Link>
+          <Link href={link}>{title}</Link>{" "}
         </span>
-        <div className="flex items-center justify-between gap-2">
-          {author && isPublicVariant ? <Author {...author} /> : null}
-          {category && (
-            <span className="text-xs text-muted-foreground capitalize">
-              {category?.name}
-            </span>
-          )}
-        </div>
+        {category && (
+          <span className="px-2 py-0.5 border border-border text-xs rounded-sm text-muted-foreground">
+            {category?.name}
+          </span>
+        )}
       </ItemContent>
     </Item>
   );
