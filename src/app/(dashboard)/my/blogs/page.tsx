@@ -15,7 +15,7 @@ export default async function MyBlogsPage() {
   return (
     <div className="flex flex-col flex-1">
       <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
-        <BlogList blogs={blogs} emptyVariant="my" />
+        <BlogList blogs={blogs} variant="private" />
       </div>
     </div>
   );

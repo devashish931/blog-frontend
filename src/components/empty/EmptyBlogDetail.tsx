@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SearchX } from "lucide-react";
 
 import {
@@ -9,8 +8,8 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/lib/constants";
+import { BackButton } from "../backButton";
 
 interface EmptyBlogDetailProps {
   backHref?: string;
@@ -32,9 +31,7 @@ export default function EmptyBlogDetail({
         </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button asChild size="sm" variant="outline">
-          <Link href={backHref}>← Back to all posts</Link>
-        </Button>
+        <BackButton label="Back to all posts" href={backHref} />
       </EmptyContent>
     </Empty>
   );

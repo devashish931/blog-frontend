@@ -1,5 +1,6 @@
 "use client";
 
+import { BackButton } from "@/components/backButton";
 import { PasswordField } from "@/components/passwordField";
 import { Button } from "@/components/ui/button";
 import { ROUTES, ValidationMessages } from "@/lib/constants";
@@ -11,7 +12,6 @@ import { passwordChangeService } from "@/services/user.service";
 import { useAuth } from "@/store/auth.store";
 import { PasswordChangeInputs } from "@/types/auth.types";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useTransition } from "react";
@@ -129,12 +129,7 @@ export default function PasswordChangePage() {
         </form>
 
         <p className="text-center text-sm text-muted-foreground">
-          <Link
-            href={ROUTES.my.profile.root}
-            className="text-foreground font-medium hover:underline underline-offset-4"
-          >
-            ← Back to profile
-          </Link>
+          <BackButton label="Back to profile" href={ROUTES.my.profile.root} />
         </p>
       </div>
     </div>

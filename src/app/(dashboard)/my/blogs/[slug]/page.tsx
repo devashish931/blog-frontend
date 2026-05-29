@@ -34,7 +34,7 @@ export default async function MyBlogDetailPage({
       <BlogDetail
         blog={blogData}
         backHref={ROUTES.my.blogs.list}
-        backLabel="← Back to my posts"
+        backLabel="Back to my posts"
         showActions
       />
     </div>

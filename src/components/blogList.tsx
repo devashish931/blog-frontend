@@ -1,26 +1,19 @@
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemHeader,
-  ItemTitle,
-} from "@/components/ui/item";
-import { ROUTES } from "@/lib/constants";
+import { ItemGroup } from "@/components/ui/item";
 
 import { IBlog } from "@/types/blog.types";
-import Link from "next/link";
+
 import { EmptyBlogList, EmptyMyBlogList } from "@/components/empty";
+import { BlogCard } from "./blogCard";
 
 interface BlogListProps {
   blogs: IBlog[];
-  emptyVariant?: "public" | "my";
+  variant?: "public" | "private";
 }
 export default async function BlogList({
   blogs,
-  emptyVariant = "public",
+  variant = "public",
 }: BlogListProps) {
-  const isPublicVariant = emptyVariant === "public";
+  const isPublicVariant = variant === "public";
 
   if (!blogs?.length) {
     return isPublicVariant ? <EmptyBlogList /> : <EmptyMyBlogList />;
@@ -28,31 +21,9 @@ export default async function BlogList({
 
   return (
     <ItemGroup>
-      {blogs.map(
-        (blog: { slug: string; title: string; description?: string }) => (
-          <Item key={blog.slug} variant="outline">
-            <ItemContent>
-              <ItemHeader>
-                <ItemTitle className="text-sm">
-                  <Link
-                    href={
-                      isPublicVariant
-                        ? ROUTES.blogs.detail(blog.slug)
-                        : ROUTES.my.blogs.detail(blog.slug)
-                    }
-                    className="hover:underline"
-                  >
-                    {blog.title}
-                  </Link>
-                </ItemTitle>
-              </ItemHeader>
-              {blog.description && (
-                <ItemDescription>{blog.description}</ItemDescription>
-              )}
-            </ItemContent>
-          </Item>
-        ),
-      )}
+      {blogs.map((blog) => (
+        <BlogCard key={blog.slug} variant={variant} {...blog} />
+      ))}
     </ItemGroup>
   );
 }

@@ -1,3 +1,6 @@
+import { IUser } from "./auth.types";
+import { ICategory } from "./category.types";
+
 export enum BLOG_STATUS {
   DRAFT = "DRAFT",
   PUBLISHED = "PUBLISHED",
@@ -8,11 +11,11 @@ export interface IBlog {
   title: string;
   content: string;
   slug: string;
-  category: string;
+  category: ICategory;
   status: BLOG_STATUS;
   publishedAt: string | null;
   createdAt: string;
-  createdBy: string;
+  author: Partial<IUser>;
   updatedBy: string;
 }
 

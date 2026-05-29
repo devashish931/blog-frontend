@@ -1,11 +1,5 @@
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemHeader,
-  ItemTitle,
-} from "@/components/ui/item";
+import BlogList from "@/components/blogList";
+
 import { ROUTES } from "@/lib/constants";
 import { getBlogs } from "@/services/blogs.service";
 import Link from "next/link";
@@ -41,39 +35,9 @@ export default async function Home() {
 
       <section className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-5">
         <h2 className="text-base font-semibold">Recent Posts</h2>
-        {!blogs?.length ? (
-          <p className="text-sm text-muted-foreground">No posts yet.</p>
-        ) : (
-          <ItemGroup>
-            {blogs
-              .slice(0, 5)
-              .map(
-                (blog: {
-                  slug: string;
-                  title: string;
-                  description?: string;
-                }) => (
-                  <Item key={blog.slug} variant="outline">
-                    <ItemContent>
-                      <ItemHeader>
-                        <ItemTitle className="text-sm">
-                          <Link
-                            href={ROUTES.blogs.detail(blog.slug)}
-                            className="hover:underline"
-                          >
-                            {blog.title}
-                          </Link>
-                        </ItemTitle>
-                      </ItemHeader>
-                      {blog.description && (
-                        <ItemDescription>{blog.description}</ItemDescription>
-                      )}
-                    </ItemContent>
-                  </Item>
-                ),
-              )}
-          </ItemGroup>
-        )}
+
+        <BlogList blogs={blogs} />
+
         {blogs?.length > 5 && (
           <Link
             href={ROUTES.blogs.list}

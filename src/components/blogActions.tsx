@@ -10,6 +10,7 @@ import { deleteMyBlog } from "@/services/blogs.service";
 import { ApiError } from "@/lib/error";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { EditIcon, TrashIcon } from "lucide-react";
 
 interface BlogActionsProps {
   slug: string;
@@ -50,9 +51,11 @@ export const BlogActions = ({
   }
 
   return (
-    <div className="flex items-center gap-2 shrink-0 pt-8">
+    <div className="flex items-center gap-2 shrink-0">
       <Button variant="outline" asChild>
-        <Link href={ROUTES.my.blogs.edit(slug)}>Edit</Link>
+        <Link href={ROUTES.my.blogs.edit(slug)}>
+          <EditIcon /> Edit
+        </Link>
       </Button>
       <Button
         onClick={onBlogDelete}
@@ -61,7 +64,7 @@ export const BlogActions = ({
         className="border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
         disabled={isDeletePending}
       >
-        {isDeletePending ? "Deleting..." : "Delete"}
+        <TrashIcon /> {isDeletePending ? "Deleting..." : "Delete"}
       </Button>
     </div>
   );

@@ -1,5 +1,5 @@
+import { BackButton } from "@/components/backButton";
 import { ROUTES } from "@/lib/constants";
-import Link from "next/link";
 
 const inputClass =
   "flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
@@ -37,12 +37,7 @@ export default function ForgotPasswordPage() {
 
         <p className="text-center text-sm text-muted-foreground">
           Remembered it?{" "}
-          <Link
-            href={ROUTES.auth.login}
-            className="text-foreground font-medium hover:underline underline-offset-4"
-          >
-            Back to login
-          </Link>
+          <BackButton label="Back to login" href={ROUTES.auth.login} hideIcon />
         </p>
       </div>
     </div>
