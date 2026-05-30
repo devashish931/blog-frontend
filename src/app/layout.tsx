@@ -10,6 +10,8 @@ import { IUser } from "@/types/auth.types";
 import { getMyInfo } from "@/services/user.service";
 import { AuthInitiator } from "@/components/authInitiator";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { cookies } from "next/headers";
+import { COOKIE_KEYS } from "@/lib/enums";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -36,8 +38,13 @@ export default async function RootLayout({
   let user: Nullable<IUser> = null;
 
   try {
-    const { data } = await getMyInfo();
-    user = data || null;
+    const cookieStore = await cookies();
+    const token = cookieStore.get(COOKIE_KEYS.AUTH_TOKEN);
+
+    if (token) {
+      const { data } = await getMyInfo();
+      user = data || null;
+    }
   } catch (error) {
     console.error("Auth fetch failed in PublicLayout:", error);
   }

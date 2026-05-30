@@ -4,6 +4,7 @@ import { COOKIE_KEYS, ErrorTypes } from "./enums";
 import { getValidationErrors, isOnClient } from "./utils";
 import { cookieStore } from "./cookieStore";
 import { ROUTES } from "./constants";
+import { redirect } from "next/navigation";
 
 export const axiosClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
@@ -29,8 +30,38 @@ axiosClient.interceptors.request.use(async (config) => {
 
 axiosClient.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     if (!error?.response) {
+      let currentPath = "/";
+      if (isOnClient()) {
+        currentPath = window.location.pathname;
+      } else {
+        const { headers } = await import("next/headers");
+        const headersList = await headers();
+
+        const currentUrl =
+          headersList.get("x-url") || headersList.get("referer") || "";
+
+        try {
+          currentPath = new URL(currentUrl).pathname;
+        } catch {
+          currentPath = currentUrl;
+        }
+      }
+
+      const protectedBaseRoutes = ["/my"];
+      const isPathProtected = protectedBaseRoutes?.some((r) =>
+        currentPath?.startsWith(r),
+      );
+      if (isPathProtected) {
+        if (isOnClient()) {
+          window.location.href = ROUTES.home;
+        } else {
+          console.log("current path", { isPathProtected, currentPath });
+          redirect(ROUTES.home);
+        }
+      }
+
       throw new ApiError(
         "network error, Check your connection",
         ErrorTypes.NetworkError,

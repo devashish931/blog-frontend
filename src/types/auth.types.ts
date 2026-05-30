@@ -25,3 +25,8 @@ export type PasswordChangeInputs = {
   newPassword: string;
   confirmNewPassword: string;
 };
+
+export type ProfileUpdateInputs = {
+  name: string;
+  username: string;
+};
