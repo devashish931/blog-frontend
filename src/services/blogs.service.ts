@@ -1,10 +1,38 @@
 import { axiosClient } from "@/lib/axios";
-import { BlogInputs } from "@/types/blog.types";
+import { BlogInputs, IBlog } from "@/types/blog.types";
+import { getSanitizedQuery } from "@/lib/utils";
 
 const BASE_ROUTE = "blogs";
 
-export const getBlogs = async () => {
-  const response = await axiosClient.get(`${BASE_ROUTE}`);
+export interface BlogQueryParams {
+  search?: string;
+  status?: string;
+  sort?: string;
+  category?: string;
+  dateRange?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface BlogsResponse {
+  blogs: IBlog[];
+  pagination: {
+    total: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPrevPage: boolean;
+    currentPage: number;
+    limit: number;
+  };
+}
+
+export const getBlogs = async (
+  params?: BlogQueryParams,
+): Promise<BlogsResponse> => {
+  const query = params ? getSanitizedQuery(params) : "";
+  const response = await axiosClient.get(
+    `${BASE_ROUTE}${query ? `?${query}` : ""}`,
+  );
   return response.data.data;
 };
 
@@ -18,8 +46,13 @@ export const createMyBlog = async (data: BlogInputs) => {
   return response?.data;
 };
 
-export const getMyBlogs = async () => {
-  const response = await axiosClient.get(`${BASE_ROUTE}/mine`);
+export const getMyBlogs = async (
+  params?: BlogQueryParams,
+): Promise<BlogsResponse> => {
+  const query = params ? getSanitizedQuery(params) : "";
+  const response = await axiosClient.get(
+    `${BASE_ROUTE}/mine${query ? `?${query}` : ""}`,
+  );
   return response.data.data;
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ChangeEvent, JSX, useEffect, useState } from "react";
+import React, { JSX, useState } from "react";
 import { Field, FieldError, FieldLabel } from "./ui/field";
 import { Select as SelectPrimitive } from "radix-ui";
 
@@ -13,10 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "./ui/select";
-import { InputField } from "./inputField";
-import { useDebounce } from "@/hooks/useDebounce";
-
-import { SearchIcon } from "lucide-react";
+import { SearchInput } from "./searchInput";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
 export interface SelectFieldProps<
@@ -50,19 +47,6 @@ export const SelectField = <T extends FieldValues>({
 }: SelectFieldProps<T>): JSX.Element => {
   const [search, setSearch] = useState("");
 
-  const debouncedSearch = useDebounce(search);
-
-  useEffect(() => {
-    if (searchable) {
-      onSearchChange?.(debouncedSearch);
-    }
-  }, [debouncedSearch, searchable, onSearchChange]);
-
-  const searchChangeHandler = (event: ChangeEvent<HTMLInputElement>) => {
-    const value = event?.target?.value;
-    setSearch(value?.trim());
-  };
-
   return (
     <Field data-invalid={!!error}>
       <FieldLabel htmlFor={name} className="gap-0.5">
@@ -87,16 +71,14 @@ export const SelectField = <T extends FieldValues>({
             </SelectTrigger>
             <SelectContent position={"popper"}>
               {searchable && (
-                <div className="relative p-1 pb-0">
-                  <InputField
-                    id="select-input"
-                    name="select-input"
+                <div className="p-1 pb-0">
+                  <SearchInput
                     value={search}
-                    onChange={searchChangeHandler}
-                    className="border-gray-500 pl-8 h-8"
+                    onChange={(v) => setSearch(v.trim())}
+                    onDebouncedChange={(v) => searchable && onSearchChange?.(v)}
+                    debounceMs={500}
                     placeholder="Search in options"
                   />
-                  <SearchIcon className="absolute top-3 left-3 text-gray-300 w-4 h-4" />
                 </div>
               )}
               <SelectGroup>
