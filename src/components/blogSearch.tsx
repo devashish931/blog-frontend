@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchInput } from "@/components/searchInput";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 interface BlogSearchProps {
@@ -19,11 +19,16 @@ export function BlogSearch({
 }: BlogSearchProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [value, setValue] = useState(currentSearch);
 
   const pushSearch = (search: string) => {
-    const params = new URLSearchParams();
-    if (search) params.set("search", search);
+    const params = new URLSearchParams(searchParams.toString());
+    if (search) {
+      params.set("search", search);
+    } else {
+      params.delete("search");
+    }
     params.delete("page");
     const qs = params.toString();
     router.push(`${pathname}${qs ? `?${qs}` : ""}`);

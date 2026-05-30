@@ -28,6 +28,7 @@ interface MyBlogsPageProps {
 export default async function MyBlogsPage({ searchParams }: MyBlogsPageProps) {
   const { search, status, sort, category, dateRange, page } =
     await searchParams;
+
   const currentPage = Math.max(1, Number(page) || 1);
 
   let blogs: IBlog[] = [];
@@ -78,7 +79,9 @@ export default async function MyBlogsPage({ searchParams }: MyBlogsPageProps) {
         </div>
 
         <div className="flex flex-col gap-3">
-          <BlogSearch currentSearch={search} placeholder="Search your posts…" />
+          <Suspense>
+            <BlogSearch currentSearch={search} placeholder="Search your posts…" />
+          </Suspense>
           <Suspense>
             <BlogFilter
               currentStatus={status}

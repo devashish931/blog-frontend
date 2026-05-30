@@ -30,3 +30,12 @@ export const getSanitizedQuery = (queryObject: Record<string, any>) => {
 
   return searchParams?.toString();
 };
+
+export function formatDate(dateStr: string) {
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+  return formatter.format(new Date(dateStr));
+}

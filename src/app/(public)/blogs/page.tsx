@@ -57,7 +57,9 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
           </Button>
         </div>
 
-        <BlogSearch currentSearch={search} placeholder="Search posts…" />
+        <Suspense>
+          <BlogSearch currentSearch={search} placeholder="Search posts…" />
+        </Suspense>
 
         <BlogList blogs={blogs} />
 
