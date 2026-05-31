@@ -22,6 +22,8 @@ export function isOnClient() {
 export const getSanitizedQuery = (queryObject: Record<string, any>) => {
   const searchParams = new URLSearchParams();
 
+  if (!queryObject) return "";
+
   Object.entries(queryObject)?.forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
       searchParams.set(key, String(value));
@@ -31,11 +33,25 @@ export const getSanitizedQuery = (queryObject: Record<string, any>) => {
   return searchParams?.toString();
 };
 
+export function getReadingTime(content: string) {
+  const words = content.trim().split(/\s+/).length;
+  const minutes = Math.ceil(words / 200);
+  return `${minutes} min read`;
+}
+
 export function formatDate(dateStr: string) {
-  const formatter = new Intl.DateTimeFormat("en-US", {
+  const date = new Date(dateStr);
+
+  if (isNaN(date.getTime())) return "";
+
+  const currentYear = new Date().getFullYear();
+  const isPastYear = date.getFullYear() < currentYear;
+
+  const options: Intl.DateTimeFormatOptions = {
     month: "short",
     day: "numeric",
-    year: "numeric",
-  });
-  return formatter.format(new Date(dateStr));
+    ...(isPastYear && { year: "numeric" }),
+  };
+
+  return new Intl.DateTimeFormat("en-US", options).format(date);
 }

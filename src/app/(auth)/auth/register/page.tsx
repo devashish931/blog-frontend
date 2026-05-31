@@ -14,7 +14,7 @@ import { RegisterInputs } from "@/types/auth.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import z from "zod";
@@ -62,7 +62,15 @@ export default function RegisterPage() {
 
   const [isOTPPending, startOTPTransition] = useTransition();
   const [isRegisterPending, startRegisterTransition] = useTransition();
+  const [otpCooldown, setOtpCooldown] = useState(0);
+  const [otpSent, setOtpSent] = useState(false);
   const router = useRouter();
+
+  useEffect(() => {
+    if (otpCooldown <= 0) return;
+    const timer = setTimeout(() => setOtpCooldown((c: number) => c - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [otpCooldown]);
 
   const onSubmit = (data: RegisterInputs) => {
     startRegisterTransition(async () => {
@@ -89,6 +97,8 @@ export default function RegisterPage() {
           const response = await getRegistrationOTPService(email);
           if (response?.success) {
             toast.success("OTP sent to your email!");
+            setOtpSent(true);
+            setOtpCooldown(60);
           } else {
             toast.error(
               response?.message || "Failed to send OTP. Please try again.",
@@ -147,9 +157,17 @@ export default function RegisterPage() {
               size="sm"
               className="w-fit"
               variant="outline"
-              disabled={!!formErrors.email?.message || isOTPPending}
+              disabled={
+                !!formErrors.email?.message || isOTPPending || otpCooldown > 0
+              }
             >
-              get OTP
+              {isOTPPending
+                ? "Sending…"
+                : otpCooldown > 0
+                  ? `Resend in ${otpCooldown}s`
+                  : otpSent
+                    ? "Resend OTP"
+                    : "Get OTP"}
             </Button>
           </div>
 

@@ -15,6 +15,7 @@ interface FilterSelectProps {
   defaultLabel?: string;
   onSelect?: (value: string) => void;
   options: readonly { label: string; value: string }[];
+  hidden?: boolean;
 }
 
 export const FilterSelect = ({
@@ -23,7 +24,10 @@ export const FilterSelect = ({
   defaultLabel,
   onSelect,
   options,
+  hidden,
 }: FilterSelectProps) => {
+  if (hidden) return null;
+
   return (
     <Select value={value || defaultValue} onValueChange={onSelect}>
       <SelectTrigger>

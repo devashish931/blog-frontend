@@ -80,7 +80,10 @@ export default async function MyBlogsPage({ searchParams }: MyBlogsPageProps) {
 
         <div className="flex flex-col gap-3">
           <Suspense>
-            <BlogSearch currentSearch={search} placeholder="Search your posts…" />
+            <BlogSearch
+              currentSearch={search}
+              placeholder="Search your posts…"
+            />
           </Suspense>
           <Suspense>
             <BlogFilter

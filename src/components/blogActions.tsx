@@ -120,7 +120,6 @@ export const BlogActions = ({
             {isPublished ? "Unpublish" : "Publish"}
           </Button>
         </TooltipTrigger>
-
         <TooltipContent>Remove from Archive to Publish</TooltipContent>
       </Tooltip>
 

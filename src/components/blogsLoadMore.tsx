@@ -4,21 +4,39 @@ import { useState } from "react";
 import { IBlog } from "@/types/blog.types";
 import { getBlogs } from "@/services/blogs.service";
 import { BlogCard } from "@/components/blogCard";
-import { ItemGroup } from "@/components/ui/item";
+import { Item, ItemContent, ItemGroup } from "@/components/ui/item";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import EmptyBlogList from "@/components/empty/EmptyBlogList";
 
 const LIMIT = 10;
 
+const BlogCardSkeleton = () => (
+  <Item variant="outline">
+    <ItemContent className="flex flex-row gap-2 items-center">
+      <Skeleton className="h-4 w-2/3" />
+      <Skeleton className="h-5 w-14 rounded-sm" />
+    </ItemContent>
+  </Item>
+);
+
 interface BlogsLoadMoreProps {
   initialBlogs: IBlog[];
   search?: string;
+  category?: string;
+  author?: string;
+  dateRange?: string;
+  sort?: string;
   hasMore?: boolean;
 }
 
 export function BlogsLoadMore({
   initialBlogs,
   search,
+  category,
+  author,
+  sort,
+  dateRange,
   hasMore,
 }: BlogsLoadMoreProps) {
   const [blogs, setBlogs] = useState<IBlog[]>(initialBlogs);
@@ -30,7 +48,15 @@ export function BlogsLoadMore({
     setLoading(true);
     try {
       const nextPage = page + 1;
-      const data = await getBlogs({ search, page: nextPage, limit: LIMIT });
+      const data = await getBlogs({
+        search,
+        category,
+        author,
+        sort,
+        dateRange,
+        page: nextPage,
+        limit: LIMIT,
+      });
       setHasMoreBlogs(data?.pagination?.hasNextPage);
       setBlogs((prev) => [...prev, ...(data?.blogs ?? [])]);
       setPage(nextPage);
@@ -52,19 +78,25 @@ export function BlogsLoadMore({
           <BlogCard key={blog.slug} {...blog} />
         ))}
       </ItemGroup>
-      {hasMoreBlogs ? (
+
+      {loading ? (
+        <ItemGroup>
+          {Array.from({ length: 3 }).map((_, i) => (
+            <BlogCardSkeleton key={i} />
+          ))}
+        </ItemGroup>
+      ) : hasMoreBlogs ? (
         <Button
           variant="outline"
           size="sm"
           onClick={loadMore}
-          disabled={loading}
           className="self-center"
         >
-          {loading ? "Loading…" : "Load more"}
+          Load more
         </Button>
       ) : (
         <p className="text-sm text-muted-foreground text-center">
-          You have reached to the end.
+          You have reached the end.
         </p>
       )}
     </div>

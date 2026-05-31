@@ -26,7 +26,7 @@ const SORT_OPTIONS = [
   { label: "Newest first", value: "newest" },
   { label: "Oldest first", value: "oldest" },
   { label: "A–Z", value: "a-z" },
-  { label: "Recently published", value: "recently-published" },
+  { label: "Z-A", value: "z-a" },
 ] as const;
 
 interface BlogFilterProps {
@@ -35,6 +35,12 @@ interface BlogFilterProps {
   currentCategory?: string;
   currentDateRange?: string;
   categories?: ICategory[];
+  hide?: {
+    status?: boolean;
+    dateRange?: boolean;
+    category?: boolean;
+    sort?: boolean;
+  };
 }
 
 export function BlogFilter({
@@ -43,6 +49,7 @@ export function BlogFilter({
   currentCategory = "",
   currentDateRange = "",
   categories = [],
+  hide,
 }: BlogFilterProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -69,7 +76,7 @@ export function BlogFilter({
 
   return (
     <div className="flex gap-2.5 items-center justify-between">
-      <ButtonGroup>
+      <ButtonGroup hidden={hide?.status}>
         {STATUS_FILTERS.map(({ label, value }) => (
           <Button
             key={label}
@@ -90,6 +97,7 @@ export function BlogFilter({
           defaultLabel="Any Time"
           options={DATE_RANGE_FILTERS}
           onSelect={(v) => updateParam("dateRange", v === "__all" ? "" : v)}
+          hidden={hide?.dateRange}
         />
 
         <FilterSelect
@@ -97,6 +105,7 @@ export function BlogFilter({
           defaultValue="newest"
           options={SORT_OPTIONS}
           onSelect={(v) => updateParam("sort", v === "newest" ? "" : v)}
+          hidden={hide?.sort}
         />
 
         {categories.length > 0 && (
@@ -106,6 +115,7 @@ export function BlogFilter({
             defaultLabel="All Categories"
             options={categoryOptions}
             onSelect={(v) => updateParam("category", v === "__all" ? "" : v)}
+            hidden={hide?.category}
           />
         )}
       </div>

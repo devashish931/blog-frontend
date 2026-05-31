@@ -4,10 +4,12 @@ import { BlogActions } from "./blogActions";
 import { Author } from "./author";
 import { BackButton } from "./backButton";
 import { BlogStatus } from "./blogStatus";
+import { CopyLinkButton } from "./copyLinkButton";
+import { getReadingTime } from "@/lib/utils";
 
 interface BlogDetailProps {
   blog: IBlog;
-  backHref: string;
+  backHref?: string;
   backLabel?: string;
   variant?: "public" | "private";
 }
@@ -37,7 +39,17 @@ export const BlogDetail = ({
               {!isPublicVariant && <BlogStatus status={status} />}
             </div>
             <h1 className="text-3xl font-bold tracking-tight">{blog.title}</h1>
-            {author && isPublicVariant ? <Author {...author} /> : null}
+            {isPublicVariant ? (
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                {author && <Author {...author} />}
+                <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <span>{getReadingTime(blog.content)}</span>
+                  <CopyLinkButton />
+                </div>
+              </div>
+            ) : (
+              author && <Author {...author} />
+            )}
           </div>
           {!isPublicVariant && (
             <BlogActions slug={blog?.slug} status={status} />

@@ -10,6 +10,7 @@ export interface BlogQueryParams {
   sort?: string;
   category?: string;
   dateRange?: string;
+  author?: string;
   page?: number;
   limit?: number;
 }
@@ -30,6 +31,7 @@ export const getBlogs = async (
   params?: BlogQueryParams,
 ): Promise<BlogsResponse> => {
   const query = params ? getSanitizedQuery(params) : "";
+
   const response = await axiosClient.get(
     `${BASE_ROUTE}${query ? `?${query}` : ""}`,
   );

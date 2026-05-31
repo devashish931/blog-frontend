@@ -1,31 +1,48 @@
 import { BlogsLoadMore } from "@/components/blogsLoadMore";
 import { BlogSearch } from "@/components/blogSearch";
+
 import { ROUTES } from "@/lib/constants";
 import { getBlogs } from "@/services/blogs.service";
+import { getCategories } from "@/services/category.service";
 import { IBlog } from "@/types/blog.types";
+import { ICategory } from "@/types/category.types";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { PenLine } from "lucide-react";
+import { BlogFilter } from "@/components/blogFilter";
 
 const LIMIT = 10;
 
 interface BlogsPageProps {
-  searchParams: Promise<{ search?: string }>;
+  searchParams: Promise<{
+    search?: string;
+    category?: string;
+    sort?: string;
+    dateRange?: string;
+  }>;
 }
 
 export default async function BlogsPage({ searchParams }: BlogsPageProps) {
-  const { search } = await searchParams;
+  const { search, category, sort, dateRange } = await searchParams;
 
   let blogs: IBlog[] = [];
   let total = 0;
   let hasMore = true;
+  let categories: ICategory[] = [];
 
   try {
-    const data = await getBlogs({ search, page: 1, limit: LIMIT });
-    blogs = data?.blogs || [];
-    total = data?.pagination?.total ?? blogs.length;
-    hasMore = data?.pagination?.hasNextPage;
+    const [blogsData, categoriesData] = await Promise.all([
+      getBlogs({ search, category, sort, page: 1, limit: LIMIT, dateRange }),
+      getCategories(),
+    ]);
+
+    blogs = blogsData?.blogs || [];
+    total = blogsData?.pagination?.total ?? blogs.length;
+    hasMore = blogsData?.pagination?.hasNextPage;
+    categories = Array.isArray(categoriesData)
+      ? categoriesData
+      : categoriesData?.categories || [];
   } catch (error) {
     console.error("Error fetching blogs:", error);
   }
@@ -54,15 +71,32 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
           </Button>
         </div>
 
-        <Suspense>
-          <BlogSearch currentSearch={search} placeholder="Search posts…" />
-        </Suspense>
+        <div className="flex flex-col gap-3">
+          <Suspense>
+            <BlogSearch currentSearch={search} placeholder="Search posts…" />
+          </Suspense>
+          <Suspense>
+            <BlogFilter
+              hide={{ status: true }}
+              currentSort={sort}
+              currentCategory={category}
+              currentDateRange={dateRange}
+              categories={categories}
+            />
+          </Suspense>
+        </div>
 
         <BlogsLoadMore
-          key={search ?? ""}
+          key={
+            [search, category, sort, dateRange].filter(Boolean).join("-") ||
+            "all"
+          }
           initialBlogs={blogs}
           hasMore={hasMore}
           search={search}
+          category={category}
+          dateRange={dateRange}
+          sort={sort}
         />
       </div>
     </div>

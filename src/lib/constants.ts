@@ -54,6 +54,9 @@ export const ROUTES = {
     list: "/blogs",
     detail: (slug: string) => `/blogs/${slug}`,
   },
+  authors: {
+    profile: (username: string) => `/u/${username}`,
+  },
   auth: {
     login: "/auth/login",
     registration: "/auth/register",
