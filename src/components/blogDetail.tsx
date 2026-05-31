@@ -1,8 +1,9 @@
-import { BLOG_STATUS, IBlog } from "@/types/blog.types";
+import { IBlog } from "@/types/blog.types";
 import { JSX } from "react";
 import { BlogActions } from "./blogActions";
 import { Author } from "./author";
 import { BackButton } from "./backButton";
+import { BlogStatus } from "./blogStatus";
 
 interface BlogDetailProps {
   blog: IBlog;
@@ -33,17 +34,7 @@ export const BlogDetail = ({
                   {category?.name}
                 </span>
               )}
-              {!isPublicVariant && (
-                <span
-                  className={`px-2 py-0.5 text-xs rounded-sm border w-fit ${
-                    status === BLOG_STATUS.PUBLISHED
-                      ? "border-emerald-500/40 text-emerald-600 dark:text-emerald-400"
-                      : "border-border text-muted-foreground"
-                  }`}
-                >
-                  {status === BLOG_STATUS.PUBLISHED ? "Published" : "Draft"}
-                </span>
-              )}
+              {!isPublicVariant && <BlogStatus status={status} />}
             </div>
             <h1 className="text-3xl font-bold tracking-tight">{blog.title}</h1>
             {author && isPublicVariant ? <Author {...author} /> : null}

@@ -1,6 +1,5 @@
-import BlogList from "@/components/blogList";
+import { BlogsLoadMore } from "@/components/blogsLoadMore";
 import { BlogSearch } from "@/components/blogSearch";
-import { BlogPagination } from "@/components/blogPagination";
 import { ROUTES } from "@/lib/constants";
 import { getBlogs } from "@/services/blogs.service";
 import { IBlog } from "@/types/blog.types";
@@ -12,23 +11,21 @@ import { PenLine } from "lucide-react";
 const LIMIT = 10;
 
 interface BlogsPageProps {
-  searchParams: Promise<{ search?: string; page?: string }>;
+  searchParams: Promise<{ search?: string }>;
 }
 
 export default async function BlogsPage({ searchParams }: BlogsPageProps) {
-  const { search, page } = await searchParams;
-  const currentPage = Math.max(1, Number(page) || 1);
+  const { search } = await searchParams;
 
   let blogs: IBlog[] = [];
   let total = 0;
-  let totalPages = 1;
+  let hasMore = true;
 
   try {
-    const data = await getBlogs({ search, page: currentPage, limit: LIMIT });
-
+    const data = await getBlogs({ search, page: 1, limit: LIMIT });
     blogs = data?.blogs || [];
     total = data?.pagination?.total ?? blogs.length;
-    totalPages = data?.pagination?.totalPages ?? Math.ceil(total / LIMIT);
+    hasMore = data?.pagination?.hasNextPage;
   } catch (error) {
     console.error("Error fetching blogs:", error);
   }
@@ -61,19 +58,12 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
           <BlogSearch currentSearch={search} placeholder="Search posts…" />
         </Suspense>
 
-        <BlogList blogs={blogs} />
-
-        {totalPages > 1 && (
-          <Suspense>
-            <BlogPagination currentPage={currentPage} totalPages={totalPages} />
-          </Suspense>
-        )}
-
-        {totalPages > 1 && (
-          <p className="text-xs text-muted-foreground text-center">
-            Page {currentPage} of {totalPages}
-          </p>
-        )}
+        <BlogsLoadMore
+          key={search ?? ""}
+          initialBlogs={blogs}
+          hasMore={hasMore}
+          search={search}
+        />
       </div>
     </div>
   );

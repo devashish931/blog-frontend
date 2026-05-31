@@ -1,3 +1,5 @@
+import z from "zod";
+
 export const ValidationMessages = {
   EMAIL_REQUIRED: "Email is required",
   EMAIL_INVALID: "Please enter a valid email address",
@@ -56,6 +58,7 @@ export const ROUTES = {
     login: "/auth/login",
     registration: "/auth/register",
     forgotPassword: "/auth/forgot-password",
+    resetPassword: "/auth/reset-password",
     changePassword: "/auth/change-password",
   },
   my: {
@@ -71,4 +74,22 @@ export const ROUTES = {
       edit: "/my/profile/edit",
     },
   },
+};
+
+export const Validations = {
+  password: z
+    .string()
+    .nonempty({ error: ValidationMessages.PASSWORD_REQUIRED })
+    .min(8, { error: ValidationMessages.PASSWORD_TOO_SHORT })
+    .regex(/[A-Z]/, {
+      error: ValidationMessages.PASSWORD_NO_UPPERCASE_LETTER,
+    })
+    .regex(/[a-z]/, {
+      error: ValidationMessages.PASSWORD_NO_LOWERCASE_LETTER,
+    })
+    .regex(/[0-9]/, { error: ValidationMessages.PASSWORD_NO_NUMBER })
+    .regex(/[^a-zA-Z0-9]/, {
+      error: ValidationMessages.PASSWORD_NO_SPECIAL_LETTER,
+    })
+    .max(32, { error: ValidationMessages.PASSWORD_TOO_LONG }),
 };

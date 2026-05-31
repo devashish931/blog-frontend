@@ -3,7 +3,7 @@
 import { BackButton } from "@/components/backButton";
 import { PasswordField } from "@/components/passwordField";
 import { Button } from "@/components/ui/button";
-import { ROUTES, ValidationMessages } from "@/lib/constants";
+import { ROUTES, ValidationMessages, Validations } from "@/lib/constants";
 import { cookieStore } from "@/lib/cookieStore";
 import { COOKIE_KEYS } from "@/lib/enums";
 import { ApiError } from "@/lib/error";
@@ -24,21 +24,7 @@ const passwordChangeValidationSchema = z
     currentPassword: z
       .string()
       .min(1, { error: ValidationMessages.CURRENT_PASSWORD_REQUIRED }),
-    newPassword: z
-      .string()
-      .nonempty({ error: ValidationMessages.PASSWORD_REQUIRED })
-      .min(8, { error: ValidationMessages.PASSWORD_TOO_SHORT })
-      .regex(/[A-Z]/, {
-        error: ValidationMessages.PASSWORD_NO_UPPERCASE_LETTER,
-      })
-      .regex(/[a-z]/, {
-        error: ValidationMessages.PASSWORD_NO_LOWERCASE_LETTER,
-      })
-      .regex(/[0-9]/, { error: ValidationMessages.PASSWORD_NO_NUMBER })
-      .regex(/[^a-zA-Z0-9]/, {
-        error: ValidationMessages.PASSWORD_NO_SPECIAL_LETTER,
-      })
-      .max(32, { error: ValidationMessages.PASSWORD_TOO_LONG }),
+    newPassword: Validations.password,
     confirmNewPassword: z
       .string()
       .nonempty({ error: ValidationMessages.CONFIRM_NEW_PASSWORD_REQUIRED }),
@@ -120,10 +106,7 @@ export default function PasswordChangePage() {
             {...register("confirmNewPassword")}
           />
 
-          <Button
-            type="submit"
-            disabled={Object.values(formErrors)?.length > 0 || isPending}
-          >
+          <Button type="submit" disabled={isPending}>
             Update Password
           </Button>
         </form>

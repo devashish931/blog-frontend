@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertAction, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import {
   Archive,
   ArrowRight,
@@ -13,23 +13,8 @@ import {
   FileEdit,
   FileText,
 } from "lucide-react";
-
-const STATUS_CONFIG = {
-  [BLOG_STATUS.PUBLISHED]: {
-    label: "Published",
-    className:
-      "text-green-700 bg-green-50 border-green-200 dark:text-green-400 dark:bg-green-950/40 dark:border-green-800",
-  },
-  [BLOG_STATUS.DRAFT]: {
-    label: "Draft",
-    className:
-      "text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-400 dark:bg-amber-950/40 dark:border-amber-800",
-  },
-  [BLOG_STATUS.ARCHIVED]: {
-    label: "Archived",
-    className: "text-muted-foreground bg-muted border-border",
-  },
-};
+import { BlogStatus } from "@/components/blogStatus";
+import { getMyStats } from "@/services/user.service";
 
 export default async function MyPage() {
   let total = 0;
@@ -39,20 +24,16 @@ export default async function MyPage() {
   let recentBlogs: IBlog[] = [];
 
   try {
-    const [allData, publishedData, draftData, archivedData] = await Promise.all(
-      [
-        getMyBlogs({ limit: 5 }),
-        getMyBlogs({ status: BLOG_STATUS.PUBLISHED, limit: 1 }),
-        getMyBlogs({ status: BLOG_STATUS.DRAFT, limit: 1 }),
-        getMyBlogs({ status: BLOG_STATUS.ARCHIVED, limit: 1 }),
-      ],
-    );
+    const [recentPosts, stats] = await Promise.all([
+      getMyBlogs({ limit: 5 }),
+      getMyStats(),
+    ]);
 
-    total = allData?.pagination?.total ?? 0;
-    recentBlogs = allData?.blogs ?? [];
-    published = publishedData?.pagination?.total ?? 0;
-    drafts = draftData?.pagination?.total ?? 0;
-    archived = archivedData?.pagination?.total ?? 0;
+    recentBlogs = recentPosts?.blogs ?? [];
+    total = stats?.blogs.all ?? 0;
+    published = stats?.blogs.published ?? 0;
+    drafts = stats?.blogs.draft ?? 0;
+    archived = stats?.blogs.archived ?? 0;
   } catch (error) {
     console.error("Dashboard data fetch error:", error);
   }
@@ -125,7 +106,6 @@ export default async function MyPage() {
         ) : (
           <div className="flex flex-col divide-y divide-border rounded-lg border border-border overflow-hidden">
             {recentBlogs.map((blog) => {
-              const statusConf = STATUS_CONFIG[blog.status];
               return (
                 <div
                   key={blog.slug}
@@ -138,14 +118,7 @@ export default async function MyPage() {
                     {blog.title}
                   </Link>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span
-                      className={cn(
-                        "inline-flex items-center rounded-sm border px-1.5 py-0.5 text-xs font-medium",
-                        statusConf.className,
-                      )}
-                    >
-                      {statusConf.label}
-                    </span>
+                    <BlogStatus status={blog?.status} />
                     <span className="text-xs text-muted-foreground whitespace-nowrap">
                       {formatDate(blog.createdAt)}
                     </span>

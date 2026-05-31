@@ -20,8 +20,17 @@ export type RegisterInputs = {
   confirmPassword: string;
 };
 
+export type ForgotPasswordInputs = {
+  email: string;
+};
+
 export type PasswordChangeInputs = {
   currentPassword: string;
+  newPassword: string;
+  confirmNewPassword: string;
+};
+
+export type ResetPasswordInputs = {
   newPassword: string;
   confirmNewPassword: string;
 };

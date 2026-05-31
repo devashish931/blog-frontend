@@ -80,3 +80,13 @@ export const unpublishMyBlog = async (slug: string) => {
   const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/unpublish`);
   return response?.data;
 };
+
+export const archiveMyBlog = async (slug: string) => {
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/archive`);
+  return response?.data;
+};
+
+export const unarchiveMyBlog = async (slug: string) => {
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/unarchive`);
+  return response?.data;
+};

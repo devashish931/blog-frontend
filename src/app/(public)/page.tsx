@@ -5,7 +5,7 @@ import { getBlogs } from "@/services/blogs.service";
 import Link from "next/link";
 
 export default async function Home() {
-  const blogsData = await getBlogs();
+  const blogsData = await getBlogs({ limit: 10 });
   const blogs = blogsData?.blogs;
 
   return (

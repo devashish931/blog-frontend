@@ -2,15 +2,24 @@
 
 import { ROUTES } from "@/lib/constants";
 import {
+  archiveMyBlog,
   deleteMyBlog,
   publishMyBlog,
+  unarchiveMyBlog,
   unpublishMyBlog,
 } from "@/services/blogs.service";
 import { useAuth } from "@/store/auth.store";
 import { useConfirmDialog } from "@/store/confirmDialog.store";
 import { BLOG_STATUS } from "@/types/blog.types";
 import { ApiError } from "@/lib/error";
-import { Globe, Pencil, Trash2, EyeOff } from "lucide-react";
+import {
+  Globe,
+  Pencil,
+  Trash2,
+  EyeOff,
+  ArchiveIcon,
+  ArchiveRestoreIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { JSX, useTransition } from "react";
@@ -33,9 +42,11 @@ export const BlogActions = ({
   const { token } = useAuth();
   const [isDeletePending, startDeleteTransition] = useTransition();
   const [isPublishPending, startPublishTransition] = useTransition();
+  const [isArchivePending, startArchiveTransition] = useTransition();
   const router = useRouter();
 
   const isPublished = status === BLOG_STATUS.PUBLISHED;
+  const isArchived = status === BLOG_STATUS.ARCHIVED;
 
   const deleteBlog = () => {
     startDeleteTransition(async () => {
@@ -74,21 +85,44 @@ export const BlogActions = ({
     });
   };
 
+  const onArchiveToggle = () => {
+    startArchiveTransition(async () => {
+      try {
+        if (isArchived) {
+          await unarchiveMyBlog(slug);
+          toast.success("Blog removed from Archive");
+        } else {
+          await archiveMyBlog(slug);
+          toast.success("Blog moved to Archive");
+        }
+        router.refresh();
+      } catch (error) {
+        if (error instanceof ApiError) toast.error(error?.message);
+      }
+    });
+  };
+
   if (!slug || !token) {
     return null;
   }
 
   return (
     <div className="flex items-center gap-1 shrink-0">
-      <Button
-        variant="outline"
-        size="sm"
-        onClick={onPublishToggle}
-        disabled={isPublishPending}
-      >
-        {isPublished ? <EyeOff /> : <Globe />}
-        {isPublished ? "Unpublish" : "Publish"}
-      </Button>
+      <Tooltip open={isArchived && !isArchivePending ? undefined : false}>
+        <TooltipTrigger asChild>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={onPublishToggle}
+            disabled={isPublishPending || isArchived}
+          >
+            {isPublished ? <EyeOff /> : <Globe />}
+            {isPublished ? "Unpublish" : "Publish"}
+          </Button>
+        </TooltipTrigger>
+
+        <TooltipContent>Remove from Archive to Publish</TooltipContent>
+      </Tooltip>
 
       <Tooltip>
         <TooltipTrigger asChild>
@@ -99,6 +133,20 @@ export const BlogActions = ({
           </Button>
         </TooltipTrigger>
         <TooltipContent>Edit</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            onClick={onArchiveToggle}
+            disabled={isArchivePending}
+          >
+            {isArchived ? <ArchiveRestoreIcon /> : <ArchiveIcon />}
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{isArchived ? "Un Archive" : "Archive"}</TooltipContent>
       </Tooltip>
 
       <Tooltip>

@@ -3,7 +3,7 @@
 import { InputField } from "@/components/inputField";
 import { PasswordField } from "@/components/passwordField";
 import { Button } from "@/components/ui/button";
-import { ROUTES, ValidationMessages } from "@/lib/constants";
+import { ROUTES, ValidationMessages, Validations } from "@/lib/constants";
 import { ApiError } from "@/lib/error";
 
 import {
@@ -40,21 +40,7 @@ const registrationValidationSchema = z
       .string()
       .nonempty({ error: ValidationMessages.OTP_REQUIRED })
       .length(4, { error: ValidationMessages.OTP_INCORRECT_LENGTH }),
-    password: z
-      .string()
-      .nonempty({ error: ValidationMessages.PASSWORD_REQUIRED })
-      .min(8, { error: ValidationMessages.PASSWORD_TOO_SHORT })
-      .regex(/[A-Z]/, {
-        error: ValidationMessages.PASSWORD_NO_UPPERCASE_LETTER,
-      })
-      .regex(/[a-z]/, {
-        error: ValidationMessages.PASSWORD_NO_LOWERCASE_LETTER,
-      })
-      .regex(/[0-9]/, { error: ValidationMessages.PASSWORD_NO_NUMBER })
-      .regex(/[^a-zA-Z0-9]/, {
-        error: ValidationMessages.PASSWORD_NO_SPECIAL_LETTER,
-      })
-      .max(32, { error: ValidationMessages.PASSWORD_TOO_LONG }),
+    password: Validations.password,
     confirmPassword: z
       .string()
       .nonempty({ error: ValidationMessages.CONFIRM_PASSWORD_REQUIRED }),
@@ -196,10 +182,7 @@ export default function RegisterPage() {
             {...register("confirmPassword")}
           />
 
-          <Button
-            type="submit"
-            disabled={!!Object.keys(formErrors)?.length || isRegisterPending}
-          >
+          <Button type="submit" disabled={isRegisterPending}>
             Create Account
           </Button>
         </form>

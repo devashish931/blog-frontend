@@ -1,10 +1,50 @@
-import { BackButton } from "@/components/backButton";
-import { ROUTES } from "@/lib/constants";
+"use client";
 
-const inputClass =
-  "flex h-9 w-full rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50";
+import { BackButton } from "@/components/backButton";
+import { InputField } from "@/components/inputField";
+import { Button } from "@/components/ui/button";
+import { ROUTES, ValidationMessages } from "@/lib/constants";
+import { ApiError } from "@/lib/error";
+import { sendPasswordResetLinkService } from "@/services/auth.service";
+import { ForgotPasswordInputs } from "@/types/auth.types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useTransition } from "react";
+import { useForm } from "react-hook-form";
+import { toast } from "sonner";
+import z from "zod";
+
+const forgotPasswordValidationSchema = z.object({
+  email: z
+    .string()
+    .trim()
+    .nonempty({ error: ValidationMessages.EMAIL_REQUIRED })
+    .pipe(z.email({ error: ValidationMessages.EMAIL_INVALID })),
+});
 
 export default function ForgotPasswordPage() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors: formErrors },
+    reset,
+  } = useForm<ForgotPasswordInputs>({
+    resolver: zodResolver(forgotPasswordValidationSchema),
+  });
+
+  const [isPending, startTransition] = useTransition();
+
+  const onSubmit = (data: ForgotPasswordInputs) => {
+    startTransition(async () => {
+      try {
+        await sendPasswordResetLinkService(data?.email);
+        toast?.success("If You are registered user, Reset link has been sent.");
+        reset();
+      } catch (error) {
+        if (error instanceof ApiError) toast.error(error?.message);
+      }
+    });
+  };
+
   return (
     <div className="flex flex-col flex-1 items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm flex flex-col gap-6">
@@ -17,22 +57,17 @@ export default function ForgotPasswordPage() {
           </p>
         </div>
 
-        <form className="flex flex-col gap-4">
-          <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium">Email</label>
-            <input
-              type="email"
-              placeholder="you@example.com"
-              className={inputClass}
-            />
-          </div>
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+          <InputField
+            label="Email"
+            placeholder="you@example.com"
+            error={formErrors?.email?.message}
+            {...register("email")}
+          />
 
-          <button
-            type="submit"
-            className="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-medium h-9 px-4 hover:opacity-90 transition-opacity"
-          >
+          <Button type="submit" disabled={isPending}>
             Send Reset Link
-          </button>
+          </Button>
         </form>
 
         <p className="text-center text-sm text-muted-foreground">

@@ -1,15 +1,14 @@
 "use client";
 
 import { SearchInput } from "@/components/searchInput";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ROUTES } from "@/lib/constants";
 import { useAuth } from "@/store/auth.store";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 export const Navbar = () => {
-  const { isLoggedIn, isAuthInitializing } = useAuth();
-  const router = useRouter();
+  const { isLoggedIn, isAuthInitializing, user } = useAuth();
 
   const [searchValue, setSearchValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -26,7 +25,7 @@ export const Navbar = () => {
           Blogs
         </Link>
 
-        <div className="flex items-center justify-between gap-1">
+        <div className="flex items-center justify-between gap-2">
           <SearchInput
             ref={inputRef}
             value={searchValue}
@@ -42,20 +41,18 @@ export const Navbar = () => {
           {isAuthInitializing ? null : (
             <nav className="flex items-center gap-1">
               {isLoggedIn ? (
-                <>
-                  <Link
-                    href={ROUTES.my.profile.root}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-muted"
-                  >
-                    Profile
-                  </Link>
-                  <Link
-                    href={ROUTES.my.dashboard}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors px-3 py-1.5 rounded-md hover:bg-muted"
-                  >
-                    My Space
-                  </Link>
-                </>
+                <Link href={ROUTES.my.dashboard} className="rounded-full">
+                  <Avatar size="sm" className="w-9! h-9!">
+                    <AvatarFallback>
+                      {(user?.name ?? user?.username ?? "U")
+                        .split(" ")
+                        .map((w: string) => w[0])
+                        .join("")
+                        .toUpperCase()
+                        .slice(0, 2)}
+                    </AvatarFallback>
+                  </Avatar>
+                </Link>
               ) : (
                 <>
                   <Link

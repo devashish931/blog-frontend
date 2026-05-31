@@ -96,10 +96,7 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          <Button
-            type="submit"
-            disabled={Object.keys(formErrors)?.length > 0 || isPending}
-          >
+          <Button type="submit" disabled={isPending}>
             {isPending ? "Signing In..." : "Sign In"}
           </Button>
         </form>

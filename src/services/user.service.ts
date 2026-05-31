@@ -15,3 +15,8 @@ export const updateMyProfile = async (data: ProfileUpdateInputs) => {
   const response = await axiosClient.patch("me", data);
   return response?.data;
 };
+
+export const getMyStats = async () => {
+  const response = await axiosClient.get("me/stats");
+  return response?.data?.data;
+};

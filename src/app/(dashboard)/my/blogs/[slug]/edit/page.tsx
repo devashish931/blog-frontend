@@ -40,7 +40,7 @@ export default async function UpdateBlogPage({
 
         <BlogForm
           action="update"
-          values={{ title, content, category }}
+          values={{ title, content, category: category?.slug }}
           slug={slug}
         />
       </div>
