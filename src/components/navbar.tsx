@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchInput } from "@/components/searchInput";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ROUTES } from "@/lib/constants";
 import { useAuth } from "@/store/auth.store";
 import Link from "next/link";
@@ -43,6 +43,7 @@ export const Navbar = () => {
               {isLoggedIn ? (
                 <Link href={ROUTES.my.dashboard} className="rounded-full">
                   <Avatar size="sm" className="w-9! h-9!">
+                    <AvatarImage src={user?.avatar?.url || undefined} />
                     <AvatarFallback>
                       {(user?.name ?? user?.username ?? "U")
                         .split(" ")

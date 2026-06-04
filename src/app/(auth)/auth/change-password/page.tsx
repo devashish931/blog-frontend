@@ -66,8 +66,7 @@ export default function PasswordChangePage() {
   };
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm flex flex-col gap-6">
+    <div className="w-full max-w-sm flex flex-col gap-6">
         <div className="flex flex-col gap-1 text-center">
           <h1 className="text-2xl font-bold tracking-tight">Change Password</h1>
           <p className="text-sm text-muted-foreground">
@@ -115,6 +114,5 @@ export default function PasswordChangePage() {
           <BackButton label="Back to profile" href={ROUTES.my.profile.root} />
         </p>
       </div>
-    </div>
   );
 }

@@ -1,5 +1,10 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
+import {
+  Item,
+  ItemContent,
+  ItemDescription,
+  ItemTitle,
+} from "@/components/ui/item";
 import { ROUTES } from "@/lib/constants";
 import { getMyInfo } from "@/services/user.service";
 import { IUser } from "@/types/auth.types";
@@ -26,38 +31,39 @@ export default async function ProfilePage() {
 
   return (
     <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Avatar size="lg" className="size-14!">
-            <AvatarImage />
-            <AvatarFallback className="text-base">
-              {user?.name?.[0]?.toUpperCase()}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col gap-0.5">
-            <h1 className="text-lg font-semibold tracking-tight">
-              {user?.name}
-            </h1>
-            <p className="text-xs text-muted-foreground">{user?.email}</p>
-          </div>
+      <div className="w-full flex flex-col items-center text-center">
+        <Avatar size="lg" className="w-28! h-28! mb-2">
+          <AvatarImage src={user?.avatar?.url ?? undefined} />
+          <AvatarFallback className="text-2xl">
+            {user?.name?.[0]?.toUpperCase()}
+          </AvatarFallback>
+        </Avatar>
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-lg font-semibold tracking-tight">{user?.name}</h1>
+          <p className="text-xs text-muted-foreground">{user?.email}</p>
         </div>
-        <Link
-          href={ROUTES.my.profile.edit}
-          className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors border border-border rounded-md px-3 py-1.5 hover:bg-muted"
-        >
-          <Pencil className="size-3" />
-          Edit Profile
-        </Link>
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-          Details
-        </h2>
+        <div className="flex items-center gap-2 justify-between">
+          <h2 className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+            Details
+          </h2>
+          <Link
+            href={ROUTES.my.profile.edit}
+            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors border border-border rounded-md px-3 py-1.5 hover:bg-muted"
+          >
+            <Pencil className="size-3" />
+            Edit Profile
+          </Link>
+        </div>
         <div className="flex flex-col gap-px">
           {[
             { label: "Name", value: user?.name },
-            { label: "Username", value: user?.username ? `@${user.username}` : null },
+            {
+              label: "Username",
+              value: user?.username ? `@${user.username}` : null,
+            },
             { label: "Email", value: user?.email },
             { label: "Member since", value: memberSince },
           ].map(({ label, value }) => (

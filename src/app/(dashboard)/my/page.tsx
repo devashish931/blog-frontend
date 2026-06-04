@@ -46,7 +46,7 @@ export default async function MyPage() {
   ];
 
   return (
-    <div className="max-w-3xl mx-auto flex flex-col gap-8">
+    <div className="max-w-3xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Overview</h1>
         <p className="text-xs text-muted-foreground mt-0.5">

@@ -21,17 +21,11 @@ export default async function BlogDetailPage({
 
   if (!blogData) {
     return (
-      <div className="flex flex-col flex-1">
-        <div className="max-w-2xl mx-auto w-full px-4 py-10">
-          <EmptyBlogDetail />
-        </div>
+      <div className="max-w-2xl mx-auto w-full px-4 py-10">
+        <EmptyBlogDetail />
       </div>
     );
   }
 
-  return (
-    <div className="flex flex-col flex-1">
-      <BlogDetail blog={blogData} backHref={ROUTES.blogs.list} />
-    </div>
-  );
+  return <BlogDetail blog={blogData} backHref={ROUTES.blogs.list} />;
 }

@@ -26,8 +26,7 @@ export default async function AuthorProfilePage({
   const initials = username.slice(0, 2).toUpperCase();
 
   return (
-    <div className="flex flex-col flex-1">
-      <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
+    <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
         <div className="flex flex-col items-center gap-3 text-center">
           <Avatar size="lg" className="w-16! h-16!">
             <AvatarFallback className="text-lg">{initials}</AvatarFallback>
@@ -57,6 +56,5 @@ export default async function AuthorProfilePage({
           </div>
         )}
       </div>
-    </div>
   );
 }

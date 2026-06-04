@@ -9,7 +9,7 @@ export default async function Home() {
   const blogs = blogsData?.blogs;
 
   return (
-    <div className="flex flex-col flex-1">
+    <>
       <section className="flex flex-col items-center justify-center gap-5 px-4 py-20 text-center border-b border-border">
         <div className="flex flex-col gap-2">
           <h1 className="text-4xl font-bold tracking-tight">Blogs</h1>
@@ -33,7 +33,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-5">
+      <section className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
         <h2 className="text-base font-semibold">Recent Posts</h2>
 
         <BlogList blogs={blogs} />
@@ -47,6 +47,6 @@ export default async function Home() {
           </Link>
         )}
       </section>
-    </div>
+    </>
   );
 }

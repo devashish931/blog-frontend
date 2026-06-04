@@ -48,8 +48,7 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
   }
 
   return (
-    <div className="flex flex-col flex-1">
-      <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
+    <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-0.5">
             <h1 className="text-2xl font-bold tracking-tight">All Posts</h1>
@@ -99,6 +98,5 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
           sort={sort}
         />
       </div>
-    </div>
   );
 }

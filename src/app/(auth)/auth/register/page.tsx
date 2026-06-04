@@ -112,109 +112,105 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex flex-col flex-1 items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm flex flex-col gap-6">
-        <div className="flex flex-col gap-1 text-center">
-          <h1 className="text-2xl font-bold tracking-tight">
-            Create an account
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Start writing and sharing today
-          </p>
-        </div>
-
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <InputField
-            label="Name"
-            type="text"
-            placeholder="Your name"
-            error={formErrors?.name?.message}
-            required
-            {...register("name")}
-          />
-
-          <InputField
-            label="Username"
-            type="text"
-            placeholder="Your username"
-            error={formErrors?.username?.message}
-            required
-            {...register("username")}
-          />
-
-          <div className="flex flex-col gap-1.5 items-end">
-            <InputField
-              label="Email"
-              type="email"
-              placeholder="you@example.com"
-              error={formErrors?.email?.message}
-              required
-              {...register("email")}
-            />
-            <Button
-              type="button"
-              onClick={getOTP}
-              size="sm"
-              className="w-fit"
-              variant="outline"
-              disabled={
-                !!formErrors.email?.message || isOTPPending || otpCooldown > 0
-              }
-            >
-              {isOTPPending
-                ? "Sending…"
-                : otpCooldown > 0
-                  ? `Resend in ${otpCooldown}s`
-                  : otpSent
-                    ? "Resend OTP"
-                    : "Get OTP"}
-            </Button>
-          </div>
-
-          <InputField
-            label="OTP"
-            type="string"
-            placeholder="1234"
-            minLength={4}
-            maxLength={4}
-            error={formErrors?.otp?.message}
-            required
-            {...register("otp")}
-          />
-
-          <PasswordField
-            label="Password"
-            placeholder="********"
-            error={formErrors?.password?.message}
-            minLength={8}
-            maxLength={32}
-            required
-            {...register("password")}
-          />
-
-          <PasswordField
-            label="Confirm Password"
-            placeholder="********"
-            error={formErrors?.confirmPassword?.message}
-            required
-            {...register("confirmPassword")}
-          />
-
-          <Button type="submit" disabled={isRegisterPending}>
-            Create Account
-          </Button>
-        </form>
-
-        <p className="text-center text-sm text-muted-foreground">
-          Already have an account?{" "}
-          <Link
-            href={ROUTES.auth.login}
-            className="text-foreground font-medium hover:underline underline-offset-4"
-          >
-            Sign in
-          </Link>
+    <div className="w-full max-w-sm flex flex-col gap-6">
+      <div className="flex flex-col gap-1 text-center">
+        <h1 className="text-2xl font-bold tracking-tight">Create an account</h1>
+        <p className="text-sm text-muted-foreground">
+          Start writing and sharing today
         </p>
       </div>
+
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+        <InputField
+          label="Name"
+          type="text"
+          placeholder="Your name"
+          error={formErrors?.name?.message}
+          required
+          {...register("name")}
+        />
+
+        <InputField
+          label="Username"
+          type="text"
+          placeholder="Your username"
+          error={formErrors?.username?.message}
+          required
+          {...register("username")}
+        />
+
+        <div className="flex flex-col gap-1.5 items-end">
+          <InputField
+            label="Email"
+            type="email"
+            placeholder="you@example.com"
+            error={formErrors?.email?.message}
+            required
+            {...register("email")}
+          />
+          <Button
+            type="button"
+            onClick={getOTP}
+            size="sm"
+            className="w-fit"
+            variant="outline"
+            disabled={
+              !!formErrors.email?.message || isOTPPending || otpCooldown > 0
+            }
+          >
+            {isOTPPending
+              ? "Sending…"
+              : otpCooldown > 0
+                ? `Resend in ${otpCooldown}s`
+                : otpSent
+                  ? "Resend OTP"
+                  : "Get OTP"}
+          </Button>
+        </div>
+
+        <InputField
+          label="OTP"
+          type="string"
+          placeholder="1234"
+          minLength={4}
+          maxLength={4}
+          error={formErrors?.otp?.message}
+          required
+          {...register("otp")}
+        />
+
+        <PasswordField
+          label="Password"
+          placeholder="********"
+          error={formErrors?.password?.message}
+          minLength={8}
+          maxLength={32}
+          required
+          {...register("password")}
+        />
+
+        <PasswordField
+          label="Confirm Password"
+          placeholder="********"
+          error={formErrors?.confirmPassword?.message}
+          required
+          {...register("confirmPassword")}
+        />
+
+        <Button type="submit" disabled={isRegisterPending}>
+          Create Account
+        </Button>
+      </form>
+
+      <p className="text-center text-sm text-muted-foreground">
+        Already have an account?{" "}
+        <Link
+          href={ROUTES.auth.login}
+          className="text-foreground font-medium hover:underline underline-offset-4"
+        >
+          Sign in
+        </Link>
+      </p>
     </div>
   );
 }

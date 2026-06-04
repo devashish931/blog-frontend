@@ -45,6 +45,8 @@ export const BlogValidationMessages = {
   TITLE_TOO_SHORT: "Title must be at least 8 characters",
   CATEGORY_REQUIRED: "Category is required",
   CONTENT_REQUIRED: "Content is required",
+  DESCRIPTION_REQUIRED: "Description is required",
+  DESCRIPTION_TOO_SHORT: "Description must be at least 20 characters",
   CONTENT_TOO_SHORT: "Content must be at least 20 characters",
 } as const;
 

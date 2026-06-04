@@ -28,7 +28,7 @@ export default async function UpdateBlogPage({
     );
   }
 
-  const { title, content, category } = blogData;
+  const { title, description, content, category, coverImage } = blogData;
 
   return (
     <div className="flex flex-col flex-1">
@@ -40,7 +40,7 @@ export default async function UpdateBlogPage({
 
         <BlogForm
           action="update"
-          values={{ title, content, category: category?.slug }}
+          values={{ title, description, content, category: category?.slug, coverImage: coverImage ?? undefined }}
           slug={slug}
         />
       </div>

@@ -31,6 +31,7 @@ export default async function ProfileEditPage() {
           username: user?.username ?? "",
         }}
         email={user?.email ?? ""}
+        avatar={user?.avatar?.url ?? undefined}
       />
     </div>
   );

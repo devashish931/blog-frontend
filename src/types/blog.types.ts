@@ -1,5 +1,6 @@
 import { IUser } from "./auth.types";
 import { ICategory } from "./category.types";
+import { Nullable, TImage } from "./common.types";
 
 export enum BLOG_STATUS {
   DRAFT = "DRAFT",
@@ -10,6 +11,7 @@ export enum BLOG_STATUS {
 export interface IBlog {
   title: string;
   content: string;
+  description: string;
   slug: string;
   category: ICategory;
   status: BLOG_STATUS;
@@ -17,10 +19,13 @@ export interface IBlog {
   createdAt: string;
   author: Partial<IUser>;
   updatedBy: string;
+  coverImage?: Nullable<TImage>;
 }
 
 export type BlogInputs = {
   title: string;
+  description: string;
   content: string;
   category: string;
+  coverImage?: TImage;
 };

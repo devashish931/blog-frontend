@@ -1,10 +1,12 @@
 "use client";
 
+import { ImageUpload } from "@/components/imageUpload";
 import { InputField } from "@/components/inputField";
 import { TextareaField } from "@/components/textareaField";
 import { Button } from "@/components/ui/button";
 import { BlogValidationMessages, ROUTES } from "@/lib/constants";
 import { ApiError } from "@/lib/error";
+import { UploadResult } from "@/services/upload.service";
 import { createMyBlog, updateMyBlog } from "@/services/blogs.service";
 import { BlogInputs } from "@/types/blog.types";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -42,6 +44,10 @@ const BlogValidationSchema = z.object({
       error: BlogValidationMessages.TITLE_REQUIRED,
     })
     .min(8, { error: BlogValidationMessages.TITLE_TOO_SHORT }),
+  description: z
+    .string()
+    .nonempty({ error: BlogValidationMessages.DESCRIPTION_REQUIRED })
+    .min(20, { error: BlogValidationMessages.DESCRIPTION_TOO_SHORT }),
   content: z
     .string()
     .nonempty({ error: BlogValidationMessages.CONTENT_REQUIRED })
@@ -50,6 +56,11 @@ const BlogValidationSchema = z.object({
     .string()
     .nonempty({ error: BlogValidationMessages.CATEGORY_REQUIRED }),
 });
+
+type BlogFormFields = Pick<
+  BlogInputs,
+  "title" | "description" | "content" | "category"
+>;
 
 interface BlogFormProps {
   action: FormAction;
@@ -68,12 +79,17 @@ export default function BlogForm({
     handleSubmit,
     control,
     formState: { errors: formErrors },
-  } = useForm<BlogInputs>({
+  } = useForm<BlogFormFields>({
     resolver: zodResolver(BlogValidationSchema),
     ...(action === "update" && values ? { defaultValues: values } : {}),
   });
   const [isPending, startTransition] = useTransition();
   const [categories, setCategories] = useState([]);
+  const [coverUpload, setCoverUpload] = useState<UploadResult | null>(null);
+
+  const coverImageValue =
+    coverUpload?.url ??
+    (action === "update" ? values?.coverImage?.url : undefined);
 
   const categoryOptions = useMemo(() => {
     return categories?.map(({ name, slug }) => ({ value: slug, label: name }));
@@ -96,20 +112,25 @@ export default function BlogForm({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const onSubmit = (data: BlogInputs) => {
+  const onSubmit = (data: BlogFormFields) => {
     startTransition(async () => {
       try {
         let response;
+        const payload: BlogInputs = {
+          ...data,
+          ...(coverUpload && {
+            coverImage: coverUpload,
+          }),
+        };
 
         if (action === "create") {
-          response = await createMyBlog(data);
+          response = await createMyBlog(payload);
         } else {
           if (!slugProp) {
             toast.error("Blog slug isn't provided");
             return;
-          } else {
-            response = await updateMyBlog(slugProp, data);
           }
+          response = await updateMyBlog(slugProp, payload);
         }
         toast.success(texts[action].successMessage);
         const _slug = response?.data?.slug;
@@ -122,6 +143,16 @@ export default function BlogForm({
 
   return (
     <form className="flex flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
+      <div className="flex flex-col gap-1.5">
+        <label className="text-sm font-medium">Cover Image</label>
+        <ImageUpload
+          type="blog"
+          value={coverImageValue}
+          onChange={setCoverUpload}
+          disabled={isPending}
+        />
+      </div>
+
       <InputField
         type="text"
         placeholder="Post title"
@@ -131,7 +162,7 @@ export default function BlogForm({
         {...register("title")}
       />
 
-      <SelectField<BlogInputs>
+      <SelectField<BlogFormFields>
         label="Category"
         required
         error={formErrors?.category?.message}
@@ -143,11 +174,23 @@ export default function BlogForm({
       />
 
       <TextareaField
+        placeholder="Write post description"
+        label="Description"
+        required
+        className="min-h-24"
+        error={formErrors?.description?.message}
+        maxLength={300}
+        control={control}
+        {...register("description")}
+      />
+
+      <TextareaField
         placeholder="Write your post..."
         label="Content"
         required
         className="min-h-48"
         error={formErrors?.content?.message}
+        control={control}
         {...register("content")}
       />
 

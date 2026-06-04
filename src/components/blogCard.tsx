@@ -16,20 +16,13 @@ export const BlogCard = ({
   slug,
   status,
   createdAt,
-  content,
+  description,
   variant = "public",
 }: BlogCardProps) => {
   const isPublicVariant = variant === "public";
   const link = isPublicVariant
     ? ROUTES.blogs.detail(slug)
     : ROUTES.my.blogs.detail(slug);
-
-  const getDisplayContent = (_content: string) => {
-    const displayContent = _content?.slice(0, 100);
-    if (displayContent?.length < _content?.length)
-      return displayContent + "...";
-    return displayContent;
-  };
 
   return (
     <Item variant="outline">
@@ -61,7 +54,9 @@ export const BlogCard = ({
             {category?.name}
           </Link>
         )}
-        <p>{getDisplayContent(content)}</p>
+        <p className="text-primary text-sm max-w-full line-clamp-2">
+          {description}
+        </p>
       </ItemContent>
     </Item>
   );

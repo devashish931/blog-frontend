@@ -8,7 +8,7 @@ export default async function PublicLayout({
   return (
     <>
       <Navbar />
-      {children}
+      <div className="flex flex-col flex-1">{children}</div>
     </>
   );
 }

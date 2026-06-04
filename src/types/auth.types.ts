@@ -1,8 +1,11 @@
+import { Nullable, TImage } from "./common.types";
+
 export interface IUser {
   email: string;
   password: string;
   name: string;
   username: string;
+  avatar?: Nullable<TImage>;
   createdAt: Date;
 }
 
@@ -38,4 +41,5 @@ export type ResetPasswordInputs = {
 export type ProfileUpdateInputs = {
   name: string;
   username: string;
+  avatar?: Nullable<TImage>;
 };
