@@ -1,6 +1,7 @@
 "use client";
 
 import { SearchInput } from "@/components/searchInput";
+import { SearchDialog } from "@/components/searchDialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ROUTES } from "@/lib/constants";
 import { useAuth } from "@/store/auth.store";
@@ -10,10 +11,16 @@ import { useRef, useState } from "react";
 export const Navbar = () => {
   const { isLoggedIn, isAuthInitializing, user } = useAuth();
 
-  const [searchValue, setSearchValue] = useState("");
+  const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleSearchBlur = () => {};
+  const openSearchDialog = () => {
+    setIsSearchDialogOpen(true);
+  };
+
+  const handleDialogOpenChange = (open: boolean) => {
+    setIsSearchDialogOpen(open);
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">
@@ -27,15 +34,16 @@ export const Navbar = () => {
 
         <div className="flex items-center justify-between gap-2">
           <SearchInput
+            readOnly
             ref={inputRef}
-            value={searchValue}
-            onChange={setSearchValue}
-            onBlur={handleSearchBlur}
+            value={""}
+            onClick={openSearchDialog}
+            onChange={() => {}}
             placeholder="Search posts…"
             containerClassName="w-48"
             searchIconClassName="w-3 h-3"
             clearButtonClassName="right-0.5"
-            className="h-7 text-xs pl-7 pr-7"
+            className="h-7 text-xs pl-7 pr-7 cursor-pointer"
           />
 
           {isAuthInitializing ? null : (
@@ -74,6 +82,11 @@ export const Navbar = () => {
           )}
         </div>
       </div>
+
+      <SearchDialog
+        open={isSearchDialogOpen}
+        onOpenChange={handleDialogOpenChange}
+      />
     </header>
   );
 };

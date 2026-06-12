@@ -72,6 +72,7 @@ export function AppSidebar() {
       resetAuthState();
       router.push(ROUTES.auth.login);
       cookieStore.removeItem(COOKIE_KEYS.AUTH_TOKEN);
+      cookieStore.removeItem(COOKIE_KEYS.REFRESH_TOKEN);
       toast.success("User logged out successfully");
     } catch (error) {
       console.error("error while logging out", error);

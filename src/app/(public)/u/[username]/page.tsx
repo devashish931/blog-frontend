@@ -27,34 +27,32 @@ export default async function AuthorProfilePage({
 
   return (
     <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <Avatar size="lg" className="w-16! h-16!">
-            <AvatarFallback className="text-lg">{initials}</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col gap-0.5">
-            <h1 className="text-xl font-semibold tracking-tight">
-              @{username}
-            </h1>
-            <p className="text-xs text-muted-foreground">
-              {total} {total === 1 ? "post" : "posts"}
-            </p>
-          </div>
-        </div>
-
-        {blogs.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center">
-            No posts found.
+      <div className="flex flex-col items-center gap-3 text-center">
+        <Avatar size="lg" className="w-16! h-16!">
+          <AvatarFallback className="text-lg">{initials}</AvatarFallback>
+        </Avatar>
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-xl font-semibold tracking-tight">@{username}</h1>
+          <p className="text-xs text-muted-foreground">
+            {total} {total === 1 ? "post" : "posts"}
           </p>
-        ) : (
-          <div className="flex flex-col gap-4">
-            <h2 className="text-sm font-semibold">Posts</h2>
-            <BlogsLoadMore
-              initialBlogs={blogs}
-              hasMore={hasMore}
-              author={username}
-            />
-          </div>
-        )}
+        </div>
       </div>
+
+      {blogs.length === 0 ? (
+        <p className="text-sm text-muted-foreground text-center">
+          No posts found.
+        </p>
+      ) : (
+        <div className="flex flex-col gap-4">
+          <h2 className="text-sm font-semibold">Posts</h2>
+          <BlogsLoadMore
+            initialBlogs={blogs}
+            hasMore={hasMore}
+            author={username}
+          />
+        </div>
+      )}
+    </div>
   );
 }

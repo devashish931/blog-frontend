@@ -19,6 +19,8 @@ import {
   UploadResult,
 } from "@/services/upload.service";
 import { cn } from "@/lib/utils";
+import { ApiError } from "@/lib/error";
+import { toast } from "sonner";
 
 async function getCroppedImg(imageSrc: string, pixelCrop: Area): Promise<File> {
   const image = new Image();
@@ -68,6 +70,7 @@ interface ImageUploadProps {
   name?: string;
   className?: string;
   disabled?: boolean;
+  DialogContentClassName?: string;
 }
 
 export function ImageUpload({
@@ -77,6 +80,7 @@ export function ImageUpload({
   name,
   className,
   disabled,
+  DialogContentClassName,
 }: ImageUploadProps) {
   const config = TYPE_CONFIG[type];
   const inputRef = useRef<HTMLInputElement>(null);
@@ -85,19 +89,48 @@ export function ImageUpload({
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [objectFit, setObjectFit] = useState<
+    "horizontal-cover" | "vertical-cover" | undefined
+  >("horizontal-cover");
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    console.log("file", file);
+
     const reader = new FileReader();
     reader.onload = () => {
       setImageSrc(reader.result as string);
       setCrop({ x: 0, y: 0 });
       setZoom(1);
+      setObjectFit("horizontal-cover");
     };
     reader.readAsDataURL(file);
     e.target.value = "";
   };
+
+  const onMediaLoaded = useCallback(
+    ({
+      naturalWidth,
+      naturalHeight,
+    }: {
+      naturalWidth: number;
+      naturalHeight: number;
+    }) => {
+      // wider than crop → vertical-cover fills height, width overflows → image covers crop area
+      // taller than crop → horizontal-cover fills width, height overflows → image covers crop area
+      setObjectFit(
+        naturalWidth / naturalHeight > config.aspect
+          ? "vertical-cover"
+          : "horizontal-cover",
+      );
+
+      setTimeout(() => {
+        setObjectFit(undefined);
+      }, 500);
+    },
+    [config.aspect],
+  );
 
   const onCropComplete = useCallback((_: Area, pixels: Area) => {
     setCroppedAreaPixels(pixels);
@@ -108,13 +141,11 @@ export function ImageUpload({
     setIsUploading(true);
     try {
       const file = await getCroppedImg(imageSrc, croppedAreaPixels);
-      console.log("file", file);
-
       const result = await uploadImageService(file, type);
-      console.log("result", result);
-
       onChange(result);
       setImageSrc(null);
+    } catch (error) {
+      if (error instanceof ApiError) toast.error(error?.message);
     } finally {
       setIsUploading(false);
     }
@@ -191,7 +222,12 @@ export function ImageUpload({
       >
         <DialogPortal>
           <DialogOverlay className="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-          <DialogContent className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-background rounded-xl shadow-xl p-5 flex flex-col gap-4 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
+          <DialogContent
+            className={cn(
+              "fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-background rounded-xl shadow-xl p-5 flex flex-col gap-4 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+              DialogContentClassName,
+            )}
+          >
             <DialogTitle className="text-base font-semibold capitalize">
               Crop {config.label}
             </DialogTitle>
@@ -210,9 +246,11 @@ export function ImageUpload({
                   aspect={config.aspect}
                   cropShape={config.cropShape}
                   showGrid={true}
+                  objectFit={objectFit}
                   onCropChange={setCrop}
                   onZoomChange={setZoom}
                   onCropComplete={onCropComplete}
+                  onMediaLoaded={onMediaLoaded}
                 />
               )}
             </div>

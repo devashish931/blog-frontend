@@ -4,11 +4,14 @@ import { isOnClient } from "./utils";
 function setItem(
   key: COOKIE_KEYS,
   value: string | number | boolean,
-  hours: number = 1,
+  hoursOrExpiry: number | Date = 1,
 ) {
   try {
     if (!isOnClient()) return;
-    const expires = new Date(Date.now() + hours * 60 * 60 * 1000).toUTCString();
+    const expires =
+      hoursOrExpiry instanceof Date
+        ? hoursOrExpiry.toUTCString()
+        : new Date(Date.now() + hoursOrExpiry * 60 * 60 * 1000).toUTCString();
     document.cookie = `${key}=${value}; expires=${expires}; path=/`;
   } catch (error) {
     console.error("Error occurred while setting item in cookie store:", error);
@@ -21,7 +24,7 @@ function getItem(key: COOKIE_KEYS) {
     const cookieString = document.cookie;
     const allCookies = cookieString.split(";").map((cookie) => cookie.trim());
     const cookie = allCookies.find((cookie) => cookie.startsWith(`${key}=`));
-    return cookie ? cookie.split("=")[1] : null;
+    return cookie ? cookie.split("=").slice(1).join("=") : null;
   } catch (error) {
     console.error(
       "Error occurred while getting item from cookie store:",

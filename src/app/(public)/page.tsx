@@ -1,6 +1,7 @@
 import BlogList from "@/components/blogList";
 
 import { ROUTES } from "@/lib/constants";
+
 import { getBlogs } from "@/services/blogs.service";
 import Link from "next/link";
 

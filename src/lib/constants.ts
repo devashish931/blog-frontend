@@ -73,6 +73,7 @@ export const ROUTES = {
       create: "/my/blogs/create",
       detail: (slug: string) => `/my/blogs/${slug}`,
       edit: (slug: string) => `/my/blogs/${slug}/edit`,
+      preview: (slug: string) => `/my/blogs/${slug}/preview`,
     },
     profile: {
       root: "/my/profile",
@@ -98,3 +99,6 @@ export const Validations = {
     })
     .max(32, { error: ValidationMessages.PASSWORD_TOO_LONG }),
 };
+
+export const FALLBACK_BLOG_COVER = "/images/blog-fallback.png";
+export const FALLBACK_BLOG_THUMBNAIL = "/images/blog-fallback-thumbnail.png";

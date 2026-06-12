@@ -150,6 +150,7 @@ export default function BlogForm({
           value={coverImageValue}
           onChange={setCoverUpload}
           disabled={isPending}
+          DialogContentClassName="w-2xl max-w-full!"
         />
       </div>
 

@@ -1,6 +1,7 @@
 import { BlogDetail } from "@/components/blogDetail";
 import { EmptyBlogDetail } from "@/components/empty";
 import { ROUTES } from "@/lib/constants";
+import { Variants } from "@/lib/enums";
 import { getMySingleBlog } from "@/services/blogs.service";
 import { IBlog } from "@/types/blog.types";
 import { Nullable } from "@/types/common.types";
@@ -35,7 +36,7 @@ export default async function MyBlogDetailPage({
         blog={blogData}
         backHref={ROUTES.my.blogs.list}
         backLabel="Back to my posts"
-        variant="private"
+        variant={Variants.PRIVATE}
       />
     </div>
   );

@@ -4,16 +4,17 @@ import { IBlog } from "@/types/blog.types";
 
 import { EmptyBlogList, EmptyMyBlogList } from "@/components/empty";
 import { BlogCard } from "./blogCard";
+import { Variants } from "@/lib/enums";
 
 interface BlogListProps {
   blogs: IBlog[];
-  variant?: "public" | "private";
+  variant?: Variants;
 }
 export default async function BlogList({
   blogs,
-  variant = "public",
+  variant = Variants.PUBLIC,
 }: BlogListProps) {
-  const isPublicVariant = variant === "public";
+  const isPublicVariant = variant === Variants.PUBLIC;
 
   if (!blogs?.length) {
     return isPublicVariant ? <EmptyBlogList /> : <EmptyMyBlogList />;

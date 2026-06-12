@@ -17,6 +17,7 @@ import {
   Pencil,
   Trash2,
   EyeOff,
+  Eye,
   ArchiveIcon,
   ArchiveRestoreIcon,
 } from "lucide-react";
@@ -26,19 +27,24 @@ import { JSX, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { Variants } from "@/lib/enums";
+import { Separator } from "./ui/separator";
 
-interface BlogActionsProps {
+interface BlogPrivateActionsProps {
   slug: string;
   status: BLOG_STATUS;
   onDeleteConfirm?: () => void;
+  variant?: Variants;
 }
 
-export const BlogActions = ({
+export const BlogPrivateActions = ({
   slug,
   status,
   onDeleteConfirm,
-}: BlogActionsProps): JSX.Element | null => {
+  variant = Variants.PRIVATE,
+}: BlogPrivateActionsProps): JSX.Element | null => {
   const { openConfirmDialog, onClose } = useConfirmDialog();
+
   const { token } = useAuth();
   const [isDeletePending, startDeleteTransition] = useTransition();
   const [isPublishPending, startPublishTransition] = useTransition();
@@ -102,7 +108,7 @@ export const BlogActions = ({
     });
   };
 
-  if (!slug || !token) {
+  if (!slug || !token || variant === Variants.PUBLIC) {
     return null;
   }
 
@@ -121,6 +127,17 @@ export const BlogActions = ({
           </Button>
         </TooltipTrigger>
         <TooltipContent>Remove from Archive to Publish</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button variant="ghost" size="icon-lg" asChild>
+            <Link href={ROUTES.my.blogs.preview(slug)}>
+              <Eye />
+            </Link>
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>Preview</TooltipContent>
       </Tooltip>
 
       <Tooltip>
@@ -148,6 +165,8 @@ export const BlogActions = ({
         <TooltipContent>{isArchived ? "Un Archive" : "Archive"}</TooltipContent>
       </Tooltip>
 
+      <Separator orientation="vertical" />
+
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
@@ -155,7 +174,7 @@ export const BlogActions = ({
             size="icon-lg"
             onClick={onBlogDelete}
             disabled={isDeletePending}
-            className="text-destructive hover:text-destructive hover:bg-destructive/10"
+            className="bg-destructive/10! text-destructive hover:text-destructive hover:bg-destructive/15!"
           >
             <Trash2 />
           </Button>

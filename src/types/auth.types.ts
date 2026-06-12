@@ -7,6 +7,7 @@ export interface IUser {
   username: string;
   avatar?: Nullable<TImage>;
   createdAt: Date;
+  bookmarks: string[]; // Array of blog slugs
 }
 
 export type LoginInputs = {

@@ -4,6 +4,7 @@ export enum LOCAL_STORAGE_KEYS {
 
 export enum COOKIE_KEYS {
   AUTH_TOKEN = "authToken",
+  REFRESH_TOKEN = "refreshToken",
 }
 
 export enum ErrorTypes {
@@ -11,4 +12,9 @@ export enum ErrorTypes {
   AuthenticationError = "AUTHENTICATION_ERROR",
   InternalServerError = "INTERNAL_SERVER_ERROR",
   NetworkError = "NETWORK_ERROR",
+}
+
+export enum Variants {
+  PUBLIC = "public",
+  PRIVATE = "private",
 }

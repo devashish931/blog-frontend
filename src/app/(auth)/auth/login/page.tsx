@@ -47,9 +47,15 @@ export default function LoginPage() {
       try {
         const response = await loginService(data);
 
-        const { token, ...user } = response?.data;
-        setAuthState({ isLoggedIn: true, user, token });
-        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, token);
+        const { accessToken, refreshToken, ...user } = response?.data;
+        setAuthState({
+          isLoggedIn: true,
+          user,
+          token: accessToken,
+          refreshToken,
+        });
+        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, accessToken);
+        cookieStore.setItem(COOKIE_KEYS.REFRESH_TOKEN, refreshToken, 30 * 24);
         localStore.setItem(LOCAL_STORAGE_KEYS.USER_DATA, user);
         toast.success("Login successful!");
         const redirect = searchParams.get("redirect") || ROUTES.my.dashboard;
@@ -62,53 +68,51 @@ export default function LoginPage() {
 
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
-        <div className="flex flex-col gap-1 text-center">
-          <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
-          <p className="text-sm text-muted-foreground">
-            Sign in to your account
-          </p>
+      <div className="flex flex-col gap-1 text-center">
+        <h1 className="text-2xl font-bold tracking-tight">Welcome back</h1>
+        <p className="text-sm text-muted-foreground">Sign in to your account</p>
+      </div>
+
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+        <InputField
+          label="Email"
+          type="email"
+          placeholder="you@example.com"
+          error={formErrors.email?.message}
+          required
+          {...register("email")}
+        />
+
+        <div className="flex flex-col gap-1.5">
+          <PasswordField
+            label="Password"
+            placeholder="********"
+            error={formErrors.password?.message}
+            required
+            {...register("password")}
+          />
+          <Link
+            href={ROUTES.auth.forgotPassword}
+            className="text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline text-right"
+          >
+            Forgot password?
+          </Link>
         </div>
 
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <InputField
-            label="Email"
-            type="email"
-            placeholder="you@example.com"
-            error={formErrors.email?.message}
-            required
-            {...register("email")}
-          />
+        <Button type="submit" disabled={isPending}>
+          {isPending ? "Signing In..." : "Sign In"}
+        </Button>
+      </form>
 
-          <div className="flex flex-col gap-1.5">
-            <PasswordField
-              label="Password"
-              placeholder="********"
-              error={formErrors.password?.message}
-              required
-              {...register("password")}
-            />
-            <Link
-              href={ROUTES.auth.forgotPassword}
-              className="text-xs text-muted-foreground hover:text-foreground transition-colors underline-offset-4 hover:underline text-right"
-            >
-              Forgot password?
-            </Link>
-          </div>
-
-          <Button type="submit" disabled={isPending}>
-            {isPending ? "Signing In..." : "Sign In"}
-          </Button>
-        </form>
-
-        <p className="text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
-          <Link
-            href={ROUTES.auth.registration}
-            className="text-foreground font-medium hover:underline underline-offset-4"
-          >
-            Register
-          </Link>
-        </p>
-      </div>
+      <p className="text-center text-sm text-muted-foreground">
+        Don&apos;t have an account?{" "}
+        <Link
+          href={ROUTES.auth.registration}
+          className="text-foreground font-medium hover:underline underline-offset-4"
+        >
+          Register
+        </Link>
+      </p>
+    </div>
   );
 }

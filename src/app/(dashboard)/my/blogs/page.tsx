@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PenLine } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Variants } from "@/lib/enums";
 
 const LIMIT = 10;
 
@@ -47,7 +48,7 @@ export default async function MyBlogsPage({ searchParams }: MyBlogsPageProps) {
         page: currentPage,
         limit: LIMIT,
       }),
-      getCategories(),
+      getCategories({}),
     ]);
 
     blogs = blogsData?.blogs || [];
@@ -62,52 +63,49 @@ export default async function MyBlogsPage({ searchParams }: MyBlogsPageProps) {
 
   return (
     <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex flex-col gap-0.5">
-            <h1 className="text-xl font-semibold tracking-tight">My Posts</h1>
-            <p className="text-xs text-muted-foreground">
-              {total} {total === 1 ? "post" : "posts"}
-            </p>
-          </div>
-          <Button asChild size="sm">
-            <Link href={ROUTES.my.blogs.create}>
-              <PenLine className="size-3" />
-              New Post
-            </Link>
-          </Button>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <Suspense>
-            <BlogSearch
-              currentSearch={search}
-              placeholder="Search your posts…"
-            />
-          </Suspense>
-          <Suspense>
-            <BlogFilter
-              currentStatus={status}
-              currentSort={sort}
-              currentCategory={category}
-              currentDateRange={dateRange}
-              categories={categories}
-            />
-          </Suspense>
-        </div>
-
-        <BlogList blogs={blogs} variant="private" />
-
-        {totalPages > 1 && (
-          <Suspense>
-            <BlogPagination currentPage={currentPage} totalPages={totalPages} />
-          </Suspense>
-        )}
-
-        {totalPages > 1 && (
-          <p className="text-xs text-muted-foreground text-center">
-            Page {currentPage} of {totalPages}
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex flex-col gap-0.5">
+          <h1 className="text-xl font-semibold tracking-tight">My Posts</h1>
+          <p className="text-xs text-muted-foreground">
+            {total} {total === 1 ? "post" : "posts"}
           </p>
-        )}
+        </div>
+        <Button asChild size="sm">
+          <Link href={ROUTES.my.blogs.create}>
+            <PenLine className="size-3" />
+            New Post
+          </Link>
+        </Button>
       </div>
+
+      <div className="flex flex-col gap-3">
+        <Suspense>
+          <BlogSearch currentSearch={search} placeholder="Search your posts…" />
+        </Suspense>
+        <Suspense>
+          <BlogFilter
+            currentStatus={status}
+            currentSort={sort}
+            currentCategory={category}
+            currentDateRange={dateRange}
+            categories={categories}
+          />
+        </Suspense>
+      </div>
+
+      <BlogList blogs={blogs} variant={Variants.PRIVATE} />
+
+      {totalPages > 1 && (
+        <Suspense>
+          <BlogPagination currentPage={currentPage} totalPages={totalPages} />
+        </Suspense>
+      )}
+
+      {totalPages > 1 && (
+        <p className="text-xs text-muted-foreground text-center">
+          Page {currentPage} of {totalPages}
+        </p>
+      )}
+    </div>
   );
 }

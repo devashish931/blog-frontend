@@ -54,9 +54,10 @@ export default function PasswordChangePage() {
       try {
         const response = await passwordChangeService(data);
 
-        const { token } = response?.data;
-        setToken(token);
-        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, token);
+        const { accessToken, refreshToken } = response?.data;
+        setToken(accessToken, refreshToken);
+        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, accessToken);
+        cookieStore.setItem(COOKIE_KEYS.REFRESH_TOKEN, accessToken, 24 * 30);
         toast.success("Password changed successfully");
         router.push(ROUTES.my.dashboard);
       } catch (error) {
@@ -67,52 +68,52 @@ export default function PasswordChangePage() {
 
   return (
     <div className="w-full max-w-sm flex flex-col gap-6">
-        <div className="flex flex-col gap-1 text-center">
-          <h1 className="text-2xl font-bold tracking-tight">Change Password</h1>
-          <p className="text-sm text-muted-foreground">
-            Update your account password.
-          </p>
-        </div>
-
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <PasswordField
-            label="Current Password"
-            placeholder="********"
-            error={formErrors?.currentPassword?.message}
-            minLength={8}
-            maxLength={32}
-            required
-            {...register("currentPassword")}
-          />
-
-          <PasswordField
-            label="New Password"
-            placeholder="********"
-            error={formErrors?.newPassword?.message}
-            minLength={8}
-            maxLength={32}
-            required
-            {...register("newPassword")}
-          />
-
-          <PasswordField
-            label="Confirm New Password"
-            placeholder="********"
-            error={formErrors?.confirmNewPassword?.message}
-            minLength={8}
-            maxLength={32}
-            required
-            {...register("confirmNewPassword")}
-          />
-
-          <Button type="submit" disabled={isPending}>
-            Update Password
-          </Button>
-        </form>
-
-        <p className="text-center text-sm text-muted-foreground">
-          <BackButton label="Back to profile" href={ROUTES.my.profile.root} />
+      <div className="flex flex-col gap-1 text-center">
+        <h1 className="text-2xl font-bold tracking-tight">Change Password</h1>
+        <p className="text-sm text-muted-foreground">
+          Update your account password.
         </p>
       </div>
+
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+        <PasswordField
+          label="Current Password"
+          placeholder="********"
+          error={formErrors?.currentPassword?.message}
+          minLength={8}
+          maxLength={32}
+          required
+          {...register("currentPassword")}
+        />
+
+        <PasswordField
+          label="New Password"
+          placeholder="********"
+          error={formErrors?.newPassword?.message}
+          minLength={8}
+          maxLength={32}
+          required
+          {...register("newPassword")}
+        />
+
+        <PasswordField
+          label="Confirm New Password"
+          placeholder="********"
+          error={formErrors?.confirmNewPassword?.message}
+          minLength={8}
+          maxLength={32}
+          required
+          {...register("confirmNewPassword")}
+        />
+
+        <Button type="submit" disabled={isPending}>
+          Update Password
+        </Button>
+      </form>
+
+      <p className="text-center text-sm text-muted-foreground">
+        <BackButton label="Back to profile" href={ROUTES.my.profile.root} />
+      </p>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
-import { axiosClient } from "@/lib/axios";
 import { BlogInputs, IBlog } from "@/types/blog.types";
 import { getSanitizedQuery } from "@/lib/utils";
+import { axiosClient } from "@/lib/axios";
 
 const BASE_ROUTE = "blogs";
 
@@ -31,7 +31,6 @@ export const getBlogs = async (
   params?: BlogQueryParams,
 ): Promise<BlogsResponse> => {
   const query = params ? getSanitizedQuery(params) : "";
-
   const response = await axiosClient.get(
     `${BASE_ROUTE}${query ? `?${query}` : ""}`,
   );
@@ -41,11 +40,6 @@ export const getBlogs = async (
 export const getSingleBlog = async (slug: string) => {
   const response = await axiosClient.get(`${BASE_ROUTE}/${slug}`);
   return response.data.data;
-};
-
-export const createMyBlog = async (data: BlogInputs) => {
-  const response = await axiosClient.post(BASE_ROUTE, data);
-  return response?.data;
 };
 
 export const getMyBlogs = async (
@@ -61,6 +55,11 @@ export const getMyBlogs = async (
 export const getMySingleBlog = async (slug: string) => {
   const response = await axiosClient.get(`${BASE_ROUTE}/mine/${slug}`);
   return response.data.data;
+};
+
+export const createMyBlog = async (data: BlogInputs) => {
+  const response = await axiosClient.post(BASE_ROUTE, data);
+  return response?.data;
 };
 
 export const updateMyBlog = async (slug: string, data: BlogInputs) => {
@@ -79,7 +78,7 @@ export const publishMyBlog = async (slug: string) => {
 };
 
 export const unpublishMyBlog = async (slug: string) => {
-  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/unpublish`);
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/un-publish`);
   return response?.data;
 };
 
@@ -89,6 +88,16 @@ export const archiveMyBlog = async (slug: string) => {
 };
 
 export const unarchiveMyBlog = async (slug: string) => {
-  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/unarchive`);
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/un-archive`);
+  return response?.data;
+};
+
+export const bookmarkMyBlog = async (slug: string) => {
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/bookmark`);
+  return response?.data;
+};
+
+export const unBookmarkMyBlog = async (slug: string) => {
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/un-bookmark`);
   return response?.data;
 };

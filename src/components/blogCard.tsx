@@ -1,13 +1,15 @@
 import { Item, ItemContent } from "./ui/item";
 import { IBlog } from "@/types/blog.types";
 import Link from "next/link";
-import { ROUTES } from "@/lib/constants";
+import { FALLBACK_BLOG_THUMBNAIL, ROUTES } from "@/lib/constants";
 import { BlogStatus } from "./blogStatus";
 import { formatDate } from "@/lib/utils";
 import { Separator } from "./ui/separator";
+import { Variants } from "@/lib/enums";
+import { ImageWithFallback } from "./imageWithFallback";
 
 interface BlogCardProps extends IBlog {
-  variant?: "public" | "private";
+  variant?: Variants;
 }
 
 export const BlogCard = ({
@@ -17,46 +19,59 @@ export const BlogCard = ({
   status,
   createdAt,
   description,
-  variant = "public",
+  coverImage,
+  variant = Variants.PUBLIC,
 }: BlogCardProps) => {
-  const isPublicVariant = variant === "public";
+  const isPublicVariant = variant === Variants?.PUBLIC;
   const link = isPublicVariant
     ? ROUTES.blogs.detail(slug)
     : ROUTES.my.blogs.detail(slug);
 
   return (
     <Item variant="outline">
-      <ItemContent className="flex flex-col gap-2">
-        <div className="flex gap-1 item-center">
-          <span className="grow text-sm font-bold capitalize leading-snug">
-            <Link href={link}>{title}</Link>
-          </span>
+      <ItemContent className="flex flex-row gap-2 items-start">
+        <Link href={link}>
+          <ImageWithFallback
+            fill
+            src={coverImage?.url || ""}
+            fallback={FALLBACK_BLOG_THUMBNAIL}
+            alt={title}
+            className="w-50 h-28.25 rounded-xs"
+          />
+        </Link>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {!isPublicVariant && <BlogStatus status={status} />}
-            {createdAt && (
-              <span className="text-xs text-muted-foreground whitespace-nowrap hidden sm:inline">
-                {formatDate(createdAt)}
-              </span>
-            )}
+        <div className="flex flex-col grow gap-1.5">
+          <div className="flex gap-1 item-center">
+            <span className="grow text-sm font-bold capitalize leading-snug">
+              <Link href={link}>{title}</Link>
+            </span>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {!isPublicVariant && <BlogStatus status={status} />}
+              {createdAt && (
+                <span className="text-xs text-muted-foreground whitespace-nowrap hidden sm:inline">
+                  {formatDate(createdAt)}
+                </span>
+              )}
+            </div>
           </div>
+          <Separator />
+          {category && (
+            <Link
+              href={
+                isPublicVariant
+                  ? `${ROUTES.blogs.list}?category=${category?.slug}`
+                  : `${ROUTES.my.blogs.list}?category=${category?.slug}`
+              }
+              className="px-2 py-0.5 border border-border text-xs rounded-sm text-muted-foreground inline w-fit"
+            >
+              {category?.name}
+            </Link>
+          )}
+          <p className="text-primary text-sm max-w-full line-clamp-2">
+            {description}
+          </p>
         </div>
-        <Separator />
-        {category && (
-          <Link
-            href={
-              isPublicVariant
-                ? `${ROUTES.blogs.list}?category=${category?.slug}`
-                : `${ROUTES.my.blogs.list}?category=${category?.slug}`
-            }
-            className="px-2 py-0.5 border border-border text-xs rounded-sm text-muted-foreground inline w-fit"
-          >
-            {category?.name}
-          </Link>
-        )}
-        <p className="text-primary text-sm max-w-full line-clamp-2">
-          {description}
-        </p>
       </ItemContent>
     </Item>
   );

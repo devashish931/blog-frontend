@@ -39,7 +39,7 @@ export default async function RootLayout({
 
   try {
     const cookieStore = await cookies();
-    const token = cookieStore.get(COOKIE_KEYS.AUTH_TOKEN);
+    const token = cookieStore.get(COOKIE_KEYS.AUTH_TOKEN)?.value;
 
     if (token) {
       const { data } = await getMyInfo();

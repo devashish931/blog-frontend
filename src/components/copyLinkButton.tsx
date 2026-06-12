@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
-import { Check, Link } from "lucide-react";
+import { Check, CopyIcon } from "lucide-react";
 
 export const CopyLinkButton = () => {
   const [copied, setCopied] = useState(false);
@@ -21,7 +21,7 @@ export const CopyLinkButton = () => {
           {copied ? (
             <Check className="size-4 text-green-500" />
           ) : (
-            <Link className="size-4" />
+            <CopyIcon className="size-4" />
           )}
         </Button>
       </TooltipTrigger>
