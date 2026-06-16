@@ -4,19 +4,19 @@ import { SearchInput } from "@/components/searchInput";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-interface BlogSearchProps {
+interface SearchProps {
   currentSearch?: string;
   placeholder?: string;
   debounceMs?: number;
   className?: string;
 }
 
-export function BlogSearch({
+export function Search({
   currentSearch = "",
   placeholder = "Search posts…",
   debounceMs = 500,
   className,
-}: BlogSearchProps) {
+}: SearchProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

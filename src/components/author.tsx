@@ -10,7 +10,7 @@ interface AuthorProps extends Partial<IUser> {
 
 export const Author = ({ name, username, avatar }: AuthorProps) => {
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-2">
       <Avatar size="sm">
         <AvatarImage alt={name} src={avatar?.url || undefined} />
         <AvatarFallback>{name?.[0]?.toUpperCase()}</AvatarFallback>
@@ -18,12 +18,12 @@ export const Author = ({ name, username, avatar }: AuthorProps) => {
       {username ? (
         <Link
           href={ROUTES.authors.profile(username)}
-          className="text-xs text-muted-foreground hover:underline underline-offset-2 transition-colors"
+          className="text-sm font-medium hover:underline underline-offset-2 transition-colors"
         >
           {name}
         </Link>
       ) : (
-        <span className="text-xs text-muted-foreground">{name}</span>
+        <span className="text-sm font-medium">{name}</span>
       )}
     </div>
   );

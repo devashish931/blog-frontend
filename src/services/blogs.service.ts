@@ -1,4 +1,4 @@
-import { BlogInputs, IBlog } from "@/types/blog.types";
+import { BLOG_STATUS, BlogInputs, IBlog } from "@/types/blog.types";
 import { getSanitizedQuery } from "@/lib/utils";
 import { axiosClient } from "@/lib/axios";
 
@@ -100,4 +100,50 @@ export const bookmarkMyBlog = async (slug: string) => {
 export const unBookmarkMyBlog = async (slug: string) => {
   const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/un-bookmark`);
   return response?.data;
+};
+
+export const reportMyBlog = async (slug: string) => {
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/report`, {
+    reason: "",
+  });
+  return response?.data;
+};
+
+export const getReportedBlogs = async (params?: {
+  page?: number;
+  limit?: number;
+  sort?: string;
+  category?: string;
+  search?: string;
+  dateRange?: string;
+}): Promise<BlogsResponse> => {
+  const query = getSanitizedQuery({
+    status: BLOG_STATUS.PUBLISHED,
+    reported: "1",
+    ...params,
+  });
+  const response = await axiosClient.get(
+    `admin/${BASE_ROUTE}${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+};
+
+export const deactivateBlog = async (slug: string) => {
+  const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/deactivate`);
+  return response?.data;
+};
+
+export const getAdminBlogs = async (
+  params?: BlogQueryParams,
+): Promise<BlogsResponse> => {
+  const query = params ? getSanitizedQuery(params) : "";
+  const response = await axiosClient.get(
+    `admin/${BASE_ROUTE}${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
+};
+
+export const getAdminSingleBlog = async (slug: string) => {
+  const response = await axiosClient.get(`admin/${BASE_ROUTE}/${slug}`);
+  return response.data.data;
 };

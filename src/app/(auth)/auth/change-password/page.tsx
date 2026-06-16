@@ -56,8 +56,9 @@ export default function PasswordChangePage() {
 
         const { accessToken, refreshToken } = response?.data;
         setToken(accessToken, refreshToken);
+
         cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, accessToken);
-        cookieStore.setItem(COOKIE_KEYS.REFRESH_TOKEN, accessToken, 24 * 30);
+        cookieStore.setItem(COOKIE_KEYS.REFRESH_TOKEN, refreshToken, 24 * 30);
         toast.success("Password changed successfully");
         router.push(ROUTES.my.dashboard);
       } catch (error) {

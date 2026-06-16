@@ -1,9 +1,17 @@
 "use client";
 
-import { bookmarkMyBlog, unBookmarkMyBlog } from "@/services/blogs.service";
+import {
+  bookmarkMyBlog,
+  reportMyBlog,
+  unBookmarkMyBlog,
+} from "@/services/blogs.service";
 import { useAuth } from "@/store/auth.store";
 import { ApiError } from "@/lib/error";
-import { BookmarkIcon, BookmarkOffIcon } from "lucide-react";
+import {
+  BookmarkIcon,
+  BookmarkOffIcon,
+  FileExclamationPointIcon,
+} from "lucide-react";
 
 import { useRouter } from "next/navigation";
 import { JSX, useTransition } from "react";
@@ -16,15 +24,18 @@ import { CopyLinkButton } from "./copyLinkButton";
 interface BlogPublicActionsProps {
   slug: string;
   variant?: Variants;
+  isReported?: boolean;
 }
 
 export const BlogPublicActions = ({
   slug,
+  isReported = false,
   variant = Variants.PUBLIC,
 }: BlogPublicActionsProps): JSX.Element | null => {
   const { user, token } = useAuth();
 
   const [isBookmarkPending, startBookmarkTransition] = useTransition();
+  const [isReportPending, startReportTransition] = useTransition();
   const router = useRouter();
 
   const isBookmarked = user?.bookmarks?.includes(slug);
@@ -49,7 +60,26 @@ export const BlogPublicActions = ({
     });
   };
 
-  if (!slug || variant === Variants.PRIVATE) {
+  const onReportBlog = () => {
+    if (!token) {
+      return toast.error("Please login to report");
+    }
+    startReportTransition(async () => {
+      try {
+        if (isReported) {
+          toast.info("Blog already reported");
+        } else {
+          await reportMyBlog(slug);
+          toast.success("Blog reported");
+        }
+        router.refresh();
+      } catch (error) {
+        if (error instanceof ApiError) toast.error(error?.message);
+      }
+    });
+  };
+
+  if (!slug || variant === Variants.PRIVATE || variant === Variants.ADMIN) {
     return null;
   }
 
@@ -71,6 +101,20 @@ export const BlogPublicActions = ({
         </TooltipContent>
       </Tooltip>
       <CopyLinkButton />
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            onClick={onReportBlog}
+            disabled={isReported || isReportPending}
+            className="bg-destructive/10! text-destructive hover:text-destructive hover:bg-destructive/15!"
+          >
+            <FileExclamationPointIcon />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>{isReported ? "Reported" : "Report"}</TooltipContent>
+      </Tooltip>
     </div>
   );
 };

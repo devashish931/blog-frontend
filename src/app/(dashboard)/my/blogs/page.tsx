@@ -1,7 +1,8 @@
 import BlogList from "@/components/blogList";
-import { BlogFilter } from "@/components/blogFilter";
-import { BlogSearch } from "@/components/blogSearch";
-import { BlogPagination } from "@/components/blogPagination";
+import { Filter } from "@/components/filter";
+import { Search } from "@/components/search";
+import { PaginationCustom } from "@/components/paginationCustom";
+import { ListLayout } from "@/components/listLayout";
 import { ROUTES } from "@/lib/constants";
 import { getMyBlogs } from "@/services/blogs.service";
 import { getCategories } from "@/services/category.service";
@@ -62,50 +63,54 @@ export default async function MyBlogsPage({ searchParams }: MyBlogsPageProps) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
-      <div className="flex items-center justify-between gap-4">
-        <div className="flex flex-col gap-0.5">
-          <h1 className="text-xl font-semibold tracking-tight">My Posts</h1>
-          <p className="text-xs text-muted-foreground">
-            {total} {total === 1 ? "post" : "posts"}
-          </p>
-        </div>
+    <ListLayout
+      title="My Posts"
+      total={total}
+      singularLabel="post"
+      maxWidth="sm"
+      bordered={false}
+      empty="No posts yet."
+      action={
         <Button asChild size="sm">
           <Link href={ROUTES.my.blogs.create}>
             <PenLine className="size-3" />
             New Post
           </Link>
         </Button>
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <Suspense>
-          <BlogSearch currentSearch={search} placeholder="Search your posts…" />
-        </Suspense>
-        <Suspense>
-          <BlogFilter
-            currentStatus={status}
-            currentSort={sort}
-            currentCategory={category}
-            currentDateRange={dateRange}
-            categories={categories}
-          />
-        </Suspense>
-      </div>
-
+      }
+      filters={
+        <>
+          <Suspense>
+            <Search currentSearch={search} placeholder="Search your posts…" />
+          </Suspense>
+          <Suspense>
+            <Filter
+              currentStatus={status}
+              currentSort={sort}
+              currentCategory={category}
+              currentDateRange={dateRange}
+              categories={categories}
+            />
+          </Suspense>
+        </>
+      }
+      pagination={
+        totalPages > 1 ? (
+          <>
+            <Suspense>
+              <PaginationCustom
+                currentPage={currentPage}
+                totalPages={totalPages}
+              />
+            </Suspense>
+            <p className="text-xs text-muted-foreground text-center">
+              Page {currentPage} of {totalPages}
+            </p>
+          </>
+        ) : undefined
+      }
+    >
       <BlogList blogs={blogs} variant={Variants.PRIVATE} />
-
-      {totalPages > 1 && (
-        <Suspense>
-          <BlogPagination currentPage={currentPage} totalPages={totalPages} />
-        </Suspense>
-      )}
-
-      {totalPages > 1 && (
-        <p className="text-xs text-muted-foreground text-center">
-          Page {currentPage} of {totalPages}
-        </p>
-      )}
-    </div>
+    </ListLayout>
   );
 }

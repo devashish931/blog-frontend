@@ -1,3 +1,4 @@
+import { USER_ROLES } from "@/lib/enums";
 import { Nullable, TImage } from "./common.types";
 
 export interface IUser {
@@ -7,6 +8,7 @@ export interface IUser {
   username: string;
   avatar?: Nullable<TImage>;
   createdAt: Date;
+  role?: USER_ROLES;
   bookmarks: string[]; // Array of blog slugs
 }
 

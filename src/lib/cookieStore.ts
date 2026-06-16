@@ -7,12 +7,14 @@ function setItem(
   hoursOrExpiry: number | Date = 1,
 ) {
   try {
+    console.log("key-value", key, value);
+
     if (!isOnClient()) return;
     const expires =
       hoursOrExpiry instanceof Date
         ? hoursOrExpiry.toUTCString()
         : new Date(Date.now() + hoursOrExpiry * 60 * 60 * 1000).toUTCString();
-    document.cookie = `${key}=${value}; expires=${expires}; path=/`;
+    document.cookie = `${key}=${value}; expires=${expires}; path=/; SameSite=Lax`;
   } catch (error) {
     console.error("Error occurred while setting item in cookie store:", error);
   }

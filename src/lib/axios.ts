@@ -123,12 +123,9 @@ axiosClient.interceptors.response.use(
         }
       }
 
-      // Redirect to login for: no refresh token, failed refresh, double-401 (_retry=true), server-side 401
       if (hadToken) {
         if (isOnClient()) {
           window.location.href = ROUTES.auth.login;
-        } else {
-          redirect(ROUTES.auth.login);
         }
       }
 

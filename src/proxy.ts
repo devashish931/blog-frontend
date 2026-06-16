@@ -3,7 +3,7 @@ import { COOKIE_KEYS } from "./lib/enums";
 import { ROUTES } from "./lib/constants";
 import { jwtDecode } from "jwt-decode";
 
-const protectedBaseRoutes = ["/my"];
+const protectedBaseRoutes = ["/my", "/admin"];
 
 function isJwtExpired(token: string | undefined): boolean {
   try {
@@ -89,10 +89,14 @@ async function Proxy(req: NextRequest) {
 
   response.cookies.set(COOKIE_KEYS.AUTH_TOKEN, newTokens.accessToken, {
     path: "/",
+    httpOnly: false,
+    sameSite: "lax",
     maxAge: getTokenMaxAge(newTokens.accessToken),
   });
   response.cookies.set(COOKIE_KEYS.REFRESH_TOKEN, newTokens.refreshToken, {
     path: "/",
+    httpOnly: false,
+    sameSite: "lax",
     maxAge: 30 * 24 * 60 * 60,
   });
   return response;

@@ -10,7 +10,7 @@ import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { localStore } from "@/lib/localStore";
-import { COOKIE_KEYS, LOCAL_STORAGE_KEYS } from "@/lib/enums";
+import { COOKIE_KEYS, LOCAL_STORAGE_KEYS, USER_ROLES } from "@/lib/enums";
 import { cookieStore } from "@/lib/cookieStore";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -54,11 +54,16 @@ export default function LoginPage() {
           token: accessToken,
           refreshToken,
         });
+
         cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, accessToken);
         cookieStore.setItem(COOKIE_KEYS.REFRESH_TOKEN, refreshToken, 30 * 24);
         localStore.setItem(LOCAL_STORAGE_KEYS.USER_DATA, user);
         toast.success("Login successful!");
-        const redirect = searchParams.get("redirect") || ROUTES.my.dashboard;
+        const redirect =
+          searchParams.get("redirect") ??
+          (user.role === USER_ROLES.ADMIN
+            ? ROUTES.admin.dashboard
+            : ROUTES.my.dashboard);
         router.push(redirect);
       } catch (error) {
         if (error instanceof ApiError) toast.error(error?.message);

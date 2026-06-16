@@ -8,12 +8,12 @@ import { ButtonGroup } from "./ui/button-group";
 import { Button } from "./ui/button";
 import { FilterSelect } from "./filterSelect";
 
-const STATUS_FILTERS = [
+const DEFAULT_STATUS_OPTIONS = [
   { label: "All", value: "" },
   { label: "Published", value: BLOG_STATUS.PUBLISHED },
   { label: "Draft", value: BLOG_STATUS.DRAFT },
   { label: "Archived", value: BLOG_STATUS.ARCHIVED },
-] as const;
+];
 
 const DATE_RANGE_FILTERS = [
   { label: "This week", value: "week" },
@@ -29,7 +29,13 @@ const SORT_OPTIONS = [
   { label: "Z-A", value: "z-a" },
 ] as const;
 
-interface BlogFilterProps {
+interface FilterOption {
+  label: string;
+  value: string;
+}
+
+interface FilterProps {
+  statusOptions?: FilterOption[];
   currentStatus?: string;
   currentSort?: string;
   currentCategory?: string;
@@ -43,19 +49,21 @@ interface BlogFilterProps {
   };
 }
 
-export function BlogFilter({
+export function Filter({
+  statusOptions,
   currentStatus = "",
   currentSort = "",
   currentCategory = "",
   currentDateRange = "",
   categories = [],
   hide,
-}: BlogFilterProps) {
+}: FilterProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const categoryOptions = categories?.map(({ name, slug }) => ({
+  const resolvedStatusOptions = statusOptions ?? DEFAULT_STATUS_OPTIONS;
+  const categoryOptions = categories.map(({ name, slug }) => ({
     label: name,
     value: slug,
   }));
@@ -68,8 +76,7 @@ export function BlogFilter({
       params.delete(key);
     }
     params.delete("page");
-    const qs = params.toString();
-    router.push(`${pathname}${qs ? `?${qs}` : ""}`);
+    router.push(`${pathname}?${params.toString()}`);
   };
 
   const effectiveSort = currentSort || "newest";
@@ -77,9 +84,9 @@ export function BlogFilter({
   return (
     <div className="flex gap-2.5 items-center justify-between">
       <ButtonGroup hidden={hide?.status}>
-        {STATUS_FILTERS.map(({ label, value }) => (
+        {resolvedStatusOptions.map(({ label, value }) => (
           <Button
-            key={label}
+            key={value}
             size="sm"
             onClick={() => updateParam("status", value)}
             variant={currentStatus === value ? "default" : "outline"}

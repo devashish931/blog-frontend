@@ -1,4 +1,5 @@
 import { axiosClient } from "@/lib/axios";
+import { getSanitizedQuery } from "@/lib/utils";
 import { PasswordChangeInputs, ProfileUpdateInputs } from "@/types/auth.types";
 
 export const getMyInfo = async () => {
@@ -19,4 +20,22 @@ export const updateMyProfile = async (data: ProfileUpdateInputs) => {
 export const getMyStats = async () => {
   const response = await axiosClient.get("me/stats");
   return response?.data?.data;
+};
+
+export const getUsers = async (params?: {
+  search?: string;
+  page?: number;
+  limit?: number;
+  reported?: string;
+}) => {
+  const query = params ? getSanitizedQuery(params) : "";
+  const response = await axiosClient.get(
+    `admin/users${query ? `?${query}` : ""}`,
+  );
+  return response?.data?.data;
+};
+
+export const deactivateUser = async (username: string) => {
+  const response = await axiosClient.patch(`users/${username}/deactivate`);
+  return response?.data;
 };

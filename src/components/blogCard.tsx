@@ -23,9 +23,12 @@ export const BlogCard = ({
   variant = Variants.PUBLIC,
 }: BlogCardProps) => {
   const isPublicVariant = variant === Variants?.PUBLIC;
+  const isAdminVariant = variant === Variants.ADMIN;
   const link = isPublicVariant
     ? ROUTES.blogs.detail(slug)
-    : ROUTES.my.blogs.detail(slug);
+    : isAdminVariant
+      ? ROUTES.admin.blogs.detail(slug)
+      : ROUTES.my.blogs.detail(slug);
 
   return (
     <Item variant="outline">
@@ -61,7 +64,9 @@ export const BlogCard = ({
               href={
                 isPublicVariant
                   ? `${ROUTES.blogs.list}?category=${category?.slug}`
-                  : `${ROUTES.my.blogs.list}?category=${category?.slug}`
+                  : isAdminVariant
+                    ? `${ROUTES.admin.blogs.list}?category=${category?.slug}`
+                    : `${ROUTES.my.blogs.list}?category=${category?.slug}`
               }
               className="px-2 py-0.5 border border-border text-xs rounded-sm text-muted-foreground inline w-fit"
             >

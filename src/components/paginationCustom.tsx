@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/pagination";
 import { usePathname, useSearchParams } from "next/navigation";
 
-interface BlogPaginationProps {
+interface PaginationCustomProps {
   currentPage: number;
   totalPages: number;
 }
@@ -20,11 +20,15 @@ function getPageRange(current: number, total: number): (number | "ellipsis")[] {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
 
   if (current <= 4) return [1, 2, 3, 4, 5, "ellipsis", total];
-  if (current >= total - 3) return [1, "ellipsis", total - 4, total - 3, total - 2, total - 1, total];
+  if (current >= total - 3)
+    return [1, "ellipsis", total - 4, total - 3, total - 2, total - 1, total];
   return [1, "ellipsis", current - 1, current, current + 1, "ellipsis", total];
 }
 
-export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps) {
+export function PaginationCustom({
+  currentPage,
+  totalPages,
+}: PaginationCustomProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -45,7 +49,10 @@ export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps)
           {hasPrev ? (
             <PaginationPrevious href={buildHref(currentPage - 1)} />
           ) : (
-            <PaginationPrevious aria-disabled className="opacity-40 pointer-events-none" />
+            <PaginationPrevious
+              aria-disabled
+              className="opacity-40 pointer-events-none"
+            />
           )}
         </PaginationItem>
 
@@ -56,7 +63,10 @@ export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps)
             </PaginationItem>
           ) : (
             <PaginationItem key={page}>
-              <PaginationLink href={buildHref(page)} isActive={page === currentPage}>
+              <PaginationLink
+                href={buildHref(page)}
+                isActive={page === currentPage}
+              >
                 {page}
               </PaginationLink>
             </PaginationItem>
@@ -67,7 +77,10 @@ export function BlogPagination({ currentPage, totalPages }: BlogPaginationProps)
           {hasNext ? (
             <PaginationNext href={buildHref(currentPage + 1)} />
           ) : (
-            <PaginationNext aria-disabled className="opacity-40 pointer-events-none" />
+            <PaginationNext
+              aria-disabled
+              className="opacity-40 pointer-events-none"
+            />
           )}
         </PaginationItem>
       </PaginationContent>

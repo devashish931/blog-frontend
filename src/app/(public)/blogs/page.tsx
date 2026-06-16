@@ -1,5 +1,5 @@
 import { BlogsLoadMore } from "@/components/blogsLoadMore";
-import { BlogSearch } from "@/components/blogSearch";
+import { Search } from "@/components/search";
 
 import { ROUTES } from "@/lib/constants";
 
@@ -11,7 +11,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { PenLine } from "lucide-react";
-import { BlogFilter } from "@/components/blogFilter";
+import { Filter } from "@/components/filter";
 
 const LIMIT = 10;
 
@@ -73,10 +73,10 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
       <div className="flex flex-col gap-3">
         <Suspense>
-          <BlogSearch currentSearch={search} placeholder="Search posts…" />
+          <Search currentSearch={search} placeholder="Search posts…" />
         </Suspense>
         <Suspense>
-          <BlogFilter
+          <Filter
             hide={{ status: true }}
             currentSort={sort}
             currentCategory={category}

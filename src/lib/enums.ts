@@ -17,4 +17,10 @@ export enum ErrorTypes {
 export enum Variants {
   PUBLIC = "public",
   PRIVATE = "private",
+  ADMIN = "admin",
+}
+
+export enum USER_ROLES {
+  USER = "user",
+  ADMIN = "admin",
 }

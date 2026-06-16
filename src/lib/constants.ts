@@ -50,6 +50,13 @@ export const BlogValidationMessages = {
   CONTENT_TOO_SHORT: "Content must be at least 20 characters",
 } as const;
 
+export const CategoryValidationMessages = {
+  NAME_REQUIRED: "Name is required",
+  NAME_TOO_SHORT: "Name must be at least 3 characters",
+  DESCRIPTION_REQUIRED: "Description is required",
+  DESCRIPTION_TOO_SHORT: "Description must be at least 20 characters",
+} as const;
+
 export const ROUTES = {
   home: "/",
   blogs: {
@@ -78,6 +85,28 @@ export const ROUTES = {
     profile: {
       root: "/my/profile",
       edit: "/my/profile/edit",
+    },
+  },
+
+  admin: {
+    dashboard: "/admin",
+    blogs: {
+      list: "/admin/blogs",
+      detail: (slug: string) => `/admin/blogs/${slug}`,
+      preview: (slug: string) => `/admin/blogs/${slug}/preview`,
+      reported: "/admin/blogs/reported",
+    },
+    categories: {
+      list: "/admin/categories",
+      create: "/admin/categories/create",
+      edit: (slug: string) => `/admin/categories/${slug}/edit`,
+    },
+    users: {
+      list: "/admin/users",
+    },
+    profile: {
+      root: "/admin/profile",
+      edit: "/admin/profile/edit",
     },
   },
 };
