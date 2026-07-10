@@ -1,7 +1,7 @@
 const MAX_WIDTH = {
-  sm: "max-w-2xl",
-  md: "max-w-3xl",
-  lg: "max-w-4xl",
+  sm: "max-w-4xl",
+  md: "max-w-5xl",
+  lg: "max-w-6xl",
 } as const;
 
 interface ListLayoutProps {
@@ -31,7 +31,8 @@ export function ListLayout({
   children,
   maxWidth = "md",
 }: ListLayoutProps) {
-  const plural = pluralLabel ?? (singularLabel ? `${singularLabel}s` : undefined);
+  const plural =
+    pluralLabel ?? (singularLabel ? `${singularLabel}s` : undefined);
   const countText = singularLabel
     ? `${total} ${total === 1 ? singularLabel : plural}`
     : String(total);

@@ -102,9 +102,9 @@ export const unBookmarkMyBlog = async (slug: string) => {
   return response?.data;
 };
 
-export const reportMyBlog = async (slug: string) => {
+export const reportBlog = async (slug: string, reason: string) => {
   const response = await axiosClient.patch(`${BASE_ROUTE}/${slug}/report`, {
-    reason: "",
+    reason,
   });
   return response?.data;
 };
@@ -119,11 +119,10 @@ export const getReportedBlogs = async (params?: {
 }): Promise<BlogsResponse> => {
   const query = getSanitizedQuery({
     status: BLOG_STATUS.PUBLISHED,
-    reported: "1",
     ...params,
   });
   const response = await axiosClient.get(
-    `admin/${BASE_ROUTE}${query ? `?${query}` : ""}`,
+    `admin/${BASE_ROUTE}/reported${query ? `?${query}` : ""}`,
   );
   return response.data.data;
 };

@@ -46,33 +46,36 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="w-full max-w-sm flex flex-col gap-6">
-        <div className="flex flex-col gap-1 text-center">
-          <h1 className="text-2xl font-bold tracking-tight">
-            Forgot password?
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Enter your email and we&apos;ll send you a reset link.
-          </p>
-        </div>
-
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
-          <InputField
-            label="Email"
-            placeholder="you@example.com"
-            error={formErrors?.email?.message}
-            {...register("email")}
-          />
-
-          <Button type="submit" disabled={isPending}>
-            Send Reset Link
-          </Button>
-        </form>
-
-        <p className="text-center text-sm text-muted-foreground">
-          Remembered it?{" "}
-          <BackButton label="Back to login" href={ROUTES.auth.login} hideIcon />
+    <div className="w-full max-w-sm flex flex-col gap-6 px-4 py-6 border-2 border-gray-200 rounded-lg bg-white">
+      <div className="flex flex-col gap-1 text-center">
+        <h1 className="text-2xl font-bold tracking-tight">Forgot password?</h1>
+        <p className="text-sm text-muted-foreground">
+          Enter your email and we&apos;ll send you a reset link.
         </p>
       </div>
+
+      <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
+        <InputField
+          label="Email"
+          placeholder="you@example.com"
+          error={formErrors?.email?.message}
+          {...register("email")}
+        />
+
+        <Button type="submit" disabled={isPending}>
+          Send Reset Link
+        </Button>
+      </form>
+
+      <p className="text-center text-sm text-muted-foreground">
+        Remembered it?{" "}
+        <BackButton
+          className="text-foreground"
+          label="Back to login"
+          href={ROUTES.auth.login}
+          hideIcon
+        />
+      </p>
+    </div>
   );
 }

@@ -2,15 +2,17 @@
 
 import {
   bookmarkMyBlog,
-  reportMyBlog,
+  reportBlog,
   unBookmarkMyBlog,
 } from "@/services/blogs.service";
 import { useAuth } from "@/store/auth.store";
+import { useReportDialog } from "@/store/reportDialog.store";
 import { ApiError } from "@/lib/error";
 import {
   BookmarkIcon,
   BookmarkOffIcon,
   FileExclamationPointIcon,
+  MoreHorizontalIcon,
 } from "lucide-react";
 
 import { useRouter } from "next/navigation";
@@ -20,6 +22,12 @@ import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { Variants } from "@/lib/enums";
 import { CopyLinkButton } from "./copyLinkButton";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "./ui/dropdown-menu";
 
 interface BlogPublicActionsProps {
   slug: string;
@@ -33,6 +41,7 @@ export const BlogPublicActions = ({
   variant = Variants.PUBLIC,
 }: BlogPublicActionsProps): JSX.Element | null => {
   const { user, token } = useAuth();
+  const { openReportDialog } = useReportDialog();
 
   const [isBookmarkPending, startBookmarkTransition] = useTransition();
   const [isReportPending, startReportTransition] = useTransition();
@@ -61,21 +70,19 @@ export const BlogPublicActions = ({
   };
 
   const onReportBlog = () => {
-    if (!token) {
-      return toast.error("Please login to report");
-    }
-    startReportTransition(async () => {
-      try {
-        if (isReported) {
-          toast.info("Blog already reported");
-        } else {
-          await reportMyBlog(slug);
+    if (!token) return toast.error("Please login to report");
+    if (isReported) return toast.info("Blog already reported");
+
+    openReportDialog("blog", (reason) => {
+      startReportTransition(async () => {
+        try {
+          await reportBlog(slug, reason);
           toast.success("Blog reported");
+          router.refresh();
+        } catch (error) {
+          if (error instanceof ApiError) toast.error(error?.message);
         }
-        router.refresh();
-      } catch (error) {
-        if (error instanceof ApiError) toast.error(error?.message);
-      }
+      });
     });
   };
 
@@ -85,6 +92,7 @@ export const BlogPublicActions = ({
 
   return (
     <div className="flex items-center gap-1 shrink-0">
+      {/* Primary: bookmark */}
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
@@ -100,21 +108,29 @@ export const BlogPublicActions = ({
           {isBookmarked ? "Un Bookmark" : "Bookmark"}
         </TooltipContent>
       </Tooltip>
+
+      {/* Primary: copy link */}
       <CopyLinkButton />
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon-lg"
+
+      {/* Secondary actions: dropdown */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon-lg">
+            <MoreHorizontalIcon />
+            <span className="sr-only">More options</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem
+            variant="destructive"
             onClick={onReportBlog}
             disabled={isReported || isReportPending}
-            className="bg-destructive/10! text-destructive hover:text-destructive hover:bg-destructive/15!"
           >
             <FileExclamationPointIcon />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{isReported ? "Reported" : "Report"}</TooltipContent>
-      </Tooltip>
+            {isReported ? "Already Reported" : "Report Blog"}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 };

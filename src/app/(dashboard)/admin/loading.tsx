@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function MyPageLoading() {
   return (
-    <div className="w-full max-w-3xl px-4 py-10 mx-auto flex flex-col gap-8">
+    <div className="w-full max-w-4xl px-4 py-10 mx-auto flex flex-col gap-8">
       <div>
         <Skeleton className="h-6 w-32" />
         <Skeleton className="h-3.5 w-48 mt-1.5" />

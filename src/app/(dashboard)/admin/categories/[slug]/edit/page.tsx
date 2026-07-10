@@ -20,7 +20,7 @@ export default async function EditCategoryPage({
   }
 
   return (
-    <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
+    <div className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
       <div className="flex flex-col gap-1">
         <BackButton
           label="Back to Categories"

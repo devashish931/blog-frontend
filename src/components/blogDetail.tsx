@@ -13,6 +13,7 @@ import { BlogShareButton } from "./blogShareButton";
 import Link from "next/link";
 import { FALLBACK_BLOG_COVER, ROUTES } from "@/lib/constants";
 import { ImageWithFallback } from "./imageWithFallback";
+import { Category } from "./category";
 
 interface BlogDetailProps {
   blog: IBlog;
@@ -35,7 +36,7 @@ export const BlogDetail = ({
   const displayDate = blog.publishedAt || blog.createdAt;
 
   return (
-    <article className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
+    <article className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
       {/* Back + category + status */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <BackButton label={backLabel} href={backHref} />
@@ -49,9 +50,8 @@ export const BlogDetail = ({
                     ? `${ROUTES.admin.blogs.list}?category=${category?.slug}`
                     : `${ROUTES.my.blogs.list}?category=${category?.slug}`
               }
-              className="px-2 py-0.5 border border-border text-xs rounded-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              {category?.name}
+              <Category size="md" {...category} />
             </Link>
           )}
           {!isPublicVariant && <BlogStatus status={status} />}

@@ -7,6 +7,7 @@ import { formatDate } from "@/lib/utils";
 import { Separator } from "./ui/separator";
 import { Variants } from "@/lib/enums";
 import { ImageWithFallback } from "./imageWithFallback";
+import { BlogCardActions } from "./blogCardActions";
 
 interface BlogCardProps extends IBlog {
   variant?: Variants;
@@ -56,6 +57,7 @@ export const BlogCard = ({
                   {formatDate(createdAt)}
                 </span>
               )}
+              <BlogCardActions slug={slug} status={status} variant={variant} />
             </div>
           </div>
           <Separator />

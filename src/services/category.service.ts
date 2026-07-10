@@ -39,11 +39,15 @@ export const deleteCategory = async (slug: string) => {
 };
 
 export const activateCategory = async (slug: string) => {
-  const response = await axiosClient.patch(`admin/${BASE_ROUTE}/${slug}/activate`);
+  const response = await axiosClient.patch(
+    `admin/${BASE_ROUTE}/${slug}/activate`,
+  );
   return response.data;
 };
 
 export const deactivateCategory = async (slug: string) => {
-  const response = await axiosClient.patch(`admin/${BASE_ROUTE}/${slug}/deactivate`);
+  const response = await axiosClient.patch(
+    `admin/${BASE_ROUTE}/${slug}/deactivate`,
+  );
   return response.data;
 };

@@ -23,6 +23,7 @@ import { toast } from "sonner";
 import z from "zod";
 import { SelectField } from "./selectField";
 import { getCategories } from "@/services/category.service";
+import pick from "lodash/pick";
 
 type FormAction = "create" | "update";
 
@@ -85,7 +86,9 @@ export default function BlogForm({
   });
   const [isPending, startTransition] = useTransition();
   const [categories, setCategories] = useState([]);
-  const [coverUpload, setCoverUpload] = useState<UploadResult | null>(null);
+  const [coverUpload, setCoverUpload] = useState<UploadResult | null>(
+    values?.coverImage ?? null,
+  );
 
   const coverImageValue =
     coverUpload?.url ??
@@ -119,9 +122,15 @@ export default function BlogForm({
         const payload: BlogInputs = {
           ...data,
           ...(coverUpload && {
-            coverImage: coverUpload,
+            coverImage: pick(coverUpload, [
+              "url",
+              "publicId",
+              "width",
+              "height",
+            ]),
           }),
         };
+        console.log("payload", payload);
 
         if (action === "create") {
           response = await createMyBlog(payload);

@@ -1,13 +1,29 @@
 import BlogList from "@/components/blogList";
+import { Category } from "@/components/category";
 
 import { ROUTES } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
 import { getBlogs } from "@/services/blogs.service";
+import { getCategories } from "@/services/category.service";
+import { ICategory } from "@/types/category.types";
 import Link from "next/link";
 
-export default async function Home() {
-  const blogsData = await getBlogs({ limit: 10 });
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: { category?: string };
+}) {
+  const { category: categoryQuery } = await searchParams;
+  const [categoriesData, blogsData] = await Promise.all([
+    getCategories({}),
+    getBlogs({ limit: 10, category: categoryQuery }),
+  ]);
   const blogs = blogsData?.blogs;
+  const categories = [
+    { name: "All", slug: "" },
+    ...(categoriesData?.categories || []),
+  ];
 
   return (
     <>
@@ -34,8 +50,34 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
-        <h2 className="text-base font-semibold">Recent Posts</h2>
+      <section className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
+        {categories.length > 0 && (
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {categories.map((category: ICategory) => (
+              <Link
+                key={category.slug}
+                href={{
+                  pathname: ROUTES.home,
+                  query: category.slug ? { category: category.slug } : {},
+                }}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Category
+                  size="md"
+                  key={category.slug}
+                  {...category}
+                  className={cn(
+                    "block sm:text-[13px] bg-white border-2 border-gray-200",
+                    {
+                      "bg-black text-white":
+                        category.slug === (categoryQuery || ""),
+                    },
+                  )}
+                />
+              </Link>
+            ))}
+          </div>
+        )}
 
         <BlogList blogs={blogs} />
 

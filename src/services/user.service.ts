@@ -1,6 +1,15 @@
 import { axiosClient } from "@/lib/axios";
 import { getSanitizedQuery } from "@/lib/utils";
-import { PasswordChangeInputs, ProfileUpdateInputs } from "@/types/auth.types";
+import {
+  PasswordChangeInputs,
+  ProfileUpdateInputs,
+  UsersResponse,
+} from "@/types/auth.types";
+
+export const getUserInfo = async (username: string) => {
+  const response = await axiosClient.get(`users/${username}`);
+  return response?.data;
+};
 
 export const getMyInfo = async () => {
   const response = await axiosClient.get("me");
@@ -38,4 +47,28 @@ export const getUsers = async (params?: {
 export const deactivateUser = async (username: string) => {
   const response = await axiosClient.patch(`users/${username}/deactivate`);
   return response?.data;
+};
+
+export const reportUser = async (username: string, reason: string) => {
+  const response = await axiosClient.patch(`users/${username}/report`, {
+    reason,
+  });
+  return response?.data;
+};
+
+export const getReportedUsers = async (params?: {
+  page?: number;
+  limit?: number;
+  sort?: string;
+  category?: string;
+  search?: string;
+  dateRange?: string;
+}): Promise<UsersResponse> => {
+  const query = getSanitizedQuery({
+    ...params,
+  });
+  const response = await axiosClient.get(
+    `admin/users/reported${query ? `?${query}` : ""}`,
+  );
+  return response.data.data;
 };

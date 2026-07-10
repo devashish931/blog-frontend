@@ -20,6 +20,7 @@ export interface IBlog {
   author: Partial<IUser>;
   updatedBy: string;
   coverImage?: Nullable<TImage>;
+  reportCount?: number;
 }
 
 export type BlogInputs = {

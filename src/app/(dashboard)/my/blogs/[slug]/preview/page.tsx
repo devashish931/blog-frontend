@@ -24,7 +24,7 @@ export default async function BlogPreviewPage({
   if (!blogData) {
     return (
       <div className="flex flex-col flex-1">
-        <div className="max-w-2xl mx-auto w-full px-4 py-10">
+        <div className="max-w-4xl mx-auto w-full px-4 py-10">
           <EmptyBlogDetail backHref={ROUTES.my.blogs.list} />
         </div>
       </div>
@@ -34,7 +34,7 @@ export default async function BlogPreviewPage({
   return (
     <div className="flex flex-col flex-1">
       <div className="sticky top-0 z-10 bg-background border-b border-border">
-        <div className="max-w-2xl mx-auto w-full px-4 py-2 flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="max-w-4xl mx-auto w-full px-4 py-2 flex items-center gap-2 text-sm text-muted-foreground">
           <Eye className="size-4 shrink-0" />
           <span>Preview — this is how your post will look when published</span>
         </div>

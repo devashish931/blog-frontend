@@ -20,15 +20,21 @@ import {
   Eye,
   ArchiveIcon,
   ArchiveRestoreIcon,
+  MoreHorizontalIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { JSX, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { Variants } from "@/lib/enums";
-import { Separator } from "./ui/separator";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "./ui/dropdown-menu";
 
 interface BlogPrivateActionsProps {
   slug: string;
@@ -114,6 +120,7 @@ export const BlogPrivateActions = ({
 
   return (
     <div className="flex items-center gap-1 shrink-0">
+      {/* Primary action: publish toggle */}
       <Tooltip open={isArchived && !isArchivePending ? undefined : false}>
         <TooltipTrigger asChild>
           <Button
@@ -129,58 +136,46 @@ export const BlogPrivateActions = ({
         <TooltipContent>Remove from Archive to Publish</TooltipContent>
       </Tooltip>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon-lg" asChild>
-            <Link href={ROUTES.my.blogs.preview(slug)}>
-              <Eye />
-            </Link>
+      {/* Secondary actions: dropdown */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="icon-lg">
+            <MoreHorizontalIcon />
+            <span className="sr-only">More options</span>
           </Button>
-        </TooltipTrigger>
-        <TooltipContent>Preview</TooltipContent>
-      </Tooltip>
-
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button variant="ghost" size="icon-lg" asChild>
-            <Link href={ROUTES.my.blogs.edit(slug)}>
-              <Pencil />
-            </Link>
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>Edit</TooltipContent>
-      </Tooltip>
-
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon-lg"
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          <DropdownMenuItem
+            onClick={() => router.push(ROUTES.my.blogs.preview(slug))}
+          >
+            <Eye />
+            Preview
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            onClick={() => router.push(ROUTES.my.blogs.edit(slug))}
+          >
+            <Pencil />
+            Edit
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
             onClick={onArchiveToggle}
             disabled={isArchivePending}
           >
             {isArchived ? <ArchiveRestoreIcon /> : <ArchiveIcon />}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>{isArchived ? "Un Archive" : "Archive"}</TooltipContent>
-      </Tooltip>
-
-      <Separator orientation="vertical" />
-
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon-lg"
+            {isArchived ? "Un Archive" : "Archive"}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            variant="destructive"
             onClick={onBlogDelete}
             disabled={isDeletePending}
-            className="bg-destructive/10! text-destructive hover:text-destructive hover:bg-destructive/15!"
           >
             <Trash2 />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>Delete</TooltipContent>
-      </Tooltip>
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 };

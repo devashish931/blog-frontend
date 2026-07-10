@@ -21,7 +21,7 @@ export default async function UpdateBlogPage({
   if (!blogData) {
     return (
       <div className="flex flex-col flex-1">
-        <div className="max-w-2xl mx-auto w-full px-4 py-10">
+        <div className="max-w-4xl mx-auto w-full px-4 py-10">
           <EmptyBlogDetail />
         </div>
       </div>
@@ -32,7 +32,7 @@ export default async function UpdateBlogPage({
 
   return (
     <div className="flex flex-col flex-1">
-      <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
+      <div className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold tracking-tight">Update Blog</h1>
           <p className="text-sm text-muted-foreground">Update your blog.</p>
@@ -40,7 +40,13 @@ export default async function UpdateBlogPage({
 
         <BlogForm
           action="update"
-          values={{ title, description, content, category: category?.slug, coverImage: coverImage ?? undefined }}
+          values={{
+            title,
+            description,
+            content,
+            category: category?.slug,
+            coverImage: coverImage ?? undefined,
+          }}
           slug={slug}
         />
       </div>

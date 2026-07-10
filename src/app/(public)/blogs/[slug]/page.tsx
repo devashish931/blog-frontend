@@ -21,7 +21,7 @@ export default async function BlogDetailPage({
 
   if (!blogData) {
     return (
-      <div className="max-w-2xl mx-auto w-full px-4 py-10">
+      <div className="max-w-4xl mx-auto w-full px-4 py-10">
         <EmptyBlogDetail />
       </div>
     );

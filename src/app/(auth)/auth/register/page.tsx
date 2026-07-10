@@ -112,7 +112,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="w-full max-w-sm flex flex-col gap-6">
+    <div className="w-full max-w-sm flex flex-col gap-6 px-4 py-6 border-2 border-gray-200 rounded-lg bg-white">
       <div className="flex flex-col gap-1 text-center">
         <h1 className="text-2xl font-bold tracking-tight">Create an account</h1>
         <p className="text-sm text-muted-foreground">

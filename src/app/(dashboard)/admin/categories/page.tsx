@@ -1,6 +1,6 @@
 import { getCategories } from "@/services/category.service";
 import { ICategory } from "@/types/category.types";
-import { ROUTES } from "@/lib/constants";
+import { CATEGORY_COLOR_MAP, ROUTES } from "@/lib/constants";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Plus, Pencil } from "lucide-react";
@@ -9,6 +9,7 @@ import { ToggleCategoryButton } from "@/components/toggleCategoryButton";
 import { ListLayout, ListRow } from "@/components/listLayout";
 import { Search } from "@/components/search";
 import { Suspense } from "react";
+import { cn } from "@/lib/utils";
 
 interface CategoriesPageProps {
   searchParams: Promise<{
@@ -55,6 +56,13 @@ export default async function CategoriesPage({
       {categories.map((category) => (
         <ListRow key={category.slug}>
           <div className="flex items-center gap-2 min-w-0">
+            <div
+              className={cn(
+                "w-3 h-3 rounded-full shrink-0",
+                CATEGORY_COLOR_MAP[category.color]?.inputBackground ||
+                  "bg-gray-500",
+              )}
+            />
             <span className="text-sm font-medium truncate">
               {category.name}
             </span>

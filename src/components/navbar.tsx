@@ -24,7 +24,7 @@ export const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-sm">
-      <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
+      <div className="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
         <Link
           href={ROUTES.home}
           className="font-semibold text-lg tracking-tight shrink-0"

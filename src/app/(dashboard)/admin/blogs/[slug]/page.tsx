@@ -23,7 +23,7 @@ export default async function MyBlogDetailPage({
   if (!blogData) {
     return (
       <div className="flex flex-col flex-1">
-        <div className="max-w-2xl mx-auto w-full px-4 py-10">
+        <div className="max-w-4xl mx-auto w-full px-4 py-10">
           <EmptyBlogDetail backHref={ROUTES.admin.blogs.list} />
         </div>
       </div>

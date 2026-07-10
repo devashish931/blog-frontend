@@ -83,6 +83,12 @@ const ADMIN_ITEMS = [
     icon: Flag,
     exact: true,
   },
+  {
+    label: "Reported Users",
+    href: ROUTES.admin.users.reported,
+    icon: Flag,
+    exact: true,
+  },
 ];
 
 const ACCOUNT_ITEMS = [

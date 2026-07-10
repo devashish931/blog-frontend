@@ -30,7 +30,7 @@ export default async function ProfilePage() {
     : null;
 
   return (
-    <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
+    <div className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
       <div className="w-full flex flex-col items-center text-center">
         <Avatar size="lg" className="w-28! h-28! mb-2">
           <AvatarImage src={user?.avatar?.url ?? undefined} />

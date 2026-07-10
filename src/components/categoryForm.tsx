@@ -4,7 +4,12 @@ import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { createCategory, updateCategory } from "@/services/category.service";
-import { CategoryValidationMessages, ROUTES } from "@/lib/constants";
+import {
+  CATEGORY_COLOR_MAP,
+  CATEGORY_COLORS,
+  CategoryValidationMessages,
+  ROUTES,
+} from "@/lib/constants";
 import { toast } from "sonner";
 import { InputField } from "./inputField";
 import { useForm } from "react-hook-form";
@@ -13,11 +18,12 @@ import z from "zod";
 import { ICategoryInputs } from "@/types/category.types";
 import { ApiError } from "@/lib/error";
 import { TextareaField } from "./textareaField";
+import { cn } from "@/lib/utils";
 
 interface CategoryFormProps {
   action: "create" | "update";
   slug?: string;
-  defaultValues?: { name: string; description: string };
+  defaultValues?: { name: string; description: string; color: string };
 }
 
 const CategoryValidationSchema = z.object({
@@ -26,6 +32,9 @@ const CategoryValidationSchema = z.object({
     .trim()
     .nonempty({ error: CategoryValidationMessages.NAME_REQUIRED })
     .min(3, { error: CategoryValidationMessages.NAME_TOO_SHORT }),
+  color: z.enum(CATEGORY_COLORS, {
+    error: CategoryValidationMessages.COLOR_REQUIRED,
+  }),
   description: z
     .string()
     .trim()
@@ -43,12 +52,17 @@ export default function CategoryForm({
     register,
     formState: { errors: formErrors },
     control,
+    setValue,
+    watch,
   } = useForm({
     defaultValues,
     resolver: zodResolver(CategoryValidationSchema),
   });
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
+
+  // eslint-disable-next-line react-hooks/incompatible-library
+  const colorValue = watch("color");
 
   const onSubmit = async (data: ICategoryInputs) => {
     startTransition(async () => {
@@ -77,7 +91,48 @@ export default function CategoryForm({
         type="text"
         label="Name"
         error={formErrors?.name?.message}
+        className={cn(
+          colorValue
+            ? [
+                CATEGORY_COLOR_MAP[colorValue].background,
+                CATEGORY_COLOR_MAP[colorValue].text,
+              ]
+            : "",
+        )}
         {...register("name")}
+      />
+
+      <InputField
+        placeholder="color"
+        required
+        type="color"
+        label="Color"
+        error={formErrors?.color?.message}
+        {...register("color")}
+        InputCustom={({}) => (
+          <div className="flex gap-1">
+            {CATEGORY_COLORS.map((color) => (
+              <div
+                key={color}
+                className={cn(
+                  "rounded-full border-2 border-transparent p-0.5",
+                  {
+                    "border-gray-800": colorValue === color,
+                  },
+                )}
+              >
+                <div
+                  onClick={() => {
+                    setValue("color", color, { shouldValidate: true });
+                  }}
+                  className={cn(
+                    `w-5.5 h-5.5 rounded-full cursor-pointer ${CATEGORY_COLOR_MAP[color].inputBackground}`,
+                  )}
+                />
+              </div>
+            ))}
+          </div>
+        )}
       />
 
       <TextareaField

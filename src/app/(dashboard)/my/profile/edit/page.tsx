@@ -16,7 +16,7 @@ export default async function ProfileEditPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
+    <div className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-6">
       <div className="flex flex-col gap-1">
         <BackButton label="Back to Profile" href={ROUTES.my.profile.root} />
         <h1 className="text-2xl font-bold tracking-tight mt-3">Edit Profile</h1>

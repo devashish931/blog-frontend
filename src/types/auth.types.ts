@@ -10,6 +10,7 @@ export interface IUser {
   createdAt: Date;
   role?: USER_ROLES;
   bookmarks: string[]; // Array of blog slugs
+  reportCount?: number;
 }
 
 export type LoginInputs = {
@@ -46,3 +47,15 @@ export type ProfileUpdateInputs = {
   username: string;
   avatar?: Nullable<TImage>;
 };
+
+export interface UsersResponse {
+  users: IUser[];
+  pagination: {
+    total: number;
+    totalPages: number;
+    hasNextPage: boolean;
+    hasPrevPage: boolean;
+    currentPage: number;
+    limit: number;
+  };
+}

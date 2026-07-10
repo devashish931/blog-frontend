@@ -5,16 +5,14 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/confirmDialog";
+import { ReportDialog } from "@/components/reportDialog";
 import { Nullable } from "@/types/common.types";
 import { IUser } from "@/types/auth.types";
 import { getMyInfo } from "@/services/user.service";
 import { AuthInitiator } from "@/components/authInitiator";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { cookies } from "next/headers";
-import { COOKIE_KEYS, ErrorTypes } from "@/lib/enums";
-import { ApiError } from "@/lib/error";
-import { redirect } from "next/navigation";
-import { ROUTES } from "@/lib/constants";
+import { COOKIE_KEYS } from "@/lib/enums";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -70,6 +68,7 @@ export default async function RootLayout({
           <main className="flex flex-col flex-1">{children}</main>
         </TooltipProvider>
         <ConfirmDialog />
+        <ReportDialog />
         <Toaster
           position="top-right"
           duration={5000}

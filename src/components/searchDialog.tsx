@@ -67,7 +67,7 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="w-full max-w-2xl! min-h-100 p-0 gap-0 overflow-hidden flex flex-col py-4 px-3"
+        className="w-full max-w-4xl! min-h-100 p-0 gap-0 overflow-hidden flex flex-col py-4 px-3"
       >
         <DialogTitle className="sr-only">Search posts</DialogTitle>
 

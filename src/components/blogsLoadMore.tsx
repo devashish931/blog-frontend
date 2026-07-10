@@ -8,6 +8,8 @@ import { Item, ItemContent, ItemGroup } from "@/components/ui/item";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import EmptyBlogList from "@/components/empty/EmptyBlogList";
+import { BlogCardVertical } from "./blogCardVertical";
+import { cn } from "@/lib/utils";
 
 const LIMIT = 10;
 
@@ -73,9 +75,11 @@ export function BlogsLoadMore({
 
   return (
     <div className="flex flex-col gap-6">
-      <ItemGroup>
+      <ItemGroup
+        className={cn("grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2")}
+      >
         {blogs.map((blog) => (
-          <BlogCard key={blog.slug} {...blog} />
+          <BlogCardVertical key={blog.slug} {...blog} />
         ))}
       </ItemGroup>
 

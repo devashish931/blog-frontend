@@ -52,6 +52,7 @@ export const BlogValidationMessages = {
 
 export const CategoryValidationMessages = {
   NAME_REQUIRED: "Name is required",
+  COLOR_REQUIRED: "Color is required",
   NAME_TOO_SHORT: "Name must be at least 3 characters",
   DESCRIPTION_REQUIRED: "Description is required",
   DESCRIPTION_TOO_SHORT: "Description must be at least 20 characters",
@@ -103,6 +104,7 @@ export const ROUTES = {
     },
     users: {
       list: "/admin/users",
+      reported: "/admin/users/reported",
     },
     profile: {
       root: "/admin/profile",
@@ -131,3 +133,56 @@ export const Validations = {
 
 export const FALLBACK_BLOG_COVER = "/images/blog-fallback.png";
 export const FALLBACK_BLOG_THUMBNAIL = "/images/blog-fallback-thumbnail.png";
+
+export const CATEGORY_COLOR_MAP: Record<
+  string,
+  { background: string; text: string; inputBackground?: string }
+> = {
+  red: {
+    background: "bg-red-100",
+    inputBackground: "bg-red-500",
+    text: "text-red-700",
+  },
+  orange: {
+    background: "bg-orange-100",
+    inputBackground: "bg-orange-500",
+    text: "text-orange-700",
+  },
+  yellow: {
+    background: "bg-yellow-100",
+    inputBackground: "bg-yellow-500",
+    text: "text-yellow-700",
+  },
+  green: {
+    background: "bg-green-100",
+    inputBackground: "bg-green-500",
+    text: "text-green-700",
+  },
+  teal: {
+    background: "bg-teal-100",
+    inputBackground: "bg-teal-500",
+    text: "text-teal-700",
+  },
+  blue: {
+    background: "bg-blue-100",
+    inputBackground: "bg-blue-500",
+    text: "text-blue-700",
+  },
+  indigo: {
+    background: "bg-indigo-100",
+    inputBackground: "bg-indigo-500",
+    text: "text-indigo-700",
+  },
+  purple: {
+    background: "bg-purple-100",
+    inputBackground: "bg-purple-500",
+    text: "text-purple-700",
+  },
+  pink: {
+    background: "bg-pink-100",
+    inputBackground: "bg-pink-500",
+    text: "text-pink-700",
+  },
+};
+
+export const CATEGORY_COLORS = Object.keys(CATEGORY_COLOR_MAP);
