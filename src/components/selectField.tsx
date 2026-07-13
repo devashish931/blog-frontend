@@ -35,7 +35,6 @@ const InputClass = cn(
 
 export const SelectField = <T extends FieldValues>({
   label,
-
   className,
   error,
   required,

@@ -48,6 +48,7 @@ export const BlogValidationMessages = {
   DESCRIPTION_REQUIRED: "Description is required",
   DESCRIPTION_TOO_SHORT: "Description must be at least 20 characters",
   CONTENT_TOO_SHORT: "Content must be at least 20 characters",
+  TAGS_REQUIRED: "At least one tag is required",
 } as const;
 
 export const CategoryValidationMessages = {

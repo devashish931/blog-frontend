@@ -1,5 +1,6 @@
 import { IBlog } from "@/types/blog.types";
 import { JSX } from "react";
+import { MarkdownViewer } from "./markdownViewer";
 import { BlogPublicActions } from "./blogPublicActions";
 import { Author } from "./author";
 import { BackButton } from "./backButton";
@@ -14,6 +15,7 @@ import Link from "next/link";
 import { FALLBACK_BLOG_COVER, ROUTES } from "@/lib/constants";
 import { ImageWithFallback } from "./imageWithFallback";
 import { Category } from "./category";
+import { Separator } from "./ui/separator";
 
 interface BlogDetailProps {
   blog: IBlog;
@@ -32,7 +34,7 @@ export const BlogDetail = ({
   const isAdminVariant = variant === Variants.ADMIN;
   const isPrivateVariant = variant === Variants.PRIVATE;
 
-  const { author, category, status, description } = blog || {};
+  const { author, category, status, description, tags } = blog || {};
   const displayDate = blog.publishedAt || blog.createdAt;
 
   return (
@@ -118,10 +120,24 @@ export const BlogDetail = ({
 
       {/* Content */}
       <div>
-        <p className="text-base leading-8 text-foreground/90 whitespace-pre-wrap">
-          {blog.content}
-        </p>
+        <MarkdownViewer markdown={blog.content} />
       </div>
+
+      {tags?.length && (
+        <>
+          <Separator />
+          <div className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <div
+                key={tag}
+                className="py-1 px-2.5 capitalize rounded-full text-sm font-semibold border-2 border-gray-200/50 text-gray-500"
+              >
+                {tag}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </article>
   );
 };

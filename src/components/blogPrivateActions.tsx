@@ -13,10 +13,8 @@ import { useConfirmDialog } from "@/store/confirmDialog.store";
 import { BLOG_STATUS } from "@/types/blog.types";
 import { ApiError } from "@/lib/error";
 import {
-  Globe,
   Pencil,
   Trash2,
-  EyeOff,
   Eye,
   ArchiveIcon,
   ArchiveRestoreIcon,
@@ -26,6 +24,7 @@ import { useRouter } from "next/navigation";
 import { JSX, useTransition } from "react";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
+import { PublishButton } from "./publishButton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { Variants } from "@/lib/enums";
 import {
@@ -123,15 +122,13 @@ export const BlogPrivateActions = ({
       {/* Primary action: publish toggle */}
       <Tooltip open={isArchived && !isArchivePending ? undefined : false}>
         <TooltipTrigger asChild>
-          <Button
+          <PublishButton
+            isPublished={isPublished}
             variant="outline"
             size="sm"
             onClick={onPublishToggle}
             disabled={isPublishPending || isArchived}
-          >
-            {isPublished ? <EyeOff /> : <Globe />}
-            {isPublished ? "Unpublish" : "Publish"}
-          </Button>
+          />
         </TooltipTrigger>
         <TooltipContent>Remove from Archive to Publish</TooltipContent>
       </Tooltip>

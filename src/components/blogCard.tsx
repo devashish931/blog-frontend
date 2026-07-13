@@ -8,6 +8,7 @@ import { Separator } from "./ui/separator";
 import { Variants } from "@/lib/enums";
 import { ImageWithFallback } from "./imageWithFallback";
 import { BlogCardActions } from "./blogCardActions";
+import { Category } from "./category";
 
 interface BlogCardProps extends IBlog {
   variant?: Variants;
@@ -70,9 +71,8 @@ export const BlogCard = ({
                     ? `${ROUTES.admin.blogs.list}?category=${category?.slug}`
                     : `${ROUTES.my.blogs.list}?category=${category?.slug}`
               }
-              className="px-2 py-0.5 border border-border text-xs rounded-sm text-muted-foreground inline w-fit"
             >
-              {category?.name}
+              <Category {...category} />
             </Link>
           )}
           <p className="text-primary text-sm max-w-full line-clamp-2">

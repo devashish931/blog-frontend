@@ -105,8 +105,7 @@ export function AppSidebar() {
   const router = useRouter();
   const { resetAuthState, user } = useAuth();
 
-  const isActive = (href: string, exact: boolean) =>
-    exact ? pathname === href : pathname.startsWith(href);
+  const isActive = (href: string) => pathname === href;
 
   const handleLogout = async () => {
     try {
@@ -143,9 +142,9 @@ export function AppSidebar() {
           <SidebarGroupLabel>Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {NAV_ITEMS.map(({ label, href, icon: Icon, exact }) => (
+              {NAV_ITEMS.map(({ label, href, icon: Icon }) => (
                 <SidebarMenuItem key={href}>
-                  <SidebarMenuButton asChild isActive={isActive(href, exact)}>
+                  <SidebarMenuButton asChild isActive={isActive(href)}>
                     <Link href={href}>
                       <Icon />
                       <span>{label}</span>
@@ -162,9 +161,9 @@ export function AppSidebar() {
             <SidebarGroupLabel>Admin</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                {ADMIN_ITEMS.map(({ label, href, icon: Icon, exact }) => (
+                {ADMIN_ITEMS.map(({ label, href, icon: Icon }) => (
                   <SidebarMenuItem key={href}>
-                    <SidebarMenuButton asChild isActive={isActive(href, exact)}>
+                    <SidebarMenuButton asChild isActive={isActive(href)}>
                       <Link href={href}>
                         <Icon />
                         <span>{label}</span>
@@ -181,9 +180,9 @@ export function AppSidebar() {
           <SidebarGroupLabel>Account</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {ACCOUNT_ITEMS.map(({ label, href, icon: Icon, exact }) => (
+              {ACCOUNT_ITEMS.map(({ label, href, icon: Icon }) => (
                 <SidebarMenuItem key={href}>
-                  <SidebarMenuButton asChild isActive={isActive(href, exact)}>
+                  <SidebarMenuButton asChild isActive={isActive(href)}>
                     <Link href={href}>
                       <Icon />
                       <span>{label}</span>

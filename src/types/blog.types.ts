@@ -21,6 +21,7 @@ export interface IBlog {
   updatedBy: string;
   coverImage?: Nullable<TImage>;
   reportCount?: number;
+  tags: string[];
 }
 
 export type BlogInputs = {
@@ -29,4 +30,5 @@ export type BlogInputs = {
   content: string;
   category: string;
   coverImage?: TImage;
+  tags: string[];
 };

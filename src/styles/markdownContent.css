@@ -1,0 +1,84 @@
+.prose {
+  @apply text-base leading-7 text-foreground;
+}
+
+.prose > *:first-child {
+  margin-top: 0;
+}
+
+.prose h1 {
+  @apply mt-8 mb-4 text-3xl font-bold tracking-tight;
+}
+
+.prose h2 {
+  @apply mt-8 mb-4 text-2xl font-bold tracking-tight;
+}
+
+.prose h3 {
+  @apply mt-6 mb-3 text-xl font-semibold tracking-tight;
+}
+
+.prose h4 {
+  @apply mt-6 mb-2 text-lg font-semibold;
+}
+
+.prose p {
+  @apply my-4 leading-7;
+}
+
+.prose ul {
+  @apply my-4 ml-6 list-disc space-y-2;
+}
+
+.prose ol {
+  @apply my-4 ml-6 list-decimal space-y-2;
+}
+
+.prose li {
+  @apply leading-7;
+}
+
+.prose li > ul,
+.prose li > ol {
+  @apply my-1;
+}
+
+.prose blockquote {
+  @apply my-4 border-l-2 border-border pl-4 italic text-muted-foreground;
+}
+
+.prose a {
+  @apply text-brand underline underline-offset-2 hover:text-brand/80;
+}
+
+.prose strong {
+  @apply font-semibold;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose u {
+  @apply underline underline-offset-2;
+}
+
+.prose code {
+  @apply rounded-sm bg-muted px-1.5 py-0.5 font-mono text-sm;
+}
+
+.prose pre {
+  @apply my-4 overflow-x-auto rounded-md bg-muted p-4;
+}
+
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose hr {
+  @apply my-8 border-border;
+}
+
+.prose img {
+  @apply my-4 rounded-md;
+}
