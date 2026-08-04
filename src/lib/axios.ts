@@ -17,10 +17,12 @@ axiosClient.interceptors.request.use(async (config) => {
   let token: string | null | undefined;
   if (isOnClient()) {
     token = cookieStore.getItem(COOKIE_KEYS.AUTH_TOKEN);
+    console.log("access token", token);
   } else {
     const { cookies, headers } = await import("next/headers");
     const headersList = await headers();
     const refreshedToken = headersList.get("x-refreshed-access-token");
+    console.log("refreshed access token", refreshedToken);
     if (refreshedToken) {
       token = refreshedToken;
     } else {
