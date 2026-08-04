@@ -4,7 +4,6 @@ import { COOKIE_KEYS, ErrorTypes } from "./enums";
 import { getValidationErrors, isOnClient } from "./utils";
 import { cookieStore } from "./cookieStore";
 import { ROUTES } from "./constants";
-import { redirect } from "next/navigation";
 
 export const axiosClient = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
