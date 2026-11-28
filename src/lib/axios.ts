@@ -4,9 +4,10 @@ import { COOKIE_KEYS, ErrorTypes } from "./enums";
 import { getValidationErrors, isOnClient } from "./utils";
 import { cookieStore } from "./cookieStore";
 import { ROUTES } from "./constants";
+import { AppConfigs } from "@/configs/env";
 
 export const axiosClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  baseURL: AppConfigs.API_URL,
   headers: {
     "Content-Type": "application/json",
   },
@@ -45,14 +46,11 @@ async function clientRefreshTokens(
   refreshToken: string,
 ): Promise<{ accessToken: string; refreshToken: string } | null> {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}auth/refresh-token`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refreshToken }),
-      },
-    );
+    const res = await fetch(`${AppConfigs.API_URL}auth/refresh-token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken }),
+    });
     if (!res.ok) return null;
     const { data } = await res.json();
     return data;

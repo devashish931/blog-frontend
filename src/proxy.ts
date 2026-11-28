@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { COOKIE_KEYS } from "./lib/enums";
 import { ROUTES } from "./lib/constants";
 import { jwtDecode } from "jwt-decode";
+import { AppConfigs } from "./configs/env";
 
 const protectedBaseRoutes = ["/my", "/admin"];
 
@@ -21,14 +22,11 @@ async function tryRefresh(
   refreshToken: string,
 ): Promise<{ accessToken: string; refreshToken: string } | null> {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}auth/refresh-token`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ refreshToken }),
-      },
-    );
+    const res = await fetch(`${AppConfigs.API_URL}auth/refresh-token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken }),
+    });
     if (!res.ok) return null;
     const { data } = await res.json();
     return data;
