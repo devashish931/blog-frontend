@@ -40,7 +40,7 @@ export const BlogPublicActions = ({
   isReported = false,
   variant = Variants.PUBLIC,
 }: BlogPublicActionsProps): JSX.Element | null => {
-  const { user, token } = useAuth();
+  const { user, isLoggedIn } = useAuth();
   const { openReportDialog } = useReportDialog();
 
   const [isBookmarkPending, startBookmarkTransition] = useTransition();
@@ -50,7 +50,7 @@ export const BlogPublicActions = ({
   const isBookmarked = user?.bookmarks?.includes(slug);
 
   const onBookmarkToggle = () => {
-    if (!token) {
+    if (!isLoggedIn) {
       return toast.error("Please login to bookmark");
     }
     startBookmarkTransition(async () => {
@@ -70,7 +70,7 @@ export const BlogPublicActions = ({
   };
 
   const onReportBlog = () => {
-    if (!token) return toast.error("Please login to report");
+    if (!isLoggedIn) return toast.error("Please login to report");
     if (isReported) return toast.info("Blog already reported");
 
     openReportDialog("blog", (reason) => {

@@ -10,3 +10,13 @@ export class ApiError extends Error {
     this.name = "ApiError";
   }
 }
+
+export interface ApiErrorResponse {
+  success?: boolean;
+  data?: {
+    code?: string;
+    errors?: any[];
+    isTokenExpired?: boolean;
+  };
+  message?: string;
+}

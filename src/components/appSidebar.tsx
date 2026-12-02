@@ -11,10 +11,10 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { ROUTES } from "@/lib/constants";
-import { cookieStore } from "@/lib/cookieStore";
-import { COOKIE_KEYS, USER_ROLES } from "@/lib/enums";
+import { USER_ROLES } from "@/lib/enums";
 import { logoutService } from "@/services/auth.service";
 import { useAuth } from "@/store/auth.store";
 import {
@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTransition } from "react";
 import { toast } from "sonner";
 
 const NAV_ITEMS = [
@@ -101,24 +102,26 @@ const ACCOUNT_ITEMS = [
 ];
 
 export function AppSidebar() {
+  const [isPending, startTransition] = useTransition();
   const pathname = usePathname();
   const router = useRouter();
   const { resetAuthState, user } = useAuth();
+  const { setOpenMobile } = useSidebar();
 
   const isActive = (href: string) => pathname === href;
 
-  const handleLogout = async () => {
-    try {
-      await logoutService();
-      toast.success("User logged out successfully");
-    } catch (error) {
-      console.error("error while logging out", error);
-    } finally {
-      resetAuthState();
-      cookieStore.removeItem(COOKIE_KEYS.AUTH_TOKEN);
-      cookieStore.removeItem(COOKIE_KEYS.REFRESH_TOKEN);
-      router.push(ROUTES.auth.login);
-    }
+  const handleLogout = () => {
+    startTransition(async () => {
+      try {
+        await logoutService();
+        toast.success("User logged out successfully");
+      } catch (error) {
+        console.error("error while logging out", error);
+      } finally {
+        resetAuthState();
+        router.replace(ROUTES.auth.login);
+      }
+    });
   };
 
   const isAdminUser = user?.role === USER_ROLES.ADMIN;
@@ -144,7 +147,11 @@ export function AppSidebar() {
             <SidebarMenu>
               {NAV_ITEMS.map(({ label, href, icon: Icon }) => (
                 <SidebarMenuItem key={href}>
-                  <SidebarMenuButton asChild isActive={isActive(href)}>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={isActive(href)}
+                    onClick={() => setOpenMobile(false)}
+                  >
                     <Link href={href}>
                       <Icon />
                       <span>{label}</span>
@@ -163,7 +170,11 @@ export function AppSidebar() {
               <SidebarMenu>
                 {ADMIN_ITEMS.map(({ label, href, icon: Icon }) => (
                   <SidebarMenuItem key={href}>
-                    <SidebarMenuButton asChild isActive={isActive(href)}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={isActive(href)}
+                      onClick={() => setOpenMobile(false)}
+                    >
                       <Link href={href}>
                         <Icon />
                         <span>{label}</span>
@@ -198,7 +209,7 @@ export function AppSidebar() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton onClick={handleLogout}>
+            <SidebarMenuButton onClick={handleLogout} disabled={isPending}>
               <LogOut />
               <span>Logout</span>
             </SidebarMenuButton>

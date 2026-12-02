@@ -55,7 +55,7 @@ export function BlogCardActions({
   status,
   variant = Variants.PUBLIC,
 }: BlogCardActionsProps) {
-  const { user, token } = useAuth();
+  const { user, isLoggedIn } = useAuth();
   const { openConfirmDialog, onClose } = useConfirmDialog();
   const { openReportDialog } = useReportDialog();
   const router = useRouter();
@@ -71,7 +71,7 @@ export function BlogCardActions({
   const isArchived = status === BLOG_STATUS.ARCHIVED;
 
   const onBookmarkToggle = () => {
-    if (!token) return toast.error("Please login to bookmark");
+    if (!isLoggedIn) return toast.error("Please login to bookmark");
     startBookmarkTransition(async () => {
       try {
         if (isBookmarked) {
@@ -89,7 +89,7 @@ export function BlogCardActions({
   };
 
   const onReport = () => {
-    if (!token) return toast.error("Please login to report");
+    if (!isLoggedIn) return toast.error("Please login to report");
 
     openReportDialog("blog", (reason) => {
       startBookmarkTransition(async () => {

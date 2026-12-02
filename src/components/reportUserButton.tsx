@@ -14,7 +14,7 @@ interface ReportUserButtonProps {
 }
 
 export function ReportUserButton({ username }: ReportUserButtonProps) {
-  const { token, user } = useAuth();
+  const { isLoggedIn, user } = useAuth();
   const { openReportDialog } = useReportDialog();
   const [isPending, startTransition] = useTransition();
 
@@ -23,7 +23,7 @@ export function ReportUserButton({ username }: ReportUserButtonProps) {
   if (isOwnProfile) return null;
 
   const onReport = () => {
-    if (!token) return toast.error("Please login to report");
+    if (!isLoggedIn) return toast.error("Please login to report");
 
     openReportDialog("user", (reason) => {
       startTransition(async () => {

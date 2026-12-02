@@ -50,7 +50,7 @@ export const BlogPrivateActions = ({
 }: BlogPrivateActionsProps): JSX.Element | null => {
   const { openConfirmDialog, onClose } = useConfirmDialog();
 
-  const { token } = useAuth();
+  const { isLoggedIn } = useAuth();
   const [isDeletePending, startDeleteTransition] = useTransition();
   const [isPublishPending, startPublishTransition] = useTransition();
   const [isArchivePending, startArchiveTransition] = useTransition();
@@ -113,7 +113,7 @@ export const BlogPrivateActions = ({
     });
   };
 
-  if (!slug || !token || variant === Variants.PUBLIC) {
+  if (!slug || !isLoggedIn || variant === Variants.PUBLIC) {
     return null;
   }
 

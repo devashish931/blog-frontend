@@ -1,144 +1,119 @@
-import axios, { InternalAxiosRequestConfig } from "axios";
-import { ApiError } from "./error";
-import { COOKIE_KEYS, ErrorTypes } from "./enums";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+
+import { ApiError, ApiErrorResponse } from "./error";
+import { ErrorTypes } from "./enums";
 import { getValidationErrors, isOnClient } from "./utils";
-import { cookieStore } from "./cookieStore";
 import { ROUTES } from "./constants";
 import { AppConfigs } from "@/configs/env";
+
+interface RetryConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
 
 export const axiosClient = axios.create({
   baseURL: AppConfigs.API_URL,
   headers: {
     "Content-Type": "application/json",
   },
+  withCredentials: true,
 });
 
+// Forward incoming cookies when making requests from Next.js server.
 axiosClient.interceptors.request.use(async (config) => {
-  let token: string | null | undefined;
-  if (isOnClient()) {
-    token = cookieStore.getItem(COOKIE_KEYS.AUTH_TOKEN);
-    console.log("access token", token);
-  } else {
-    const { cookies, headers } = await import("next/headers");
-    const headersList = await headers();
-    const refreshedToken = headersList.get("x-refreshed-access-token");
-    console.log("refreshed access token", refreshedToken);
-    if (refreshedToken) {
-      token = refreshedToken;
-    } else {
-      const serverCookieStore = await cookies();
-      token = serverCookieStore.get(COOKIE_KEYS.AUTH_TOKEN)?.value;
+  if (!isOnClient()) {
+    const { cookies } = await import("next/headers");
+    const cookieStore = await cookies();
+
+    const cookieHeader = cookieStore
+      .getAll()
+      .map(({ name, value }) => `${name}=${value}`)
+      .join("; ");
+
+    if (cookieHeader) {
+      config.headers.Cookie = cookieHeader;
     }
   }
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+
   return config;
 });
 
-// Shared promise so concurrent 401s don't trigger multiple refresh calls
-let refreshPromise: Promise<{
-  accessToken: string;
-  refreshToken: string;
-} | null> | null = null;
+// Prevent multiple simultaneous refresh requests.
+let refreshPromise: Promise<boolean> | null = null;
 
-async function clientRefreshTokens(
-  refreshToken: string,
-): Promise<{ accessToken: string; refreshToken: string } | null> {
-  try {
-    const res = await fetch(`${AppConfigs.API_URL}auth/refresh-token`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ refreshToken }),
-    });
-    if (!res.ok) return null;
-    const { data } = await res.json();
-    return data;
-  } catch {
-    return null;
+const refreshAccessToken = async (): Promise<boolean> => {
+  if (!refreshPromise) {
+    refreshPromise = axiosClient
+      .post("/auth/refresh-token")
+      .then(() => true)
+      .catch(() => false)
+      .finally(() => {
+        refreshPromise = null;
+      });
   }
-}
+
+  return refreshPromise;
+};
 
 axiosClient.interceptors.response.use(
   (response) => response,
-  async (error) => {
-    if (!error?.response) {
+  async (error: AxiosError<ApiErrorResponse>) => {
+    // Handle network errors.
+    if (!error.response) {
+      if (error.code === "ERR_CANCELED") {
+        throw error;
+      }
+
       throw new ApiError(
-        "network error, Check your connection",
+        "Network error. Please check your connection.",
         ErrorTypes.NetworkError,
         0,
       );
     }
 
-    const { status, data: responseData } = error?.response;
-    const { data, message } = responseData;
+    const originalRequest = error.config as RetryConfig | undefined;
 
+    if (!originalRequest) {
+      throw error;
+    }
+
+    const { status, data: responseData } = error.response;
+    const { data, message } = responseData ?? {};
+
+    const requestUrl = originalRequest.url ?? "";
+
+    // Handle validation errors.
     if (data?.code === ErrorTypes.ValidationError) {
       const validationMessage =
-        getValidationErrors(data?.errors) || message || "Validation Failed";
+        getValidationErrors(data.errors ?? []) ||
+        message ||
+        "Validation failed.";
+
       throw new ApiError(validationMessage, ErrorTypes.ValidationError, status);
     }
 
-    if (status === 401 || data?.code === ErrorTypes.AuthenticationError) {
-      const originalRequest: InternalAxiosRequestConfig & {
-        _retry?: boolean;
-      } = error?.config;
-      const hadToken = !!originalRequest?.headers?.Authorization;
-
-      if (isOnClient() && hadToken && !originalRequest._retry) {
-        const currentRefreshToken = cookieStore.getItem(
-          COOKIE_KEYS.REFRESH_TOKEN,
-        );
-
-        if (currentRefreshToken) {
-          originalRequest._retry = true;
-
-          if (!refreshPromise) {
-            refreshPromise = clientRefreshTokens(currentRefreshToken).finally(
-              () => {
-                refreshPromise = null;
-              },
-            );
-          }
-
-          const newTokens = await refreshPromise;
-
-          if (newTokens) {
-            cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, newTokens.accessToken);
-            cookieStore.setItem(
-              COOKIE_KEYS.REFRESH_TOKEN,
-              newTokens.refreshToken,
-              30 * 24,
-            );
-
-            const { useAuth } = await import("@/store/auth.store");
-            useAuth
-              .getState()
-              .setToken(newTokens.accessToken, newTokens.refreshToken);
-
-            originalRequest.headers.Authorization = `Bearer ${newTokens.accessToken}`;
-            return axiosClient(originalRequest);
-          }
-        }
-      }
-
-      if (hadToken) {
-        if (isOnClient()) {
-          window.location.href = ROUTES.auth.login;
-        }
-      }
-
-      throw new ApiError(
-        message || "Session Expired, please login again",
-        ErrorTypes.AuthenticationError,
-        status,
-      );
+    // Only attempt refresh for expired access tokens.
+    if (
+      status !== 401 ||
+      originalRequest._retry ||
+      requestUrl.includes("/auth/refresh-token") ||
+      !isOnClient()
+    ) {
+      throw error;
     }
 
-    throw new ApiError(
-      message || "Server error, please try again!",
-      data?.code || ErrorTypes.InternalServerError,
-      status || 500,
-    );
+    originalRequest._retry = true;
+
+    const refreshed = await refreshAccessToken();
+
+    if (refreshed) {
+      return axiosClient(originalRequest);
+    }
+
+    // Refresh failed. Redirect to login.
+    if (!isOnClient() && window.location.pathname !== ROUTES.auth.login) {
+      window.location.href = ROUTES.auth.login;
+    }
+
+    throw error;
   },
 );

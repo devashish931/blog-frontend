@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { IBlog } from "@/types/blog.types";
 import { getBlogs } from "@/services/blogs.service";
-import { BlogCard } from "@/components/blogCard";
 import { Item, ItemContent, ItemGroup } from "@/components/ui/item";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";

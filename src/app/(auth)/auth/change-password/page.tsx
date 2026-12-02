@@ -4,12 +4,9 @@ import { BackButton } from "@/components/backButton";
 import { PasswordField } from "@/components/passwordField";
 import { Button } from "@/components/ui/button";
 import { ROUTES, ValidationMessages, Validations } from "@/lib/constants";
-import { cookieStore } from "@/lib/cookieStore";
-import { COOKIE_KEYS } from "@/lib/enums";
 import { ApiError } from "@/lib/error";
 import { passwordChangeService } from "@/services/user.service";
 
-import { useAuth } from "@/store/auth.store";
 import { PasswordChangeInputs } from "@/types/auth.types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -40,7 +37,7 @@ const passwordChangeValidationSchema = z
 export default function PasswordChangePage() {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
-  const { setToken } = useAuth();
+
   const {
     handleSubmit,
     register,
@@ -52,13 +49,8 @@ export default function PasswordChangePage() {
   const onSubmit = async (data: PasswordChangeInputs) => {
     startTransition(async () => {
       try {
-        const response = await passwordChangeService(data);
+        await passwordChangeService(data);
 
-        const { accessToken, refreshToken } = response?.data;
-        setToken(accessToken, refreshToken);
-
-        cookieStore.setItem(COOKIE_KEYS.AUTH_TOKEN, accessToken);
-        cookieStore.setItem(COOKIE_KEYS.REFRESH_TOKEN, refreshToken, 24 * 30);
         toast.success("Password changed successfully");
         router.push(ROUTES.my.dashboard);
       } catch (error) {

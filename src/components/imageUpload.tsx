@@ -96,7 +96,6 @@ export function ImageUpload({
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    console.log("file", file);
 
     const reader = new FileReader();
     reader.onload = () => {

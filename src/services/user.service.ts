@@ -5,14 +5,15 @@ import {
   ProfileUpdateInputs,
   UsersResponse,
 } from "@/types/auth.types";
+import { AxiosRequestConfig } from "axios";
 
 export const getUserInfo = async (username: string) => {
   const response = await axiosClient.get(`users/${username}`);
   return response?.data;
 };
 
-export const getMyInfo = async () => {
-  const response = await axiosClient.get("me");
+export const getMyInfo = async (config?: AxiosRequestConfig) => {
+  const response = await axiosClient.get("me", config);
   return response?.data;
 };
 

@@ -6,13 +6,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/confirmDialog";
 import { ReportDialog } from "@/components/reportDialog";
-import { Nullable } from "@/types/common.types";
-import { IUser } from "@/types/auth.types";
-import { getMyInfo } from "@/services/user.service";
-import { AuthInitiator } from "@/components/authInitiator";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { cookies } from "next/headers";
-import { COOKIE_KEYS } from "@/lib/enums";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -36,20 +30,6 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let user: Nullable<IUser> = null;
-
-  try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(COOKIE_KEYS.AUTH_TOKEN)?.value;
-
-    if (token) {
-      const { data } = await getMyInfo();
-      user = data || null;
-    }
-  } catch (error) {
-    console.error("Auth fetch failed in PublicLayout:", error);
-  }
-
   return (
     <html
       lang="en"
@@ -63,7 +43,6 @@ export default async function RootLayout({
       )}
     >
       <body className="min-h-full flex flex-col">
-        <AuthInitiator userData={user} />
         <TooltipProvider>
           <main className="flex flex-col flex-1">{children}</main>
         </TooltipProvider>
