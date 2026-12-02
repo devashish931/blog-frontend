@@ -12,6 +12,7 @@ RUN yarn install --immutable
 
 COPY . .
 
+COPY .env.prod .env
 RUN yarn build:prod
 
 
