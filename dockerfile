@@ -26,8 +26,6 @@ RUN corepack enable && corepack prepare yarn@4.14.1 --activate
 
 COPY package.json yarn.lock .yarnrc.yml ./
 
-RUN yarn install --immutable
-
 COPY --from=builder /app/.next ./.next
 
-CMD ["yarn", "start"]
+CMD ["node", ".next/standalone/server.js"]
