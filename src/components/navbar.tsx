@@ -6,13 +6,16 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ROUTES } from "@/lib/constants";
 import { useAuth } from "@/store/auth.store";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
+import { useInitializeAuth } from "@/hooks/useInitializeAuth";
 
 export const Navbar = () => {
   const { isLoggedIn, isAuthInitializing, user } = useAuth();
 
   const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useInitializeAuth();
 
   const openSearchDialog = () => {
     setIsSearchDialogOpen(true);
@@ -33,18 +36,20 @@ export const Navbar = () => {
         </Link>
 
         <div className="flex items-center justify-between gap-2">
-          <SearchInput
-            readOnly
-            ref={inputRef}
-            value={""}
-            onClick={openSearchDialog}
-            onChange={() => {}}
-            placeholder="Search posts…"
-            containerClassName="w-48"
-            searchIconClassName="w-3 h-3"
-            clearButtonClassName="right-0.5"
-            className="h-7 text-xs pl-7 pr-7 cursor-pointer"
-          />
+          <Suspense fallback={<div>Loading...</div>}>
+            <SearchInput
+              readOnly
+              ref={inputRef}
+              value={""}
+              onClick={openSearchDialog}
+              onChange={() => {}}
+              placeholder="Search posts…"
+              containerClassName="w-48"
+              searchIconClassName="w-3 h-3"
+              clearButtonClassName="right-0.5"
+              className="h-7 text-xs pl-7 pr-7 cursor-pointer"
+            />
+          </Suspense>
 
           {isAuthInitializing ? null : (
             <nav className="flex items-center gap-1">

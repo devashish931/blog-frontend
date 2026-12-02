@@ -37,7 +37,7 @@ export function AuthorActions({
   variant = Variants.PUBLIC,
   onProfile = false,
 }: AuthorActionsProps) {
-  const { token, user } = useAuth();
+  const { user, isLoggedIn } = useAuth();
   const { openConfirmDialog, onClose } = useConfirmDialog();
   const { openReportDialog } = useReportDialog();
   const router = useRouter();
@@ -49,7 +49,7 @@ export function AuthorActions({
   const isOwnProfile = username && user?.username === username;
 
   const onReport = () => {
-    if (!token) return toast.error("Please login to report");
+    if (!isLoggedIn) return toast.error("Please login to report");
     if (!username) return;
 
     openReportDialog("user", (reason) => {

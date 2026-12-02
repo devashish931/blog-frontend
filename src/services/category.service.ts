@@ -18,7 +18,6 @@ export const getCategory = async (slug: string) => {
   const response = await axiosClient.get(
     `${BASE_ROUTE}/${slug}${queryString ? `?${queryString}` : ""}`,
   );
-  console.log("response category", response.data);
 
   return response.data.data;
 };

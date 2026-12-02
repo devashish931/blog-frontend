@@ -7,8 +7,6 @@ function setItem(
   hoursOrExpiry: number | Date = 1,
 ) {
   try {
-    console.log("key-value", key, value);
-
     if (!isOnClient()) return;
     const expires =
       hoursOrExpiry instanceof Date

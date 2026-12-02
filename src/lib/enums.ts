@@ -3,8 +3,8 @@ export enum LOCAL_STORAGE_KEYS {
 }
 
 export enum COOKIE_KEYS {
-  AUTH_TOKEN = "authToken",
-  REFRESH_TOKEN = "refreshToken",
+  ACCESS_TOKEN = "ACCESS_TOKEN",
+  REFRESH_TOKEN = "REFRESH_TOKEN",
 }
 
 export enum ErrorTypes {
@@ -21,6 +21,7 @@ export enum Variants {
 }
 
 export enum USER_ROLES {
+  GUEST = "GUEST",
   USER = "user",
   ADMIN = "admin",
 }

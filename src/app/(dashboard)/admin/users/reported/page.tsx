@@ -37,7 +37,6 @@ export default async function ReportedUsersPage({
     });
 
     users = usersData?.users || [];
-    console.log("users", users);
 
     total = usersData?.pagination?.total ?? users.length;
     totalPages = usersData?.pagination?.totalPages ?? Math.ceil(total / LIMIT);
