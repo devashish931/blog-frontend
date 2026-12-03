@@ -10,6 +10,7 @@ export enum COOKIE_KEYS {
 export enum ErrorTypes {
   ValidationError = "VALIDATION_ERROR",
   AuthenticationError = "AUTHENTICATION_ERROR",
+  ConflictError = "CONFLICT_ERROR",
   InternalServerError = "INTERNAL_SERVER_ERROR",
   NetworkError = "NETWORK_ERROR",
 }
