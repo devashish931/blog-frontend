@@ -98,7 +98,11 @@ axiosClient.interceptors.response.use(
       requestUrl.includes("/auth/refresh-token") ||
       !isOnClient()
     ) {
-      throw error;
+      throw new ApiError(
+        message || error.message,
+        (data?.code as ErrorTypes) || ErrorTypes.InternalServerError,
+        status,
+      );
     }
 
     originalRequest._retry = true;
