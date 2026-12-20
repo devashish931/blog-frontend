@@ -19,32 +19,39 @@ import {
 } from "@mdxeditor/editor";
 import "@mdxeditor/editor/style.css";
 import { MarkdownLinkDialog } from "@/components/markdownLinkDialog";
-import { cn } from "@/lib/utils";
+
+// Editor shortcuts (e.g. Ctrl/Cmd+B for bold) are handled by the editor itself;
+// don't let them bubble up to global listeners such as the sidebar toggle.
+function stopShortcutPropagation(e: React.KeyboardEvent) {
+  if (e.metaKey || e.ctrlKey) e.stopPropagation();
+}
 
 export function MarkdownEditor(props: MDXEditorProps) {
   return (
-    <MDXEditor
-      {...props}
-      plugins={[
-        headingsPlugin(),
-        quotePlugin(),
-        listsPlugin(),
-        linkPlugin(),
-        linkDialogPlugin({ LinkDialog: MarkdownLinkDialog }),
-        thematicBreakPlugin(),
-        markdownShortcutPlugin(),
-        toolbarPlugin({
-          toolbarContents: () => (
-            <>
-              <UndoRedo />
-              <BoldItalicUnderlineToggles />
-              <BlockTypeSelect />
-              <ListsToggle options={["bullet", "number"]} />
-              <CreateLink />
-            </>
-          ),
-        }),
-      ]}
-    />
+    <div onKeyDown={stopShortcutPropagation}>
+      <MDXEditor
+        {...props}
+        plugins={[
+          headingsPlugin(),
+          quotePlugin(),
+          listsPlugin(),
+          linkPlugin(),
+          linkDialogPlugin({ LinkDialog: MarkdownLinkDialog }),
+          thematicBreakPlugin(),
+          markdownShortcutPlugin(),
+          toolbarPlugin({
+            toolbarContents: () => (
+              <>
+                <UndoRedo />
+                <BoldItalicUnderlineToggles />
+                <BlockTypeSelect />
+                <ListsToggle options={["bullet", "number"]} />
+                <CreateLink />
+              </>
+            ),
+          }),
+        ]}
+      />
+    </div>
   );
 }
