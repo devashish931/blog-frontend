@@ -26,11 +26,7 @@ const registrationValidationSchema = z
       .nonempty({ error: ValidationMessages.NAME_REQUIRED })
       .min(3, { error: ValidationMessages.NAME_TOO_SHORT })
       .max(50, { error: ValidationMessages.NAME_TOO_LONG }),
-    username: z
-      .string()
-      .nonempty({ error: ValidationMessages.USERNAME_REQUIRED })
-      .min(3, { error: ValidationMessages.USERNAME_TOO_SHORT })
-      .max(50, { error: ValidationMessages.USERNAME_TOO_LONG }),
+    username: Validations.username,
     email: z
       .string()
       .trim()
@@ -134,6 +130,9 @@ export default function RegisterForm() {
           label="Username"
           type="text"
           placeholder="Your username"
+          autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
           error={formErrors?.username?.message}
           required
           {...register("username")}

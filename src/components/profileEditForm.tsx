@@ -3,7 +3,7 @@
 import { ImageUpload } from "@/components/imageUpload";
 import { InputField } from "@/components/inputField";
 import { Button } from "@/components/ui/button";
-import { ValidationMessages, ROUTES } from "@/lib/constants";
+import { ValidationMessages, ROUTES, Validations } from "@/lib/constants";
 import { ApiError } from "@/lib/error";
 import { updateMyProfile } from "@/services/user.service";
 import { UploadResult } from "@/services/upload.service";
@@ -21,11 +21,7 @@ const schema = z.object({
     .nonempty({ error: ValidationMessages.NAME_REQUIRED })
     .min(3, { error: ValidationMessages.NAME_TOO_SHORT })
     .max(32, { error: ValidationMessages.NAME_TOO_LONG }),
-  username: z
-    .string()
-    .nonempty({ error: ValidationMessages.USERNAME_REQUIRED })
-    .min(3, { error: ValidationMessages.USERNAME_TOO_SHORT })
-    .max(32, { error: ValidationMessages.USERNAME_TOO_LONG }),
+  username: Validations.username,
 });
 
 interface ProfileEditFormProps {
@@ -98,6 +94,9 @@ export default function ProfileEditForm({
         label="Username"
         type="text"
         required
+        autoComplete="username"
+        autoCapitalize="none"
+        spellCheck={false}
         error={errors.username?.message}
         {...register("username")}
       />

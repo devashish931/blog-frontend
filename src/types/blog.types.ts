@@ -17,6 +17,7 @@ export interface IBlog {
   status: BLOG_STATUS;
   publishedAt: string | null;
   createdAt: string;
+  updatedAt?: string;
   author: Partial<IUser>;
   updatedBy: string;
   coverImage?: Nullable<TImage>;

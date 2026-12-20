@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AppSidebar } from "@/components/appSidebar";
 import { AuthInitiator } from "@/components/authInitiator";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -6,6 +7,11 @@ import { IUser } from "@/types/auth.types";
 import { Nullable } from "@/types/common.types";
 
 export const dynamic = "force-dynamic";
+
+// Private area: keep it out of search results.
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function DashboardLayout({
   children,

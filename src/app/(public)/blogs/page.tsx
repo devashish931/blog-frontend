@@ -12,6 +12,8 @@ import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { PenLine } from "lucide-react";
 import { Filter } from "@/components/filter";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 
 const LIMIT = 10;
 
@@ -22,6 +24,18 @@ interface BlogsPageProps {
     sort?: string;
     dateRange?: string;
   }>;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: BlogsPageProps): Promise<Metadata> {
+  const { search, sort, dateRange } = await searchParams;
+  return buildMetadata({
+    title: "All posts",
+    description: "Browse the latest posts from every author and category.",
+    path: ROUTES.blogs.list,
+    noIndex: Boolean(search || sort || dateRange), // search results aren't worth indexing
+  });
 }
 
 export default async function BlogsPage({ searchParams }: BlogsPageProps) {

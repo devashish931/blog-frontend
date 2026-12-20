@@ -8,6 +8,14 @@ import { getBlogs } from "@/services/blogs.service";
 import { getCategories } from "@/services/category.service";
 import { ICategory } from "@/types/category.types";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { SITE, buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: { absolute: SITE.name },
+  description: SITE.description,
+  path: ROUTES.home,
+});
 
 export default async function Home({
   searchParams,

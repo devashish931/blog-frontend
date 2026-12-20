@@ -13,7 +13,7 @@ RUN yarn install --immutable
 COPY . .
 
 COPY .env.prod .env
-RUN yarn build:prod
+RUN yarn build
 
 
 # Stage 3: Production

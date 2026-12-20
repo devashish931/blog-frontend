@@ -18,6 +18,8 @@ export const ValidationMessages = {
   USERNAME_REQUIRED: "Username is required",
   USERNAME_TOO_SHORT: "Username must be at least 3 characters",
   USERNAME_TOO_LONG: "Username must be at less than or equal to 32 character",
+  USERNAME_INVALID_CHARACTERS:
+    "Username can only contain letters, numbers, dots (.), underscores (_) and hyphens (-)",
   NAME_REQUIRED: "Name is required",
   NAME_TOO_SHORT: "Name must be at least 3 characters",
   NAME_TOO_LONG: "Name must be at less than or equal to 32 character",
@@ -115,6 +117,16 @@ export const ROUTES = {
 };
 
 export const Validations = {
+  // URL-safe characters only, since the username is used in profile URLs (/u/<username>).
+  username: z
+    .string()
+    .trim()
+    .nonempty({ error: ValidationMessages.USERNAME_REQUIRED })
+    .min(3, { error: ValidationMessages.USERNAME_TOO_SHORT })
+    .max(32, { error: ValidationMessages.USERNAME_TOO_LONG })
+    .regex(/^[a-zA-Z0-9._-]+$/, {
+      error: ValidationMessages.USERNAME_INVALID_CHARACTERS,
+    }),
   password: z
     .string()
     .nonempty({ error: ValidationMessages.PASSWORD_REQUIRED })
