@@ -12,6 +12,7 @@ import { IUser } from "@/types/auth.types";
 import { getUserInfo } from "@/services/user.service";
 import { AuthorActions } from "@/components/authorActions";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ROUTES } from "@/lib/constants";
 import { buildMetadata } from "@/lib/seo";
@@ -42,8 +43,7 @@ export async function generateMetadata({
   const { username } = await getDecodedParams(params);
   const user = await getUser(username);
 
-  if (!user?.username)
-    return { title: "Author not found", robots: { index: false } };
+  if (!user?.username) notFound();
 
   const name = user.name || `@${username}`;
   return buildMetadata({
@@ -65,6 +65,9 @@ export default async function AuthorProfilePage({
     getBlogs({ author: username, limit: 10 }),
     getUser(username),
   ]);
+  // The API answers an unknown username with empty data instead of a 404.
+  if (!user?.username) notFound();
+
   const blogs: IBlog[] = data?.blogs || [];
   const total = data?.pagination?.total ?? blogs.length;
   const hasMore = data?.pagination?.hasNextPage;
