@@ -1,6 +1,7 @@
 import { BLOG_STATUS, BlogInputs, IBlog } from "@/types/blog.types";
 import { getSanitizedQuery } from "@/lib/utils";
 import { axiosClient } from "@/lib/axios";
+import { AppConfigs } from "@/configs/env";
 
 const BASE_ROUTE = "blogs";
 
@@ -36,6 +37,31 @@ export const getBlogs = async (
   );
   return response.data.data;
 };
+
+/**
+ * All published blogs, for the sitemap and static generation. Uses fetch instead of
+ * axiosClient: it runs at build time (no request cookies) and Next caches it for an hour.
+ */
+export const getAllPublishedBlogs = async () => {
+  const blogs: IBlog[] = [];
+  for (let page = 1; ; page++) {
+    const url = new URL(
+      `${BASE_ROUTE}?page=${page}&limit=100`,
+      AppConfigs.API_URL,
+    );
+    const res = await fetch(url, { next: { revalidate: 3600 } });
+    if (!res.ok) throw new Error(`Blogs request failed (${res.status})`);
+
+    const { data }: { data: BlogsResponse } = await res.json();
+    blogs.push(...data.blogs);
+    if (!data.pagination.hasNextPage) return blogs;
+  }
+};
+
+/** Unique author usernames of the given blogs. */
+export const getAuthorUsernames = (blogs: IBlog[]) => [
+  ...new Set(blogs.flatMap((blog) => blog.author?.username ?? [])),
+];
 
 export const getSingleBlog = async (slug: string) => {
   const response = await axiosClient.get(`${BASE_ROUTE}/${slug}`);

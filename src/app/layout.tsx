@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { ConfirmDialog } from "@/components/confirmDialog";
 import { ReportDialog } from "@/components/reportDialog";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -21,8 +22,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Notes",
-  description: "A place to share thoughts, ideas, and learnings.",
+  metadataBase: SITE.url,
+  title: { default: SITE.name, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  openGraph: { siteName: SITE.name },
 };
 
 export default async function RootLayout({
