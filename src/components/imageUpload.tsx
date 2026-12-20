@@ -89,9 +89,6 @@ export function ImageUpload({
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [objectFit, setObjectFit] = useState<
-    "horizontal-cover" | "vertical-cover" | undefined
-  >("horizontal-cover");
 
   const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -102,34 +99,11 @@ export function ImageUpload({
       setImageSrc(reader.result as string);
       setCrop({ x: 0, y: 0 });
       setZoom(1);
-      setObjectFit("horizontal-cover");
+      setCroppedAreaPixels(null);
     };
     reader.readAsDataURL(file);
     e.target.value = "";
   };
-
-  const onMediaLoaded = useCallback(
-    ({
-      naturalWidth,
-      naturalHeight,
-    }: {
-      naturalWidth: number;
-      naturalHeight: number;
-    }) => {
-      // wider than crop → vertical-cover fills height, width overflows → image covers crop area
-      // taller than crop → horizontal-cover fills width, height overflows → image covers crop area
-      setObjectFit(
-        naturalWidth / naturalHeight > config.aspect
-          ? "vertical-cover"
-          : "horizontal-cover",
-      );
-
-      setTimeout(() => {
-        setObjectFit(undefined);
-      }, 500);
-    },
-    [config.aspect],
-  );
 
   const onCropComplete = useCallback((_: Area, pixels: Area) => {
     setCroppedAreaPixels(pixels);
@@ -245,11 +219,11 @@ export function ImageUpload({
                   aspect={config.aspect}
                   cropShape={config.cropShape}
                   showGrid={true}
-                  objectFit={objectFit}
+                  objectFit="cover"
+                  style={{ mediaStyle: { maxWidth: "none" } }}
                   onCropChange={setCrop}
                   onZoomChange={setZoom}
                   onCropComplete={onCropComplete}
-                  onMediaLoaded={onMediaLoaded}
                 />
               )}
             </div>
