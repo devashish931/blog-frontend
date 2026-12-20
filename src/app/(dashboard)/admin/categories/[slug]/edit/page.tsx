@@ -1,4 +1,5 @@
 import CategoryForm from "@/components/categoryForm";
+import { getDecodedParams } from "@/lib/utils";
 import { BackButton } from "@/components/backButton";
 import { getCategory } from "@/services/category.service";
 import { ROUTES } from "@/lib/constants";
@@ -10,7 +11,7 @@ export default async function EditCategoryPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
+  const { slug } = await getDecodedParams(params);
   let category: Nullable<ICategory> = null;
 
   try {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getDecodedParams } from "@/lib/utils";
 import { cache } from "react";
 
 import { BlogDetail } from "@/components/blogDetail";
@@ -39,7 +40,7 @@ const getBlog = cache(async (slug: string): Promise<Nullable<IBlog>> => {
 export async function generateMetadata({
   params,
 }: BlogDetailPageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug } = await getDecodedParams(params);
   const blog = await getBlog(slug);
 
   if (!blog) return { title: "Post not found", robots: { index: false } };
@@ -60,7 +61,7 @@ export async function generateMetadata({
 }
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
-  const { slug } = await params;
+  const { slug } = await getDecodedParams(params);
   const blogData = await getBlog(slug);
 
   if (!blogData) {

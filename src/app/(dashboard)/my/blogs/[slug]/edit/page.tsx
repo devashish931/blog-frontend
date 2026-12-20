@@ -1,4 +1,5 @@
 import BlogForm from "@/components/blogForm";
+import { getDecodedParams } from "@/lib/utils";
 import { EmptyBlogDetail } from "@/components/empty";
 import { getMySingleBlog } from "@/services/blogs.service";
 import { IBlog } from "@/types/blog.types";
@@ -11,7 +12,7 @@ export default async function UpdateBlogPage({
 }) {
   let blogData: Nullable<IBlog> = null;
 
-  const { slug } = await params;
+  const { slug } = await getDecodedParams(params);
   try {
     blogData = await getMySingleBlog(slug);
   } catch (error) {

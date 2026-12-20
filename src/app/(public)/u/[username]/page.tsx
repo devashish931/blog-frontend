@@ -1,4 +1,5 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { getDecodedParams } from "@/lib/utils";
 import {
   getAllPublishedBlogs,
   getAuthorUsernames,
@@ -38,7 +39,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ username: string }>;
 }): Promise<Metadata> {
-  const { username } = await params;
+  const { username } = await getDecodedParams(params);
   const user = await getUser(username);
 
   if (!user?.username)
@@ -59,7 +60,7 @@ export default async function AuthorProfilePage({
 }: {
   params: Promise<{ username: string }>;
 }) {
-  const { username } = await params;
+  const { username } = await getDecodedParams(params);
   const [data, user] = await Promise.all([
     getBlogs({ author: username, limit: 10 }),
     getUser(username),

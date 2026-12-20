@@ -1,4 +1,5 @@
 import { BlogDetail } from "@/components/blogDetail";
+import { getDecodedParams } from "@/lib/utils";
 import { EmptyBlogDetail } from "@/components/empty";
 import { ROUTES } from "@/lib/constants";
 import { Variants } from "@/lib/enums";
@@ -14,7 +15,7 @@ export default async function MyBlogDetailPage({
   let blogData: Nullable<IBlog> = null;
 
   try {
-    const { slug } = await params;
+    const { slug } = await getDecodedParams(params);
     blogData = await getAdminSingleBlog(slug);
   } catch (error) {
     console.error("Error while fetching blog data:", error);
