@@ -78,7 +78,7 @@ export default async function AuthorProfilePage({
     <div className="max-w-4xl mx-auto w-full px-4 py-10 flex flex-col gap-8">
       <div className="flex items-start gap-3 text-center">
         <Avatar size="lg" className="w-28! h-28!">
-          <AvatarImage src={user?.avatar?.url ?? undefined} />
+          <AvatarImage src={user?.avatar?.url ?? undefined} loading="eager" />
           <AvatarFallback className="text-lg">{initials}</AvatarFallback>
         </Avatar>
 
